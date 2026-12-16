@@ -1,0 +1,2622 @@
+{
+  "allmodels-v03": [
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U01"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U01"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U01"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U01"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U01"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U01"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U01"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U01"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U01"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U02"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U02"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U02"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U02"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U02"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U02"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U02"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U02"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U02"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U03"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U03"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U03"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U03"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U03"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U03"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U03"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U03"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U03"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U04"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U04"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U04"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U04"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U04"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U04"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U04"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U04"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U04"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U05"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U05"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U05"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U05"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U05"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U05"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U05"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U05"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U05"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U06"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U06"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U06"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U06"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U06"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U06"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U06"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U06"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U06"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U07"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U07"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U07"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U07"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U07"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U07"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U07"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U07"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U07"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U08"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U08"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U08"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U08"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U08"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U08"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U08"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U08"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U08"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U09"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U09"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U09"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U09"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U09"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U09"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U09"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U09"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U09"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U10"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U10"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U10"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U10"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U10"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U10"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U10"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U10"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U10"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U11"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U11"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U11"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U11"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U11"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U11"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U11"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U11"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U11"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U12"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U12"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U12"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U12"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U12"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U12"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U12"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U12"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U12"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "baseline",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "baseline",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "baseline",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "baseline",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "baseline",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "baseline",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "baseline",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "baseline",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "baseline",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "baseline",
+      "task": "U14"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U14"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "baseline",
+      "task": "U14"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U14"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "baseline",
+      "task": "U14"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U14"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "baseline",
+      "task": "U14"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U14"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "baseline",
+      "task": "U14"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U14"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "baseline",
+      "task": "U14"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U14"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "baseline",
+      "task": "U14"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U14"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "baseline",
+      "task": "U14"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U14"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "baseline",
+      "task": "U14"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U14"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U15"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U15"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U15"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U15"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U15"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U15"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U15"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U15"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U15"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U16"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U16"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U16"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U16"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U16"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U16"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U16"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U16"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U16"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U17"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U17"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U17"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U17"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U17"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U17"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U17"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U17"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U17"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U18"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U18"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U18"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U18"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U18"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U18"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U18"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U18"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U18"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U19"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U19"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U19"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U19"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U19"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U19"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U19"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U19"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U19"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U20"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U20"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U20"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U20"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U20"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U20"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U20"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U20"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U20"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U21"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U21"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U21"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U21"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U21"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U21"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U21"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U21"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U21"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "baseline",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "baseline",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "baseline",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "baseline",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "baseline",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "baseline",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "baseline",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "baseline",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "baseline",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U23"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U23"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U23"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U23"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U23"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U23"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U23"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U23"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U23"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U24"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U24"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U24"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U24"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U24"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U24"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U24"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U24"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U24"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U25"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U25"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U25"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U25"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U25"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U25"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U25"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U25"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U25"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U26"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U26"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U26"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U26"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U26"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U26"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U26"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U26"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U26"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U27"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U27"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U27"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U27"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U27"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U27"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U27"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U27"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U27"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U28"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U28"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U28"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U28"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U28"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U28"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U28"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U28"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U28"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U29"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U29"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U29"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U29"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U29"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U29"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U29"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U29"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U29"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U30"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U30"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U30"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U30"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U30"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U30"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U30"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U30"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U30"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U31"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U31"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U31"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U31"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U31"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U31"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U31"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U31"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U31"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U32"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U32"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U32"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U32"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U32"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U32"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U32"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U32"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U32"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U33"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U33"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U33"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U33"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U33"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U33"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U33"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U33"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U33"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U34"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U34"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U34"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U34"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U34"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U34"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U34"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U34"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U34"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U35"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U35"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U35"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U35"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U35"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U35"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U35"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U35"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U35"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U36"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "U36"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U36"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U36"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U36"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "U36"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U36"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U36"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U36"
+    }
+  ],
+  "controlmodels-v03": [
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "baseline",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "baseline",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "baseline",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "baseline",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "baseline",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "baseline",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "baseline",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "baseline",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "baseline",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "baseline",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "baseline",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "baseline",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "baseline",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "baseline",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "baseline",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "baseline",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "baseline",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "baseline",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "M02"
+    }
+  ],
+  "cumulativemodels-v03": [
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "baseline",
+      "task": "X01"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "X01"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "baseline",
+      "task": "X01"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "X01"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "baseline",
+      "task": "X01"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "X01"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "baseline",
+      "task": "X01"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "X01"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "baseline",
+      "task": "X01"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "X01"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "baseline",
+      "task": "X01"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "X01"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "baseline",
+      "task": "X01"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "X01"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "baseline",
+      "task": "X01"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "X01"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "baseline",
+      "task": "X01"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "X01"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "baseline",
+      "task": "X02"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "X02"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "baseline",
+      "task": "X02"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "X02"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "baseline",
+      "task": "X02"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "X02"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "baseline",
+      "task": "X02"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "X02"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "baseline",
+      "task": "X02"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "X02"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "baseline",
+      "task": "X02"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "X02"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "baseline",
+      "task": "X02"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "X02"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "baseline",
+      "task": "X02"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "X02"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "baseline",
+      "task": "X02"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "X02"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "baseline",
+      "task": "X03"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "X03"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "baseline",
+      "task": "X03"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "X03"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "baseline",
+      "task": "X03"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "X03"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "baseline",
+      "task": "X03"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "X03"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "baseline",
+      "task": "X03"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "X03"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "baseline",
+      "task": "X03"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "X03"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "baseline",
+      "task": "X03"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "X03"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "baseline",
+      "task": "X03"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "X03"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "baseline",
+      "task": "X03"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "X03"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "baseline",
+      "task": "X04"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "X04"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "baseline",
+      "task": "X04"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "X04"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "baseline",
+      "task": "X04"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "X04"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "baseline",
+      "task": "X04"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "X04"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "baseline",
+      "task": "X04"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "X04"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "baseline",
+      "task": "X04"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "X04"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "baseline",
+      "task": "X04"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "X04"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "baseline",
+      "task": "X04"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "X04"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "baseline",
+      "task": "X04"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "X04"
+    }
+  ],
+  "scale24models-v03": [
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "baseline",
+      "task": "S01"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "S01"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "baseline",
+      "task": "S01"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "arm": "plugin",
+      "task": "S01"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "baseline",
+      "task": "S01"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "S01"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "baseline",
+      "task": "S01"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "S01"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "baseline",
+      "task": "S01"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "S01"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "baseline",
+      "task": "S01"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "plugin",
+      "task": "S01"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "baseline",
+      "task": "S01"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "S01"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "baseline",
+      "task": "S01"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "S01"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "baseline",
+      "task": "S01"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "S01"
+    }
+  ],
+  "retune-v03-gpt-6.2-sol": [
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U09"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "plugin",
+      "task": "U13"
+    }
+  ],
+  "retune-v03-gpt-6-luna": [
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U10"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U19"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U23"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U24"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U35"
+    }
+  ],
+  "retune-v03-gpt-5.6-luna": [
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U10"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U20"
+    }
+  ],
+  "retune-v03-gpt-6.1-terra": [
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "plugin",
+      "task": "U19"
+    }
+  ],
+  "retune-v03-gpt-6-sol": [
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U17"
+    },
+    {
+      "model": "gpt-6-sol",
+      "arm": "plugin",
+      "task": "U34"
+    }
+  ],
+  "retune-v03-unaffected-checks": [
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U24"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U24"
+    }
+  ],
+  "compact-medium-regressions-v03": [
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U10"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U10"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U22"
+    }
+  ],
+  "compact-medium-controls-v03": [
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "M02"
+    }
+  ],
+  "compact-high-regressions-v03": [
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U10"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U10"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "U22"
+    }
+  ],
+  "compact-high-controls-v03": [
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "M01"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "plugin",
+      "task": "M02"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "arm": "plugin",
+      "task": "M02"
+    }
+  ],
+  "compact-unaffected-v03": [
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U13"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "plugin",
+      "task": "U22"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "arm": "plugin",
+      "task": "U22"
+    }
+  ]
+}

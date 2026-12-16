@@ -1,0 +1,19 @@
+{
+  "schema": "coreforge10.openai-installer-tests.v1",
+  "scope": "temporary homes only; final alias-duplicate guard included",
+  "ragnar": {
+    "python": "3.12.3",
+    "tests_passed": 12,
+    "tests_failed": 0,
+    "elapsed_s": 3.282
+  },
+  "hecate": {
+    "python": "3.13",
+    "tests_passed": 12,
+    "tests_failed": 0,
+    "elapsed_s": 1.773
+  },
+  "installer_sha256": "c5a3b32b61ff8b426a47f28dcacb71e80cc4a70285cc68c9d70c973c8393548a",
+  "test_source_sha256": "7234fa249215634ffc367e668ebcf7b41a916eade93a610efaba77b15913e8a1",
+  "live_configs_modified": false
+}

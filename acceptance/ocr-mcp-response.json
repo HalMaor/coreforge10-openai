@@ -1,0 +1,122 @@
+{
+  "ok": true,
+  "executed": true,
+  "adapter_status": "OK",
+  "version": "2.2.1",
+  "wave_id": "cf10-1797428845001-b819d2",
+  "pool": "gpu",
+  "adapter": "gpu_vision_ocr",
+  "store_outputs": false,
+  "binary_sealed": true,
+  "worker_slots": 7,
+  "wall_ms": 798.12,
+  "logical_items": 8,
+  "unique_dispatched": 8,
+  "coalesced_duplicates": 0,
+  "actionable_count": 8,
+  "truncated_file_count": 0,
+  "truncated_unscanned_bytes": 0,
+  "source_bytes_processed": 582458,
+  "input_resolution": {
+    "source": "root_dir",
+    "discovered_total": 8,
+    "admitted_count": 8,
+    "omitted_by_cap_count": 0,
+    "input_sliced_by_cap": false
+  },
+  "gpu_execution": {
+    "backend": "apple_vision_gpu_ane",
+    "device_name": "Apple M4",
+    "ocr_supported": true,
+    "gpu_worker_pid": 99674,
+    "kernel_ms": 677.98,
+    "fallback_reason": null
+  },
+  "compact_findings": {
+    "adapter_status": "OK",
+    "panels_total": 8,
+    "panels_ok": 8,
+    "panels_failed": 0,
+    "panels_unsupported": 0,
+    "panels_returned": 8,
+    "panels_omitted": 0,
+    "any_panel_text_truncated": false,
+    "summary_budget_scope": "whole_compact_response",
+    "summary_token_estimator": "conservative_subword_bpe_upper_bound_v2",
+    "summary_token_budget": 1600,
+    "summary_estimated_tokens": 1035,
+    "summary_budget_trimmed": false,
+    "panels": [
+      {
+        "id": "dashboard_panel_01.png",
+        "status": "OK",
+        "confidence": 1.0,
+        "chars": 139,
+        "text": "COREFORGE 10 DIAGNOSTIC VIEWPORT\nPANEL ID: PANEL-01\nSERVICE STATUS: HEALTHY\nP95 LATENCY: 15 MS\nWORKER SLOT: SLOT-01\nRECEIPT CODE: CF10-2201",
+        "text_truncated": false
+      },
+      {
+        "id": "dashboard_panel_02.png",
+        "status": "OK",
+        "confidence": 1.0,
+        "chars": 139,
+        "text": "COREFORGE 10 DIAGNOSTIC VIEWPORT\nPANEL ID: PANEL-02\nSERVICE STATUS: HEALTHY\nP95 LATENCY: 18 MS\nWORKER SLOT: SLOT-02\nRECEIPT CODE: CF10-2202",
+        "text_truncated": false
+      },
+      {
+        "id": "dashboard_panel_03.png",
+        "status": "OK",
+        "confidence": 1.0,
+        "chars": 139,
+        "text": "COREFORGE 10 DIAGNOSTIC VIEWPORT\nPANEL ID: PANEL-03\nSERVICE STATUS: HEALTHY\nP95 LATENCY: 21 MS\nWORKER SLOT: SLOT-03\nRECEIPT CODE: CF10-2203",
+        "text_truncated": false
+      },
+      {
+        "id": "dashboard_panel_04.png",
+        "status": "OK",
+        "confidence": 1.0,
+        "chars": 139,
+        "text": "COREFORGE 10 DIAGNOSTIC VIEWPORT\nPANEL ID: PANEL-04\nSERVICE STATUS: HEALTHY\nP95 LATENCY: 24 MS\nWORKER SLOT: SLOT-04\nRECEIPT CODE: CF10-2204",
+        "text_truncated": false
+      },
+      {
+        "id": "dashboard_panel_05.png",
+        "status": "OK",
+        "confidence": 1.0,
+        "chars": 139,
+        "text": "COREFORGE 10 DIAGNOSTIC VIEWPORT\nPANEL ID: PANEL-05\nSERVICE STATUS: HEALTHY\nP95 LATENCY: 27 MS\nWORKER SLOT: SLOT-05\nRECEIPT CODE: CF10-2205",
+        "text_truncated": false
+      },
+      {
+        "id": "dashboard_panel_06.png",
+        "status": "OK",
+        "confidence": 1.0,
+        "chars": 139,
+        "text": "COREFORGE 10 DIAGNOSTIC VIEWPORT\nPANEL ID: PANEL-06\nSERVICE STATUS: HEALTHY\nP95 LATENCY: 30 MS\nWORKER SLOT: SLOT-06\nRECEIPT CODE: CF10-2206",
+        "text_truncated": false
+      },
+      {
+        "id": "dashboard_panel_07.png",
+        "status": "OK",
+        "confidence": 1.0,
+        "chars": 139,
+        "text": "COREFORGE 10 DIAGNOSTIC VIEWPORT\nPANEL ID: PANEL-07\nSERVICE STATUS: HEALTHY\nP95 LATENCY: 33 MS\nWORKER SLOT: SLOT-07\nRECEIPT CODE: CF10-2207",
+        "text_truncated": false
+      },
+      {
+        "id": "dashboard_panel_08.png",
+        "status": "OK",
+        "confidence": 1.0,
+        "chars": 139,
+        "text": "COREFORGE 10 DIAGNOSTIC VIEWPORT\nPANEL ID: PANEL-08\nSERVICE STATUS: HEALTHY\nP95 LATENCY: 36 MS\nWORKER SLOT: SLOT-08\nRECEIPT CODE: CF10-2208",
+        "text_truncated": false
+      }
+    ]
+  },
+  "telemetry": {
+    "agent_client": "gpt-codex",
+    "workers_used": 7,
+    "records_per_sec": 10.0,
+    "mb_per_sec": 0.7
+  }
+}

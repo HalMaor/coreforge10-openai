@@ -1,0 +1,11 @@
+{
+  "source_license_sha256": "1b56168913fd394949d68ce20924a67d42f432c198ba747572fc39d33acc6579",
+  "license_body_sha256": "0f04f99b0b0938c1c5797ec51f2ae5ab5e12a886c2e482ed153aba02e36a1a2f",
+  "platform_label_only_adapted": true,
+  "license_bytes": 1100,
+  "license_sha256": "0f04f99b0b0938c1c5797ec51f2ae5ab5e12a886c2e482ed153aba02e36a1a2f",
+  "manifest_license": "MIT",
+  "contact": "admin@coreforge10.com",
+  "engine_binary_not_bundled": true,
+  "git_commit_performed": false
+}

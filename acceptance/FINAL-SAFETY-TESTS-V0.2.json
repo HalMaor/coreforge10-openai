@@ -1,0 +1,29 @@
+{
+  "schema": "coreforge10.openai-final-safety.v1",
+  "plugin_version": "0.2.0",
+  "temporary_homes_only": true,
+  "installer": {
+    "ragnar": {
+      "passed": 13,
+      "failed": 0,
+      "elapsed_s": 3.96
+    },
+    "hecate": {
+      "passed": 13,
+      "failed": 0,
+      "elapsed_s": 1.95
+    }
+  },
+  "readonly_verifier": {
+    "ragnar": {
+      "passed": 8,
+      "failed": 0,
+      "elapsed_s": 0.005
+    }
+  },
+  "installer_sha256": "135d64e715c353c95d28a040e913bb1d1f4fafbd1175fb9adc0c5ecdb634236f",
+  "test_installer_sha256": "bbe5c0f2cfc59b48f26ad8f496c69beb74c54355a48e9730e35eb0618390329c",
+  "helper_sha256": "284fe1fb8cd56b4e5e249648d3744ac692f2e8bf1b3202554c24a32366b9624f",
+  "engine_benchmark_suite_repeated": false,
+  "live_configs_installed": false
+}

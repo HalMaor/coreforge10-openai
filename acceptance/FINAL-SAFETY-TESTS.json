@@ -1,0 +1,35 @@
+{
+  "schema": "coreforge10.openai-safety.v3",
+  "installer": {
+    "Ragnar": {
+      "passed": 17,
+      "failed": 0
+    },
+    "Hecate": {
+      "passed": 17,
+      "failed": 0
+    }
+  },
+  "orchestration": {
+    "passed": 8,
+    "failed": 0
+  },
+  "contract_reference_helpers": {
+    "passed": 3,
+    "failed": 0
+  },
+  "jsonl_verifier": {
+    "passed": 8,
+    "failed": 0,
+    "scope": "earlier unchanged helper tests; not rerun"
+  },
+  "native_transport_checks": {
+    "passed": 7,
+    "failed": 0
+  },
+  "source_receipts": [
+    "CUMULATIVE-INSTALLER-TESTS.json",
+    "MAC-TRANSPORT-RECEIPT-V0.3.json"
+  ],
+  "native_model_failures_not_overridden": 40
+}

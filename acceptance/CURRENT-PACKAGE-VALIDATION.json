@@ -1,0 +1,46 @@
+{
+  "schema": "coreforge10.openai-final-package-validation.v3",
+  "ok": true,
+  "package_version": "0.3.0",
+  "rule_tokens": {
+    "o200k_base": 200,
+    "cl100k_base": 199
+  },
+  "owned_skill_file_count": 6,
+  "all_owned_bytes_match_source": true,
+  "owned_file_hashes": {
+    ".agents/skills/coreforge-cf10-openai/SKILL.md": "0b890492facd717108bdb2ed2cc759068dc3ff0008c14b697742a2eb8a53b416",
+    ".agents/skills/coreforge-cf10-openai/agents/openai.yaml": "53e3e67ba5704561736dd53c24a5de867c222d87c9e52caaf9ad614e4b187e1c",
+    ".agents/skills/coreforge-cf10-openai/references/adapters.md": "dbacdd744489ddbb3e40d05746ababeb4eeb9735ece0058e4bfca62891088658",
+    ".agents/skills/coreforge-cf10-openai/references/mcp-tools.v221.json": "bbf819a7649c2e6a88f2ec8fe807884f248c8c1d82217db94894131ae71dfb6e",
+    ".agents/skills/coreforge-cf10-openai/references/model-guidance.md": "3700ede2b9a9ca15be4983670b9bc8797fb39b91bf612478a36f4aa9026b992b",
+    ".agents/skills/coreforge-cf10-openai/scripts/verify_sink.py": "284fe1fb8cd56b4e5e249648d3744ac692f2e8bf1b3202554c24a32366b9624f"
+  },
+  "model_guidance_link_resolves": true,
+  "native_prompt_checks": [
+    {
+      "exact_rule_discovered": true,
+      "scope": "sandbox project instructions, not default home or actual compaction"
+    },
+    {
+      "exact_rule_discovered": true,
+      "scope": "sandbox project instructions, not default home or actual compaction"
+    }
+  ],
+  "original_config_and_rules_restored": true,
+  "foreign_file_preserved": true,
+  "all_owned_skill_files_removed": true,
+  "live_config_hashes_unchanged": true,
+  "live_config_guard_hashes": {
+    "/Users/ryanpaulpetersen/.codex/config.toml": "ab65a93e626edeffedde2419483d9513e1c0bf81d911f7ab3d1ffd414d23a9f6",
+    "/Users/ryanpaulpetersen/.codex/AGENTS.md": "8395846e445e200498ed62eea80415082ab1db1d4d14ecaaf5c2d2d74a17508a"
+  },
+  "license_bytes": 1100,
+  "license_sha256": "0f04f99b0b0938c1c5797ec51f2ae5ab5e12a886c2e482ed153aba02e36a1a2f",
+  "manifest_license": "MIT",
+  "contact": "admin@coreforge10.com",
+  "paid_model_calls": 0,
+  "actual_compaction_exercised": false,
+  "default_user_home_discovery_exercised": false,
+  "git_commit_performed": false
+}

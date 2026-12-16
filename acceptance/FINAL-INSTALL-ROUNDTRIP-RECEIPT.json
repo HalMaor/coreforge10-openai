@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "installer_sha256": "c5a3b32b61ff8b426a47f28dcacb71e80cc4a70285cc68c9d70c973c8393548a",
+  "owned_skill_files": {
+    ".agents/skills/coreforge-cf10-openai/SKILL.md": "2a80b4b73ee45148c13e6e4f458a8f309743eb7cc371cae1223a2bd3e2079d43",
+    ".agents/skills/coreforge-cf10-openai/agents/openai.yaml": "53e3e67ba5704561736dd53c24a5de867c222d87c9e52caaf9ad614e4b187e1c",
+    ".agents/skills/coreforge-cf10-openai/references/adapters.md": "1f72f216be0ff045d517400adc09f3a4463c30f657124cdd73b4e188fd9f8cb9",
+    ".agents/skills/coreforge-cf10-openai/references/mcp-tools.v221.json": "bbf819a7649c2e6a88f2ec8fe807884f248c8c1d82217db94894131ae71dfb6e"
+  },
+  "install": {
+    "ok": true,
+    "action": "install",
+    "dry_run": false,
+    "engine_version": "2.2.1",
+    "changes": [
+      ".codex/config.toml",
+      ".codex/AGENTS.md",
+      ".agents/skills/coreforge-cf10-openai/SKILL.md",
+      ".agents/skills/coreforge-cf10-openai/agents/openai.yaml",
+      ".agents/skills/coreforge-cf10-openai/references/adapters.md",
+      ".agents/skills/coreforge-cf10-openai/references/mcp-tools.v221.json",
+      ".local/share/coreforge10/openai-codex/install-state.json"
+    ],
+    "agent_client": "gpt-codex"
+  },
+  "preexisting_bytes_restored": true,
+  "live_configs_modified": false
+}

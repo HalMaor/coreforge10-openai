@@ -1,0 +1,27 @@
+{
+  "standing_rule": {
+    "bytes": 822,
+    "sha256": "c7ca6606b16d0a2506ee3b56875d0160ba0eb804e34c8155703e790560b3aa0b",
+    "o200k_base": 200,
+    "cl100k_base": 199
+  },
+  "expanded_skill": {
+    "bytes": 12310,
+    "sha256": "740eaac18ae9acb63872ceb6deafdf20473d2a691a2dee2e9d63b275d9949033",
+    "o200k_base": 2586,
+    "cl100k_base": 2589
+  },
+  "tested_compact_skill": {
+    "bytes": 8332,
+    "sha256": "7089b5ebb690bb97c6dcd7b47243a5bee86fe05a5f2758dfac6f322e83aa896c",
+    "o200k_base": 1961,
+    "cl100k_base": 1962
+  },
+  "final_skill": {
+    "bytes": 8534,
+    "sha256": "0b890492facd717108bdb2ed2cc759068dc3ff0008c14b697742a2eb8a53b416",
+    "o200k_base": 2001,
+    "cl100k_base": 2001,
+    "difference": "optional model-guidance reference appended after inference; final install bytes separately verified"
+  }
+}

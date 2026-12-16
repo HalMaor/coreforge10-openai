@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "wave_id": "cf10-1797440372287-32c553",
+  "input_resolution": {
+    "source": "root_dir",
+    "discovered_total": 63,
+    "admitted_count": 63,
+    "omitted_by_cap_count": 0,
+    "input_sliced_by_cap": false
+  },
+  "per_rule_match_totals": {
+    "api_key": 0,
+    "cf10_license_key": 0,
+    "github_token": 0,
+    "private_key_block": 0
+  },
+  "truncated_file_count": 0,
+  "scope": "bounded source credential-pattern check; not security certification",
+  "model_calls": 0
+}

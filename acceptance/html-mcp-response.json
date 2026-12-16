@@ -1,0 +1,96 @@
+{
+  "ok": true,
+  "executed": true,
+  "adapter_status": "OK",
+  "version": "2.2.1",
+  "wave_id": "cf10-1797429078961-9bcd18",
+  "pool": "data",
+  "adapter": "document_chunk_extract",
+  "store_outputs": false,
+  "binary_sealed": true,
+  "worker_slots": 7,
+  "wall_ms": 125.57,
+  "logical_items": 7,
+  "unique_dispatched": 6,
+  "coalesced_duplicates": 1,
+  "actionable_count": 6,
+  "truncated_file_count": 0,
+  "truncated_unscanned_bytes": 0,
+  "source_bytes_processed": 79009,
+  "input_resolution": {
+    "source": "input_path",
+    "discovered_total": 7,
+    "admitted_count": 7,
+    "omitted_by_cap_count": 0,
+    "input_sliced_by_cap": false
+  },
+  "output_sink": {
+    "sink_path": "/private/var/folders/zg/rszb3bg54xgdp5tr1rs2wfqr0000gn/T/cf10-openai-dedup-5u17i10t/full.jsonl",
+    "format": "jsonl",
+    "sink_scope": "unique_actionable",
+    "rows_written": 6,
+    "bytes_written": 2250,
+    "sink_sha256": "ab49f3b1f97fabba3e059e78c3081f4642cce796ee75e12203f8fb1a775c29cb",
+    "write_ms": 0.3
+  },
+  "compact_findings": {
+    "actionable_total": 6,
+    "actionable_returned": 4,
+    "actionable_omitted": 2,
+    "truncated_file_count": 0,
+    "truncated_unscanned_bytes": 0,
+    "summary_budget_scope": "whole_compact_response",
+    "summary_token_estimator": "conservative_subword_bpe_upper_bound_v2",
+    "summary_token_budget": 650,
+    "summary_estimated_tokens": 640,
+    "summary_budget_trimmed": true,
+    "top_actionable": [
+      {
+        "doc_id": "parcel-page-0000",
+        "title": "County Property Dossier 0000",
+        "emails": [
+          "owner.0000@florida-parcel-00.org"
+        ],
+        "phones": [
+          "+12392201000"
+        ]
+      },
+      {
+        "doc_id": "parcel-page-0001",
+        "title": "County Property Dossier 0001",
+        "emails": [
+          "owner.0001@florida-parcel-01.org"
+        ],
+        "phones": [
+          "+13052211007"
+        ]
+      },
+      {
+        "doc_id": "parcel-page-0002",
+        "title": "County Property Dossier 0002",
+        "emails": [
+          "owner.0002@florida-parcel-02.org"
+        ],
+        "phones": [
+          "+15612221014"
+        ]
+      },
+      {
+        "doc_id": "parcel-page-0003",
+        "title": "County Property Dossier 0003",
+        "emails": [
+          "owner.0003@florida-parcel-03.org"
+        ],
+        "phones": [
+          "+12392231021"
+        ]
+      }
+    ]
+  },
+  "telemetry": {
+    "agent_client": "gpt-codex",
+    "workers_used": 3,
+    "records_per_sec": 55.7,
+    "mb_per_sec": 0.6
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "/install.sh": {
+    "http_status": 200,
+    "bytes": 1269,
+    "sha256": "8a2d36dacb0ca5cee1e4e2592116eda0440dd9d81642a432a0e1c56818a988ed"
+  },
+  "/v1/releases": {
+    "http_status": 200,
+    "bytes": 8620,
+    "sha256": "bc31f1333dc9dfd4eebd5730831d859f1af3aad0c15a7e92fed5f746a10773a4"
+  },
+  "current_releases": [
+    {
+      "release_key": "2.2.1/darwin-arm64",
+      "version": "2.2.1",
+      "platform_tag": "darwin-arm64",
+      "sha256": "4b423ce35e47ccf3f01c31b8cd31af14d7cf2a0f513512276771eda8993e795e",
+      "size_bytes": 14102346,
+      "executable_sha256": "73c8266f326034a9946fb94c5a4ec8b9e4e17edb275418b4a6cf17053600f110",
+      "watermark_id": "9ffe0892f833da9b",
+      "published_at_utc": "2026-12-16T06:04:10Z"
+    },
+    {
+      "release_key": "2.2.1/linux-x86_64",
+      "version": "2.2.1",
+      "platform_tag": "linux-x86_64",
+      "sha256": "350619c5605e65943694a6877ca218ed6ccb0ebb7122d17a42dd648b6895e54d",
+      "size_bytes": 19910367,
+      "executable_sha256": "e1a53cb3063411eccf047e01100846103211d2cb520653b052d537d8b330426d",
+      "watermark_id": "9ffe0892f833da9b",
+      "published_at_utc": "2026-12-16T06:04:10Z"
+    }
+  ],
+  "user_agent": "curl/8.0",
+  "host": "Hecate",
+  "default_python_agent": "403 observed on Hecate and Ragnar",
+  "installer_executed": false,
+  "clean_machine_install_verified": false,
+  "actual_curl_get_checks": {
+    "/install.sh": {
+      "curl_exit_code": 0,
+      "bytes": 1269,
+      "sha256": "8a2d36dacb0ca5cee1e4e2592116eda0440dd9d81642a432a0e1c56818a988ed",
+      "stderr": ""
+    },
+    "/v1/releases": {
+      "curl_exit_code": 0,
+      "bytes": 8620,
+      "sha256": "bc31f1333dc9dfd4eebd5730831d859f1af3aad0c15a7e92fed5f746a10773a4",
+      "stderr": ""
+    }
+  }
+}

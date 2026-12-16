@@ -1,0 +1,46 @@
+{
+  "schema": "coreforge10.openai-final-package-validation.v1",
+  "ok": true,
+  "plugin_version": "0.2.0",
+  "codex_cli_version": "codex-cli 0.178.0-alpha.5",
+  "engine_seal": {
+    "sealed_binary": true,
+    "valid": true,
+    "product": "CoreForge 10 (CF-10)",
+    "version": "2.2.1",
+    "platform_tag": "darwin-arm64",
+    "primary_executable_sha256": "73c8266f326034a9946fb94c5a4ec8b9e4e17edb275418b4a6cf17053600f110",
+    "sealed_artifact_count": 58,
+    "watermark_id": "9ffe0892f833da9b",
+    "dna_commitment": "9857c2992b77676041578d119e6eb72b9d9bdd248a110a4fcf25692dad7262f6",
+    "public_key_id": "eabbf77fc538b983"
+  },
+  "rule_o200k_tokens_including_markers": 194,
+  "rule_sha256": "286c84875bcc3c2c9713c8b3f229716981a891fff664f64538cb2164fb5165df",
+  "installer_sha256": "135d64e715c353c95d28a040e913bb1d1f4fafbd1175fb9adc0c5ecdb634236f",
+  "skill_sha256": "7f29e3395caf288519d01d306a51332758d62df862c1c37ea11acb61bad9aa5c",
+  "owned_skill_files": {
+    ".agents/skills/coreforge-cf10-openai/SKILL.md": "7f29e3395caf288519d01d306a51332758d62df862c1c37ea11acb61bad9aa5c",
+    ".agents/skills/coreforge-cf10-openai/agents/openai.yaml": "53e3e67ba5704561736dd53c24a5de867c222d87c9e52caaf9ad614e4b187e1c",
+    ".agents/skills/coreforge-cf10-openai/references/adapters.md": "dbacdd744489ddbb3e40d05746ababeb4eeb9735ece0058e4bfca62891088658",
+    ".agents/skills/coreforge-cf10-openai/references/mcp-tools.v221.json": "bbf819a7649c2e6a88f2ec8fe807884f248c8c1d82217db94894131ae71dfb6e",
+    ".agents/skills/coreforge-cf10-openai/scripts/verify_sink.py": "284fe1fb8cd56b4e5e249648d3744ac692f2e8bf1b3202554c24a32366b9624f"
+  },
+  "temporary_home_only": true,
+  "dry_run_nonmutating": true,
+  "two_native_fresh_prompt_discoveries": [
+    true,
+    true
+  ],
+  "configured_tools": [
+    "cf10_multicore_status",
+    "cf10_multicore_batch"
+  ],
+  "only_routine_tools_preapproved": true,
+  "uninstall_original_bytes_restored": true,
+  "foreign_user_file_preserved": true,
+  "live_codex_config_rule_bytes_unchanged": true,
+  "actual_compaction_exercised": false,
+  "default_user_home_discovery_exercised": false,
+  "paid_model_calls": 0
+}

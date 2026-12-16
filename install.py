@@ -1,0 +1,316 @@
+#!/usr/bin/env python3
+"""Setup-only native config editor. No MCP server or proxy runtime."""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+import sys
+import tempfile
+try:
+    import tomllib
+except ImportError:
+    raise SystemExit('Setup requires Python 3.11+ (stdlib tomllib). Use an existing newer interpreter or a supported portable plugin loader.')
+
+PACKAGE = Path(__file__).resolve().parent
+RULE_BEGIN = b'<!-- BEGIN COREFORGE-CF10-INSTRUCTIONS -->'
+RULE_END = b'<!-- END COREFORGE-CF10-INSTRUCTIONS -->'
+MCP_BEGIN = b'# BEGIN COREFORGE-CF10-OPENAI-MCP'
+MCP_END = b'# END COREFORGE-CF10-OPENAI-MCP'
+STATE_REL = '.local/share/coreforge10/openai-codex/install-state.json'
+SKILL_REL = '.agents/skills/coreforge-cf10-openai'
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def safe(root, relative):
+    p = root / relative
+    if not p.is_relative_to(root):
+        raise ValueError('Target escapes --home')
+    for part in [p, *p.parents]:
+        if part == root:
+            break
+        if part.is_symlink():
+            raise ValueError('Refusing symlinked target: ' + str(part))
+    if p.exists() and not p.is_file():
+        raise ValueError('Target is not a regular file: ' + str(p))
+    return p
+
+
+def read(p):
+    return p.read_bytes() if p.exists() else b''
+
+
+def region(data, begin, end):
+    if not data.count(begin) and not data.count(end):
+        return None
+    if data.count(begin) != 1 or data.count(end) != 1:
+        raise ValueError('Ambiguous or incomplete managed markers')
+    a, b = data.index(begin), data.index(end)
+    if b < a:
+        raise ValueError('Reversed managed markers')
+    # Markers must occupy complete lines, never an inline substring.
+    if (a and data[a-1:a] != b'\n') or (b and data[b-1:b] != b'\n'):
+        raise ValueError('Managed markers must start at column one')
+    stop = b + len(end)
+    if data[stop:stop+1] not in (b'', b'\n', b'\r'):
+        raise ValueError('Managed end marker must occupy its own line')
+    return a, stop
+
+
+def patch(data, block, begin, end):
+    existing = region(data, begin, end)
+    if existing:
+        a, b = existing
+        return data[:a] + block + data[b:], data[a:b], block
+    extra = (b'\n' if data and not data.endswith(b'\n') else b'') + block + b'\n'
+    return data + extra, b'', extra
+
+
+def atomic(path, data, mode):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, name = tempfile.mkstemp(prefix='.cf10-setup-', dir=path.parent)
+    try:
+        with os.fdopen(fd, 'wb') as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        os.chmod(name, mode)
+        os.replace(name, path)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+
+
+def apply(root, changes, dry_run):
+    # Validate every target before the first write. Roll back our writes only if
+    # unchanged since this invocation (never overwrite a concurrent owner).
+    originals = {}
+    for rel, new in changes.items():
+        p = safe(root, rel)
+        originals[rel] = (read(p) if p.exists() else None,
+                          stat.S_IMODE(p.stat().st_mode) if p.exists() else (0o600 if rel.endswith('.json') or rel.endswith('.toml') else 0o644))
+    if dry_run:
+        return
+    written = []
+    try:
+        for rel, new in changes.items():
+            p = safe(root, rel)
+            old, mode = originals[rel]
+            current = read(p) if p.exists() else None
+            if current != old:
+                raise ValueError('Concurrent edit detected: ' + rel)
+            if new is None:
+                if p.exists():
+                    p.unlink()
+            else:
+                atomic(p, new, mode)
+            written.append(rel)
+    except Exception:
+        for rel in reversed(written):
+            p = safe(root, rel)
+            current = read(p) if p.exists() else None
+            if current == changes[rel]:
+                old, mode = originals[rel]
+                if old is None:
+                    p.unlink(missing_ok=True)
+                else:
+                    atomic(p, old, mode)
+        raise
+
+
+def checked_state(root):
+    p = safe(root, STATE_REL)
+    if not p.exists():
+        return None
+    state = json.loads(p.read_text())
+    if state.get('schema') != 'coreforge10.openai-install.v1' or state.get('home') != str(root):
+        raise ValueError('Invalid ownership record; refusing changes')
+    allowed = {'.codex/config.toml', '.codex/AGENTS.md'}
+    for entry in state['blocks']:
+        if entry['path'] not in allowed:
+            raise ValueError('Unexpected block target in ownership record')
+        p = safe(root, entry['path'])
+        data = read(p)
+        if data.count(entry['installed'].encode()) != 1:
+            raise ValueError('Owned block changed or missing: ' + entry['path'])
+    for rel, sha in state['files'].items():
+        if not rel.startswith(SKILL_REL + '/') or '..' in Path(rel).parts:
+            raise ValueError('Unexpected owned file target')
+        if digest(read(safe(root, rel))) != sha:
+            raise ValueError('Owned skill file changed or missing: ' + rel)
+    return state
+
+
+def update(root, binaries, state, dry_run, include_benchmarks=False):
+    """Replace only verified owned bytes, retaining the original uninstall state."""
+    cli, mcp = binaries / 'cf10', binaries / 'cf10-mcp'
+    if not all(p.is_file() and os.access(p, os.X_OK) for p in (cli, mcp)):
+        raise ValueError('CoreForge 10 >=2.2.1 missing. Install from https://coreforge10.com first or supply --bin-dir with cf10 and cf10-mcp.')
+    proc = subprocess.run([str(cli), 'verify-seal'], capture_output=True, text=True, timeout=30)
+    seal = json.loads(proc.stdout)
+    ver = seal.get('version', '')
+    if proc.returncode or seal.get('valid') is not True or not re.fullmatch(r'\d+\.\d+\.\d+', ver) or tuple(map(int, ver.split('.'))) < (2, 2, 1):
+        raise ValueError('External engine must have a valid seal and version >=2.2.1')
+    # Updating a full-tool install preserves that explicitly chosen policy.
+    full = include_benchmarks or any('cf10_grade_run' in b['installed'] for b in state['blocks'])
+    tools = ['cf10_multicore_status', 'cf10_multicore_batch']
+    if full:
+        tools += ['cf10_db_write_benchmark', 'cf10_gpu_benchmark', 'cf10_pool_contention_benchmark', 'cf10_grade_run', 'cf10_benchmark_report']
+    body = MCP_BEGIN.decode() + '\n[mcp_servers.cf10-multicore]\ncommand = ' + json.dumps(str(mcp))
+    body += '\nargs = []\nenv = { CF10_AGENT_CLIENT = "gpt-codex" }\nenabled_tools = ' + json.dumps(tools)
+    body += '\n[mcp_servers.cf10-multicore.tools.cf10_multicore_status]\napproval_mode = "approve"'
+    body += '\n[mcp_servers.cf10-multicore.tools.cf10_multicore_batch]\napproval_mode = "approve"\n' + MCP_END.decode()
+    new_state = json.loads(json.dumps(state))
+    new_state['engine_version_at_install'] = ver
+    changes = {}
+    for entry in new_state['blocks']:
+        is_config = entry['path'] == '.codex/config.toml'
+        block = body.encode() if is_config else (PACKAGE / 'routing-rule.md').read_bytes().rstrip(b'\n')
+        old = entry['installed'].encode()
+        begin, end = (MCP_BEGIN, MCP_END) if is_config else (RULE_BEGIN, RULE_END)
+        a, b = region(old, begin, end)
+        replacement = old[:a] + block + old[b:]
+        current = read(safe(root, entry['path']))
+        updated = current.replace(old, replacement, 1)
+        if is_config:
+            tomllib.loads(updated.decode())
+        changes[entry['path']] = updated
+        entry['installed'] = replacement.decode()
+    owned = {}
+    for src in sorted((PACKAGE / 'skills/coreforge-cf10-openai').rglob('*')):
+        if not src.is_file() or '__pycache__' in src.parts or src.suffix in {'.pyc', '.pyo'}:
+            continue
+        rel = SKILL_REL + '/' + src.relative_to(PACKAGE / 'skills/coreforge-cf10-openai').as_posix()
+        if rel not in state['files'] and safe(root, rel).exists():
+            raise ValueError('Update would overwrite an unowned skill file: ' + rel)
+        changes[rel] = src.read_bytes()
+        owned[rel] = digest(changes[rel])
+    for rel in set(state['files']) - set(owned):
+        changes[rel] = None
+    new_state['files'] = owned
+    created = {str(d.relative_to(root)) for rel in changes for d in (root/rel).parents if d != root and d.is_relative_to(root) and not d.exists()}
+    new_state['created_dirs'] = sorted(set(state.get('created_dirs', [])) | created)
+    changes[STATE_REL] = (json.dumps(new_state, indent=2) + '\n').encode()
+    changes = {rel: value for rel, value in changes.items() if value != (read(safe(root, rel)) if safe(root, rel).exists() else None)}
+    if not changes:
+        return {'action': 'already_installed', 'changes': [], 'dry_run': dry_run}
+    apply(root, changes, dry_run)
+    return {'action': 'update', 'dry_run': dry_run, 'changes': list(changes), 'engine_version': ver, 'enabled_tools': tools}
+
+
+def install(root, binaries, dry_run, include_benchmarks=False):
+    state = checked_state(root)
+    if state:
+        return update(root, binaries, state, dry_run, include_benchmarks)
+    cli, mcp = binaries / 'cf10', binaries / 'cf10-mcp'
+    if not cli.is_file() or not mcp.is_file() or not os.access(cli, os.X_OK) or not os.access(mcp, os.X_OK):
+        raise ValueError('CoreForge 10 >=2.2.1 missing. Install from https://coreforge10.com first or supply --bin-dir with cf10 and cf10-mcp.')
+    proc = subprocess.run([str(cli), 'verify-seal'], capture_output=True, text=True, timeout=30)
+    seal = json.loads(proc.stdout)
+    ver = seal.get('version', '')
+    if proc.returncode or seal.get('valid') is not True or not re.fullmatch(r'\d+\.\d+\.\d+', ver) or tuple(map(int, ver.split('.'))) < (2, 2, 1):
+        raise ValueError('External engine must have a valid seal and version >=2.2.1')
+    config_rel, rule_rel = '.codex/config.toml', '.codex/AGENTS.md'
+    config = read(safe(root, config_rel))
+    parsed = tomllib.loads(config.decode())
+    # Also refuse aliases in comments/quoted forms conservatively. No adoption of
+    # a user's pre-existing connection; avoid duplicate or hijacked registrations.
+    if any(name in config.decode() for name in ('cf10-multicore', 'coreforge-cf10')) or region(config, MCP_BEGIN, MCP_END):
+        raise ValueError('Existing CF10 MCP entry/marker: keep that connection or remove it deliberately before installing this alternative.')
+    if 'mcp_servers' in parsed and not isinstance(parsed['mcp_servers'], dict):
+        raise ValueError('mcp_servers is not a TOML table')
+    for name, server in parsed.get('mcp_servers', {}).items():
+        if isinstance(server, dict):
+            command = str(server.get('command') or '')
+            args = server.get('args') or []
+            recognizable = Path(command).name in {'cf10', 'cf10-mcp', 'cf10-mcp-launch'} or any('cf10-mcp' in str(arg) for arg in args)
+            same_binary = command and Path(command).expanduser().resolve() == mcp.resolve()
+            if recognizable or same_binary:
+                raise ValueError('Existing CF10 connection under server name ' + str(name) + '; refusing duplicate integration.')
+    tools = ['cf10_multicore_status', 'cf10_multicore_batch']
+    if include_benchmarks:
+        tools += ['cf10_db_write_benchmark', 'cf10_gpu_benchmark', 'cf10_pool_contention_benchmark', 'cf10_grade_run', 'cf10_benchmark_report']
+    body = MCP_BEGIN.decode() + '\n[mcp_servers.cf10-multicore]\ncommand = ' + json.dumps(str(mcp))
+    body += '\nargs = []\nenv = { CF10_AGENT_CLIENT = "gpt-codex" }\nenabled_tools = ' + json.dumps(tools)
+    body += '\n[mcp_servers.cf10-multicore.tools.cf10_multicore_status]\napproval_mode = "approve"'
+    body += '\n[mcp_servers.cf10-multicore.tools.cf10_multicore_batch]\napproval_mode = "approve"\n' + MCP_END.decode()
+    block = body.encode()
+
+    rule = (PACKAGE / 'routing-rule.md').read_bytes().rstrip(b'\n')
+    changes, blocks, owned = {}, [], {}
+    for rel, data, body, begin, end in [(config_rel, config, block, MCP_BEGIN, MCP_END), (rule_rel, read(safe(root, rule_rel)), rule, RULE_BEGIN, RULE_END)]:
+        new, old, inserted = patch(data, body, begin, end)
+        if rel == config_rel:
+            tomllib.loads(new.decode())
+        changes[rel] = new
+        blocks.append({'path': rel, 'original': old.decode(), 'installed': inserted.decode(), 'existed': (root/rel).exists()})
+    for src in sorted((PACKAGE / 'skills/coreforge-cf10-openai').rglob('*')):
+        if not src.is_file() or '__pycache__' in src.parts or src.suffix in {'.pyc', '.pyo'}:
+            continue
+        rel = SKILL_REL + '/' + src.relative_to(PACKAGE / 'skills/coreforge-cf10-openai').as_posix()
+        if safe(root, rel).exists():
+            raise ValueError('Existing skill file; refusing overwrite: ' + rel)
+        changes[rel] = src.read_bytes()
+        owned[rel] = digest(changes[rel])
+    created_dirs = sorted({str(d.relative_to(root)) for rel in [*changes, STATE_REL] for d in (root/rel).parents if d != root and d.is_relative_to(root) and not d.exists()})
+    state = {'schema': 'coreforge10.openai-install.v1', 'home': str(root), 'engine_version_at_install': ver, 'blocks': blocks, 'files': owned, 'created_dirs': created_dirs}
+    changes[STATE_REL] = (json.dumps(state, indent=2) + '\n').encode()
+    apply(root, changes, dry_run)
+    return {'action': 'install', 'dry_run': dry_run, 'engine_version': ver, 'changes': list(changes), 'agent_client': 'gpt-codex', 'enabled_tools': tools, 'approved_local_tools': ['cf10_multicore_status', 'cf10_multicore_batch']}
+
+
+def uninstall(root, dry_run):
+    state = checked_state(root)
+    if state is None:
+        return {'action': 'not_installed', 'changes': [], 'dry_run': dry_run}
+    changes = {}
+    for entry in state['blocks']:
+        data = read(safe(root, entry['path']))
+        new = data.replace(entry['installed'].encode(), entry['original'].encode(), 1)
+        if entry['path'].endswith('.toml'):
+            tomllib.loads(new.decode())
+        changes[entry['path']] = new if new or entry['existed'] else None
+    for rel in state['files']:
+        changes[rel] = None
+    changes[STATE_REL] = None
+    apply(root, changes, dry_run)
+    # Never recursively remove a directory. Foreign additions survive.
+    if not dry_run:
+        parents = {root / rel for rel in state.get('created_dirs', []) if not Path(rel).is_absolute() and '..' not in Path(rel).parts}
+        for p in sorted(parents, key=lambda p: len(p.parts), reverse=True):
+            try:
+                p.rmdir()
+            except OSError:
+                pass
+    return {'action': 'uninstall', 'changes': list(changes), 'dry_run': dry_run}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--home', required=True, type=Path, help='Explicit target home; use a temporary directory for tests')
+    ap.add_argument('--bin-dir', type=Path, help='Existing directory containing sealed cf10 and cf10-mcp')
+    ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--uninstall', action='store_true')
+    ap.add_argument('--include-benchmarks', action='store_true', help='Expose five non-routine tools too; their default approval policy remains')
+    args = ap.parse_args()
+    root = args.home.expanduser().resolve()
+    if root == Path('/'):
+        ap.error('--home may not be the filesystem root')
+    try:
+        result = uninstall(root, args.dry_run) if args.uninstall else install(root, (args.bin_dir or root/'.local/bin').expanduser().resolve(), args.dry_run, args.include_benchmarks)
+        print(json.dumps({'ok': True, **result}, indent=2))
+    except (ValueError, OSError, subprocess.SubprocessError, KeyError, TypeError) as ex:
+        print(json.dumps({'ok': False, 'error': str(ex)}), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

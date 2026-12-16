@@ -1,0 +1,25 @@
+#!/bin/sh
+# Transparent startup only: no prompt proxy, downloaded code, or resident wrapper.
+set -eu
+if [ -n "${CF10_MCP_BIN:-}" ]; then
+    BIN=$CF10_MCP_BIN
+elif [ -x "$HOME/.local/bin/cf10-mcp" ]; then
+    BIN=$HOME/.local/bin/cf10-mcp
+else
+    BIN=$(command -v cf10-mcp || true)
+fi
+if [ -z "$BIN" ] || [ ! -x "$BIN" ]; then
+    echo 'CoreForge 10 binary (cf10-mcp >= 2.2.1) not found. Install CoreForge 10 from https://coreforge10.com first, or set CF10_MCP_BIN to its absolute path.' >&2
+    exit 127
+fi
+CLI=$(dirname "$BIN")/cf10
+if [ ! -x "$CLI" ]; then
+    echo 'Companion cf10 CLI missing beside cf10-mcp; reinstall the sealed CoreForge 10 distribution.' >&2
+    exit 127
+fi
+SEAL=$("$CLI" verify-seal) || { echo 'CoreForge 10 seal verification failed.' >&2; exit 1; }
+printf '%s' "$SEAL" | grep -Eq '"valid"[[:space:]]*:[[:space:]]*true' || { echo 'CoreForge 10 seal invalid.' >&2; exit 1; }
+VERSION=$(printf '%s' "$SEAL" | sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([0-9][0-9.]*\)".*/\1/p')
+printf '%s\n' "$VERSION" | awk -F. 'NF==3 && ($1>2 || ($1==2 && ($2>2 || ($2==2 && $3>=1)))) {ok=1} END {exit !ok}' || { echo 'CoreForge 10 >=2.2.1 required; update the external engine.' >&2; exit 1; }
+export CF10_AGENT_CLIENT=gpt-codex
+exec "$BIN" "$@"
