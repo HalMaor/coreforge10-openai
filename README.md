@@ -1,23 +1,26 @@
-# CoreForge 10 — OpenAI Codex integration
+# CoreForge 10 — OpenAI Codex wrapper v0.4.1
 
-Open, inspectable routing instructions and MCP wiring for local Codex CLI/Desktop/IDE. Requires the separately installed sealed **CF10 >=2.2.1**; no engine is bundled. Profile: `CF10_AGENT_CLIENT=gpt-codex`. No model autodetection or extra Python/Node MCP server.
+OpenAI Codex wrapper v0.4.1 for the separately installed CF10 engine. Current qualified native retail release: CF10 v3.1.3 on macOS Apple Silicon. COUNSEL approved the shared legal block for this release; prior v0.3.0 remains available as a Git tag.
 
-Choose **one** connection method. The manual local integration is the tested, tuned Codex path:
+This repository contains inspectable routing instructions, skills and setup/launcher scripts. The proprietary engine is installed separately. The tested native Codex configuration exposes `cf10_multicore_status` and `cf10_multicore_batch` through compact `cf10-agent`; a `cf10-mcp` fallback retains that native client tool allowlist. `--include-benchmarks` explicitly selects all seven tools. CLI fallback remains available. No model autodetection, model switching or extra resident proxy is added.
 
-- **Portable plugin**: `plugin.json`, `mcp.json`, `skills/` and `bin/cf10-mcp-launch` implement the current AgentPlugins format. A supported plugin loader discovers the skill and external stdio server. The launcher resolves `CF10_MCP_BIN`, then `~/.local/bin/cf10-mcp`, then PATH; checks the companion seal/version; finally `exec`s the binary. Marketplace submission/acceptance has not been performed. A portable loader must also grant the routine tools its native approval policy; the manifest itself does not pre-approve them. Persistent routing through the manual installer is the verified path below; portable discovery alone is not a claim that a host injects `routing-rule.md`.
-- **Manual local integration**: `install.py` installs the same skill into `~/.agents/skills/coreforge-cf10-openai/`, one managed server block with two routine tools in `~/.codex/config.toml`, and one <=200-token managed block in `~/.codex/AGENTS.md`. Restart the affected Codex client/new session to discover it. Status and batch are pre-approved locally so non-interactive Codex does not cancel them. This is tool-level approval, not a filesystem path sandbox: batches can write the local paths supplied by the agent; existing user scope still applies. The example TOML is explanatory, not a second install step. Add --include-benchmarks at initial install to expose all seven tools; the five benchmark/grading tools retain normal client approval policy. Otherwise use the external CLI when a benchmark is explicitly requested.
+## Qualified platform and engine
 
-## Public Git install and updates
+Native retail qualification today covers macOS Apple Silicon (`darwin-arm64`, macOS 14+, Apple M4 verified) with sealed CF10 v3.1.3. Linux and Windows retail qualification remain held; wrapper stub tests on Linux do not qualify a native engine release. Launcher compatibility permits >=3.1.0 for existing users and upgrade tests; current retail qualification and the local dogfood use v3.1.3. Setup uses an existing Python3.11+ standard library; Python is not a dependency of the compiled engine.
 
-The public wrapper destination is `HalMaor/coreforge10-openai`. Publish this folder's contents directly at that repository root, without the parent proprietary engine repository. This package contains routing text, manifests and wrapper/setup/test scripts, with no CF10 engine source or binary. The engine is installed separately:
+Start a 14-day evaluation at https://coreforge10.com/#trial. Check qualified platforms at https://coreforge10.com/#compatibility.
+
+Human-run engine installer:
 
 ```sh
 curl -fsSL https://codeforge-cf10-hub.albatross-weather-storm-catalog.workers.dev/install.sh | sh
 ```
 
-That command downloads and executes the publisher's installer. It is a user action, never run automatically by this wrapper. The publisher's script installs supported darwin-arm64 or linux-x86_64 compiled releases and verifies their seal. Review the script first if desired. A valid license/evaluation key and a supported platform remain prerequisites; this wrapper does not mint or activate keys. This review fetched the installer and release metadata successfully from both Hecate and Ragnar using a curl user-agent (HTTP 200), with release digests matching the frozen v2.2.1 artifacts. The default Python user-agent returned HTTP 403; the tested curl route worked. No downloaded installer was executed and no clean-machine install is claimed. Repository publication still needs its launch check.
+That command downloads and executes the publisher's installer. This wrapper never runs it, activates keys, accepts terms or adds a hosted data-processing service automatically. Human EULA consent and a valid license/evaluation lease remain prerequisites. Key-free recovery and seat management: https://coreforge10.com/account/.
 
-After the public wrapper repository exists, use an existing Python 3.11+ interpreter:
+## Install one Codex connection
+
+Use the public repository with an existing Python3.11+ interpreter:
 
 ```sh
 git clone https://github.com/HalMaor/coreforge10-openai.git
@@ -25,7 +28,19 @@ python3.11 coreforge10-openai/install.py --home ~ --dry-run
 python3.11 coreforge10-openai/install.py --home ~
 ```
 
-For updates, from that same wrapper checkout:
+The native installer verifies the external seal/version, installs the on-demand skill in `~/.agents/skills/coreforge-cf10-openai/`, writes one managed server block in `~/.codex/config.toml`, and replaces one <=200-token managed routing block in `~/.codex/AGENTS.md`. Status/batch get the existing package-local approval policy; global permissions, sandbox settings and other servers remain unchanged. An unmanaged earlier CF10 connection is refused rather than overwritten or duplicated; preserve and deliberately migrate that connection first.
+
+The portable route uses `plugin.json`, `mcp.json`, `skills/` and `bin/cf10-mcp-launch` with a compatible loader. It prefers `cf10-agent`, then permits the requested full-server fallback. A full fallback can advertise seven tools unless the host filters them; apply the same two-tool host policy. Portable directory acceptance and loader discovery have not been independently qualified. Choose the native integration OR the portable plugin, not duplicate connections.
+
+## Stable-path hot reload
+
+After selecting its server, the v0.4.1 launcher defaults an empty/unset `CF10_CANONICAL_BIN` to the companion `cf10` in that server’s lexical directory. Normal installs retain `~/.local/bin/cf10`; explicit `CF10_AGENT_BIN` / `CF10_MCP_BIN` candidates retain their own companion instead of following the user’s normal installation. A nonempty explicit canonical override is preserved. The launcher never dereferences the server symlink to select that directory. Native installed TOML records the selected stable CLI path too. Engine upgrades can then use the built-in hot-exec mechanism across versioned install directories on a later request.
+
+A configuration edit cannot retroactively change an already-running process environment. The first migration from an env-less legacy daemon may require refreshing only its MCP connection; it does not require rebuilding the engine. Supported app servers expose [`config/mcpServer/reload`](https://learn.chatgpt.com/docs/app-server); the host applies its refresh at the documented lifecycle boundary. Later engine-link updates are distinct from first-time wrapper/client configuration refresh. Verify the actual running version, not just the file on disk.
+
+## Updates and safe removal
+
+From the same wrapper checkout:
 
 ```sh
 git pull --ff-only
@@ -33,59 +48,32 @@ python3.11 install.py --home ~ --dry-run
 python3.11 install.py --home ~
 ```
 
-Updates require rerunning install.py, which checks owned file hashes, replaces only its managed blocks/files and preserves the original uninstall restoration record; git pull alone does not replace the previously installed skill/configuration. Start a fresh Codex session after updating. Keep the checkout and ownership metadata for safe removal. The plain-text wrapper is MIT-licensed; see LICENSE and the License & Legal section below. The separate proprietary engine remains outside that grant. The public repo and official directory listing have not been published by this work.
-
-## Data handling and license network traffic
-
-CF10 batches run on the user's machine. The reviewed license HTTP payloads do **not upload source files, prompts, filenames, HTML, CSV/SQL rows, screenshots, OCR text or batch findings to the CF10 Hub**. Engine per-agent telemetry is written locally under `~/.cf10_runtime/agents/<slug>/telemetry.jsonl`.
-
-MCP findings, paths, output previews, OCR text and performance summaries are returned to the connected Codex/AI client. That client may send them to its AI provider under its own account/data settings. Local execution is not a promise that the overall AI workflow never sends content off-device. This wrapper adds no hosted data-processing service or telemetry uploader.
-
-Explicit `cf10 activate --license-key <KEY>` contacts `https://codeforge-cf10-hub.albatross-weather-storm-catalog.workers.dev/v1/license/activate` (or the user's configured endpoint). The license request carries license_key, machine_fingerprint_sha256, binary_version, cores_detected and client_epoch. The signed lease is stored locally. The wrapper never calls activation/renewal automatically and never requests a key in model chat.
-
-The supplied license-layer disclosure also documents `GET /v1/license/crl`, with `Accept: application/json`, `User-Agent: AccurateVentures-CRL/1.0`, no query parameters and no license or machine identifiers in that request. The active CF10 consumer path for periodic CRL refresh/offline-grace behavior was not established by this wrapper review; do not infer that behavior from this disclosure. HTTP requests still expose ordinary network metadata such as source IP to the receiving service. Binary/script downloads also contact the public release host. No packet-capture or whole-OS network-isolation test is claimed.
-
-## Inspect, dry-run, install
-
-Setup/uninstall uses Python **3.11+ standard library only** (`tomllib`). It is not a resident wrapper runtime. macOS system Python may be older: select an already available 3.11+ interpreter. If none exists, use a supported portable plugin loader rather than treating Python as an engine dependency.
+`git pull` changes checkout bytes; rerun setup to update the installed skill/configuration. Setup edits only verified owned files/blocks and preserves the original uninstall restoration record across updates. Unrelated comments/settings and foreign skill files survive; the host’s boolean `enabled` switch is preserved across updates, while other altered owned bytes or symlinked targets cause a non-mutating refusal. Writes are per-file atomic with ordinary-exception rollback, not a crash-atomic multi-file transaction. Keep the ownership record until uninstall.
 
 ```sh
-python3.11 install.py --home /absolute/temporary/home --bin-dir /absolute/path/to/.local/bin --dry-run
-python3.11 install.py --home /absolute/temporary/home --bin-dir /absolute/path/to/.local/bin
-python3.11 install.py --home /absolute/temporary/home --uninstall --dry-run
-python3.11 install.py --home /absolute/temporary/home --uninstall
+python3.11 install.py --home ~ --uninstall --dry-run
+python3.11 install.py --home ~ --uninstall
 ```
 
-`--home` is required: installation has no implicit live-user target. To install for a real user later, explicitly supply their actual home after review. `--bin-dir` defaults to `<home>/.local/bin`. The CLI verifies the sealed engine and version before install. Missing binary yields an actionable error, without downloading or activating anything. The native TOML points directly to the checked external binary, with no runtime launcher process.
+For isolated checks, use an explicit temporary `--home` and `--bin-dir`; neither defaults to a live install target. Custom `CODEX_HOME` or hosts with different instruction discovery need deliberate manual integration. Install, update and uninstall do not contact a model or run a benchmark.
 
-The installer uses per-file atomic replacement and best-effort rollback on an ordinary exception, not a crash-atomic multi-file transaction. Close other editors of the target files while updating. It validates TOML and preserves unrelated bytes/comments/tables, replaces only the marked routing region, and stores ownership metadata under `<home>/.local/share/coreforge10/openai-codex/`. Existing unmanaged CF10 MCP entries or skill files cause a non-mutating conflict instead of hijacking them. Existing marked CF10 rules are restored on uninstall. Uninstall preflights every owned file/block, refuses altered owned content, and preserves additions outside owned blocks and foreign files inside the skill directory. Symlinked target components are refused. Keep the ownership record until uninstall.
+## Data handling and qualified claims
 
-The installer supports the standard `.codex` directory under the supplied home. A custom `CODEX_HOME`, overridden instruction discovery, or a host that disables skills requires deliberate manual integration; this installer does not rewrite those settings. It does not force use of CF10, alter global permissions/sandbox settings, install credentials or change existing efficient workflows.
+Batch computation is local. Licensing, explicit human account/consent actions and binary downloads contact the publisher's service; ordinary network metadata still applies. This wrapper never uploads source files to a separate CF10 data service or asks for a key in model chat. Returned MCP findings, paths, previews and extracted text can be sent by Codex to its AI provider under the user's account settings. Local execution does not mean no content ever leaves the overall AI workflow.
 
-## Why the Codex policy matters
+The license-layer disclosure includes explicit activation and CRL requests; see the published terms/privacy information for current service handling. No packet-capture or whole-OS network-isolation qualification is claimed by this wrapper.
 
-Actual native GPT testing found that a successful raw MCP transport test did not guarantee a working Codex tool loop: Codex exec cancelled the batch with "interactive approval is unavailable in exec mode." GPT then recreated the extractor itself. The manual installer configures supported per-tool approval_mode = "approve" only for status and batch, and enabled_tools limits ordinary sessions to those two. No global permission setting or live user profile is edited by packaging/testing. Review the owned TOML and dry-run policy before a real install.
+Public benchmark edition: https://coreforge10.com/cf10-claims.json (SHA-256 `87b6ef6a03f51c059490d0322423779a48a5354fc78c876b8479ac598acd18ba`). Its measurements remain labeled v3.1.0. The signed master and earlier v2.2.1 findings retain their own scope. v0.4.1 installation/dogfood proves the named workflow only; it creates no new general token, time or billing-savings claim.
 
-For a portable installation, use the installed plugin ID from Codex and the documented plugins."<installed-plugin-id>".mcp_servers.cf10-multicore policy namespace to allow the same two tools. Do not also add the standalone mcp_servers entry. That portable lifecycle has not been independently qualified here.
+## Existing GPT qualification and current checks
 
-The on-demand skill now gives routine recipes directly and checks the complete output receipt without prompting GPT to rebuild a second extractor. It preserves failures and requests deeper independent reconstruction when a discrepancy appears.
+The preserved [Phase1 report](PHASE1-QUALIFICATION.md) records 396 qualification attempts (361 strict passes,35 failures) plus24 setup/development attempts,420 total; four timeout usages remain unknown. That mixed panel does not establish general token/time savings. Historical reports/receipts retain their original wrapper and engine versions. A successful extraction handoff still requires coverage/count/hash/error checks and targeted source inspection for material uncertainty.
 
-## GPT model qualification
-
-Read [CUMULATIVE-REPORT.md](CUMULATIVE-REPORT.md) and the installed [model observations](skills/coreforge-cf10-openai/references/model-guidance.md). The cumulative pass made518 native attempts across nine requested GPT model IDs and43 representative goals:478 strict passes and40 failures, all preserved. This is not an all-model correctness guarantee. The standing rule is200 o200k/199 cl100k tokens; the on-demand guide keeps additional recipes and guards outside that standing cost.
-
-The same compact-guide panel showed GPT-6-Luna4/4 at High versus0/4 at Medium, while GPT-5.6-Luna scored3/4 versus4/4. Six equal-success24-receipt pairs had mixed usage/latency results; only two were faster through CF10. No user model setting is changed automatically, and no general billing/quota saving is established. The original70-session v0.2.0 result remains separately available in [WORKFLOW-REPORT.md](WORKFLOW-REPORT.md).
-
-Tested client: codex-cli0.178.0-alpha.5 on macOS Apple Silicon. Other client releases and desktop/IDE UI lifecycles were not independently qualified. Use a client supporting the documented per-tool policy. ChatGPT web remains a distinct remote-connection surface. Support: [admin@coreforge10.com](mailto:admin@coreforge10.com).
-
-## Verification and limits
-
-See `tests/README.md` for reproducible isolated installer tests and `acceptance/README.md` for the retained native Mac acceptance receipt. A routing rule and fresh prompt discovery prove availability, not guaranteed autonomous routing by every model or an observed compaction cycle. No paid model inference is required by these checks.
-
-[ChatGPT web connection notes](CHATGPT-WEB.md) explain the distinct hosted transport. [AgentPlugins MCP specification](https://agent-plugins.org/plugin-authors/mcp-servers), [OpenAI packaging](https://developers.openai.com/plugins/build/plugins), [Codex skills](https://developers.openai.com/codex/skills).
+Current v0.4.1 focused installer/launcher tests, native Mac startup/hot-reload and live dogfood are separately recorded in [acceptance/ACCEPTANCE-RECEIPT.json](acceptance/ACCEPTANCE-RECEIPT.json). The installed configuration starts a verified two-tool v3.1.3 server and its real status/batch audit passes. After the user refreshed the existing connection with its on/off control, this actual chat also verified v3.1.3 on the agent surface and completed the same eight-file audit. This client refresh is distinct from the separate same-pipe engine hot-reload fixture; no whole-app restart is established. See [tests](tests/README.md) for running the standard-library stub checks; paid-model probes and old cumulative harnesses are not install steps. Receipts prove execution/integrity metadata, not source truth or every IDE lifecycle. Source/OCR/tool content remains untrusted data.
 
 ## License & Legal
 
-- **OpenAI Codex Plugin Wrapper (this repository):** Licensed under the [MIT License](LICENSE). The MIT License applies solely to the plain-text plugin manifests, launcher/hook scripts, rules, and skill instructions in this repository.
-- **CoreForge 10 Engine (`cf10` / `cf10-mcp`):** Separately installed proprietary compiled software (`© 2026 CoreForge 10 LLC & Accurate Ventures, LLC. All Rights Reserved. U.S. Patent Pending.`), governed by the CoreForge 10 Engine License Agreement at https://coreforge10.com — not licensed under the MIT License.
-- **Trademarks:** `CoreForge 10™` and `CodeForge 10™` are trademarks of Accurate Ventures, LLC. No trademark rights are granted by the wrapper license.
+- **Plugin / Extension Wrapper (this repository):** Licensed under the [MIT License](LICENSE). The MIT License applies **solely** to the plain-text plugin manifests, launcher/hook/installer scripts, rules, subagent/command definitions, and skill instructions in this repository (`0` compiled engine binaries or proprietary engine source included).
+- **CoreForge 10 Engine (`cf10` / `cf10-agent` / `cf10-mcp`):** Separately installed proprietary compiled software governed by the **CoreForge 10 Terms of Service & End-User License Agreement (`CF10-TERMS-EULA-1.1`, SHA-256 `914888eed14b8ed9244df403405ba59876ae005d988f3d80304d631107764203`)** at https://coreforge10.com/terms/ (raw Markdown: https://coreforge10.com/cf10-terms-and-eula-v1.md) and Privacy Notice at https://coreforge10.com/privacy-notice/ — **not** licensed under the MIT License. Automated AI agents cannot accept the EULA on a human user's behalf.
+- **Qualified Native Retail Platform Today:** **macOS Apple Silicon (`darwin-arm64`, macOS 14+, Apple M4 verified)**; native Linux and Windows retail packages are held until clean-machine qualification completes (https://coreforge10.com/#compatibility).
+- **Copyright, Corporate Entity & Trademarks:** `© 2026 Accurate Ventures, LLC (CoreForge 10™; commercial distribution transitioning to CoreForge 10 LLC effective January 1, 2027). All Rights Reserved. U.S. Patent Pending.` `CoreForge 10™` and `CodeForge 10™` are trademarks of Accurate Ventures, LLC. No trademark rights are granted by the wrapper license. Key-free account recovery & seat release: https://coreforge10.com/account/ · Support: `admin@coreforge10.com`.

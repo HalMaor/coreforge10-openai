@@ -1,44 +1,39 @@
-# Local adapter recipes (CF10 >=2.2.1)
+# CF10 >=3.1.0 adapters and boundaries
 
-The [seven captured MCP schemas](mcp-tools.v221.json) are an on-demand v2.2.1 reference. The host supplies the authoritative MCP `tools/list` schemas. The package does not fork those schemas or serve a second MCP process. Seven tool names are stable; `cf10_multicore_batch` selects one of eight adapters.
+The external host tools/list is schema authority. Captured native Mac v3.1.0 references: [compact schema](mcp-tools.agent.v310.json), [full schema](mcp-tools.full.v310.json), [OpenAI describe](describe.v310.json). These are metadata captures, not reader/runtime or performance proof. Compact cf10-agent has status/batch; full cf10-mcp adds five benchmark tools. Use one connection. adapter:"describe" returns engine-owned recipes when needed. mcp-tools.v221.json is HISTORICAL v2.2.1 evidence, not a current capability limit.
 
-| Tool | Use |
-|---|---|
-| `cf10_multicore_status` | Version, seal, license/trial, workers, hardware availability. |
-| `cf10_multicore_batch` | Execute an eligible local batch using a recipe below. |
-| `cf10_db_write_benchmark` | Explicitly requested local SQLite throughput and full-table parity tests. |
-| `cf10_gpu_benchmark` | Explicitly requested hardware numeric benchmark; retain fallback/backend labels. |
-| `cf10_pool_contention_benchmark` | Explicitly requested publishing-lane contention test. |
-| `cf10_grade_run` | Record a requested benchmark review; not mandatory per ordinary call. |
-| `cf10_benchmark_report` | Read existing benchmark receipts. |
+## Reader routes
 
-## Batch envelope
+document_chunk_extract handles native/scanned/mixed PDFs (OCR where available), DOCX, XLSX and saved HTML. shared_config.text_output_path requests page-marked full text. max_tokens_per_part bounds parts; follow actual part metadata and check all needed pages/files. Previews/chunks alone are not full text. Missing OCR/backend or corrupt pages remain explicit.
 
-```json
-{"adapter":"document_chunk_extract","shared_config":{"input_path":"/absolute/pages.json","max_summary_tokens":650},"output_sink_path":"/absolute/leads.jsonl"}
-```
+structured_doc_extract handles known-label tables/forms to SQLite/CSV/JSONL via output_sink_path. Sample 2-3 documents from the existing text handoff first. Pass fields with exact labels and type; missing labels return null. Example:
+    {"name":"statement_date","labels":["Statement Date"],"type":"date"}
+Inspect sheet/table coverage and warnings; do not assume formula evaluation or arbitrary reasoning.
 
-`pool` optionally selects `data`, `publishing`, or `gpu`. `return_all_items` defaults false; keep complete output in the sink. `force_batch` is an explicit exception, not a default. `sqlite_sink_path` requests a local SQLite sink; confirm authorization and path first. Do not point a test at a live database. Summary-budget failure `summary_token_budget_unreachable` is a failure, not a truncated success.
+Saved HTML records can use doc_id plus html/text. Contact extraction filters reserved/example/disposable/noreply-style addresses and some reserved phones; it is not lossless syntax cleanup. Use native parsing for exact preservation. sink_scope:"logical_all" retains logical rows; unique_all permits deduplication. Neither restores filtered contacts.
 
-| Adapter | Useful `shared_config` fields / inputs |
-|---|---|
-| `codebase_file_scan` | `root_dir`, `glob`, `regex_rules` (map of names to regex), `max_summary_tokens`; inspect `compact_findings`, `truncated_files`, and uncapped `per_rule_match_totals`. Read only relevant flagged windows next. |
-| `gpu_semantic_index` | `root_dir`, `glob`, `query`, `top_k`; shared-keyword BM25 discovery, cached vector scoring. Check returned paths and lines; known names go to `rg -n`. |
-| `document_chunk_extract` | `input_path` containing records with `doc_id`, `html` or `text`; use `output_sink_path` for all extracted leads. Compare IDs and fields with the required task output, not preview length. |
-| `property_contact_etl` | `input_path` with contact/property records; request a complete sink; use sink_scope: logical_all to retain uncontactable/duplicate records, unique_all for deliberate deduplication, or default unique_actionable only for lead lists. Verify missing-contact states. |
-| `d1_sql_pack` | `input_path`, `table`, `columns`; inspect statement-size and full-value parity. SQL preparation is not remote D1 execution. |
-| `partner_compute` | Deterministic JSON record audit only: required_fields, regex_rules and numeric_thresholds (strict greater-than). It does not execute arbitrary Python, general arithmetic or language-model reasoning. Numeric-type validation is separate; preserve original-record identity when reporting failures. |
-| `gpu_spatial_matrix` | Records: id, lat, lon. Config: anchors (id/lat/lon/value), radius_miles; optional min_corroborating_hits/min_anchor_value. Validate present finite coordinate values first; the engine may default an omitted coordinate to zero. Zero itself is valid. Use provided coordinates, not invented geocoding. Confirm spherical miles and admitted pair cap. Numeric tolerance and full-job wall time differ from shader timing. |
-| `gpu_vision_ocr` | `root_dir`, `include_exts:[".png"]`, or `input_path` with `image_path`; use >=4 images and optionally `pool:"gpu"`. Verify extracted fields against images/known truth; retain `adapter_status`, `ocr_error`, backend and per-image failures. |
+## Streaming reduction
 
-## CLI fallback
+large_file_reduce: input_path, dotted nested fields, filter, group_by, sum_field, strict_parse:true. Filter forms include lists, {"min":500,"max":599}, {"between":[500,599]}, ">=500", {"regex":"^5"}. For raw logs use named-capture line_pattern or filter_regex. emit:"lines" plus emit_where selects raw lines into a raw-log sink.
 
-The external CLI supports the same adapters without a Python/Node MCP proxy:
+Compact GRP returns top groups inline. It does not guarantee all distinct groups. Top-level wire_format:"json" requests the full bounded list (up to 50); inspect overflow/truncation and reconcile before claiming exhaustive grouping. Do not reopen input merely to recompute successful returned aggregates. Missing fields, malformed input, strict parse failures and partial status need escalation. Do not enable overwrite_on_partial by default.
 
-```sh
-~/.local/bin/cf10 run-batch --adapter document_chunk_extract \
-  --shared-config '{"input_path":"/absolute/pages.json","max_summary_tokens":650}' \
-  --output-sink /absolute/leads.jsonl --enforce-routing-skip --agent-client gpt-codex
-```
+## Other adapters
 
-Unlike MCP, CLI routing enforcement is opt-in: include `--enforce-routing-skip`. A skipped task still needs the ordinary direct fallback. Do not run grading or benchmark suites merely to initialize a normal task.
+- gpu_vision_ocr: >=4 images; combined text_output_path; optional pool:"gpu". Preserve backend, adapter_status, ocr_error, per-image/page failures.
+- codebase_file_scan: root/glob plus named regex_rules; inspect relevant matches and truncation. Hidden/build directories need explicit scope, e.g. include_ignored_dirs:true.
+- gpu_semantic_index: queries, terms, top_k. Discovery is not proof of behavior; use native for known symbols.
+- d1_sql_pack: large CSV/JSONL to SQLite/D1 preparation. Generic data: normalize_contacts:false, strict_parse:true. Check affinities, NULLs and SQL byte admission limits; no remote execution authority.
+- partner_compute: record checks with required_fields, regex_rules and strict greater-than numeric_thresholds. Not arbitrary Python/arithmetic; present/nonempty is not type/schema validation.
+- gpu_spatial_matrix: input id/lat/lon plus inline anchors or v3 anchors_path, radius_miles. Require finite present coordinates (zero valid); check anchor IDs, per-anchor totals and pair caps.
+- property_contact_etl: explicit lead policy only; preserve filtered/missing-contact states.
+
+Check input_resolution.input_sliced_by_cap, omitted/admitted/discovered counts, truncated_file_count, file/page/sheet truncation and manifest parts. Success may cover only admitted items. Split disjoint inputs and reconcile IDs when capped; missing metadata proves no completeness. Streaming reduction and ordinary batch admission differ: read actual metadata instead of carrying forward v2 limits.
+
+## CLI fallback and benchmarks
+
+    /abs/bin/cf10 run-batch --adapter document_chunk_extract --shared-config '{"input_path":"/abs/source.pdf","text_output_path":"/abs/all.txt"}' --output-sink /abs/chunks.jsonl --enforce-routing-skip --agent-client gpt-codex
+
+CLI routing enforcement is opt-in; include --enforce-routing-skip. A skip still needs native fallback. No Python/Node MCP proxy.
+
+Benchmark tools: cf10_db_write_benchmark, cf10_gpu_benchmark, cf10_pool_contention_benchmark, cf10_grade_run, cf10_benchmark_report. Explicit install.py --include-benchmarks selects full external server/seven tools, preserving ordinary approval for the five non-routine tools. Otherwise use external CLI only when requested. No routine benchmark/catalog/activation.

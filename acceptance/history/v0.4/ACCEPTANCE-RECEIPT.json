@@ -1,0 +1,180 @@
+{
+  "schema": "coreforge10.openai-phase1-acceptance.v1",
+  "package_version": "0.4.0",
+  "software_status": "PRIVATE_PHASE1_ASSEMBLED_WITH_QUALIFICATION_LIMITS_PHASE2_NOT_APPROVED",
+  "all_workflow_attempts_passed": false,
+  "public": false,
+  "published": false,
+  "phase2_approved": false,
+  "retained_attempts": 420,
+  "cohorts": {
+    "setup": {
+      "attempts": 4,
+      "strict_passes": 2
+    },
+    "development_r2": {
+      "attempts": 16,
+      "original_strict_passes": 15
+    },
+    "refinement": {
+      "attempts": 4,
+      "strict_passes": 4
+    },
+    "qualification": {
+      "attempts": 396,
+      "strict_passes": 361,
+      "strict_failures": 35
+    }
+  },
+  "main": {
+    "attempts": 324,
+    "strict_passes": 296,
+    "baseline": {
+      "passed": 152,
+      "attempts": 162
+    },
+    "cf10": {
+      "passed": 144,
+      "attempts": 162
+    }
+  },
+  "validation": {
+    "attempts": 72,
+    "strict_passes": 65,
+    "baseline": {
+      "passed": 36,
+      "attempts": 36
+    },
+    "cf10": {
+      "passed": 29,
+      "attempts": 36
+    }
+  },
+  "qualification_usage": {
+    "known_attempts": 392,
+    "unknown_timeout_attempts": 4,
+    "complete_total_tokens": null,
+    "unknown_run_ids": [
+      "main-gpt-5.6-luna-H01-t0-CF10v04",
+      "main-gpt-5.6-luna-H12-t0-NOplugin",
+      "main-gpt-6-sol-H16-t0-CF10v04",
+      "validation-gpt-5.6-luna-H07-t1-CF10v04"
+    ]
+  },
+  "qualification_failure_categories": {
+    "TIMEOUT_UNKNOWN_USAGE": 4,
+    "INVALID_ARTIFACT_SERIALIZATION_OR_SHAPE": 10,
+    "MISSING_COMPLETE_SINK": 2,
+    "H07_DOC_ID_CONVENTION_POSTHOC_DIAGNOSTIC": 12,
+    "H07_EMPTY_OUTPUT_WRONG_ADAPTER": 1,
+    "MISSING_FINAL_JSON_OBJECT": 5,
+    "TINY_EDIT_WRONG_BYTES_AND_ANSWER": 1
+  },
+  "all_nine_main_model_matched_success_total_token_medians_above_one": true,
+  "general_token_or_time_savings_established": false,
+  "billing_or_quota_savings_established": false,
+  "engine_verified_equal_success_subset": {
+    "interpretation": "descriptive only; not primary whole-plugin results",
+    "main": {
+      "pairs": 28,
+      "median_token_treatment_over_baseline": 1.8186
+    },
+    "validation": {
+      "pairs": 5,
+      "median_token_treatment_over_baseline": 1.3518
+    }
+  },
+  "h07": {
+    "reviewed": 30,
+    "original_strict_passes": 15,
+    "valid_id_only_differences": 12,
+    "empty_output": 1,
+    "invalid_jsonl": 1,
+    "timeout_missing_artifact": 1,
+    "scores_changed": false
+  },
+  "valid_input_engine_value_defect_established": false,
+  "software_checks": {
+    "stub_tests": {
+      "passed": 37,
+      "failed": 0,
+      "skipped": 0,
+      "rerun_unchanged": false
+    },
+    "native_real_temp_home_roundtrip": true,
+    "portable_default_tools": 2,
+    "portable_explicit_full_tools": 7,
+    "native_pins_match": "153/153",
+    "sealed_payload_hashes_match": "64/64",
+    "protected_pins_match": "5/5",
+    "source_mutation_observed": false,
+    "disqualifying_contamination_observed": false,
+    "evidence_integrity_issues_observed": false
+  },
+  "standing_rule_o200k": 147,
+  "benchmark_path_cue_o200k": 30,
+  "benchmark_total_standing_o200k": 177,
+  "tool_schema_text_o200k": {
+    "compact_openai": 212,
+    "full_openai": 444,
+    "prior_manual_filtered_two": 212,
+    "whole_task_savings_implied": false
+  },
+  "engine": {
+    "minimum_version": "3.1.0",
+    "qualified_version": "3.1.0",
+    "mac_binary_sha256": "79fbee61817171c14ffdf16f04dc78a41deea17dfb69116eaf6cc3ea3a4e0b31",
+    "bundled": false
+  },
+  "model_settings_changed": false,
+  "live_user_configuration_changed": false,
+  "live_user_installation_performed": false,
+  "git_commit_or_push_performed": false,
+  "actual_compaction_exercised": false,
+  "marketplace_or_plugin_loader_discovery_qualified": false,
+  "desktop_ide_ui_qualified": false,
+  "customer_acceptance_obtained": false,
+  "legal": {
+    "license_bytes": 1100,
+    "license_sha256": "0f04f99b0b0938c1c5797ec51f2ae5ab5e12a886c2e482ed153aba02e36a1a2f",
+    "manifest_license": "MIT",
+    "contact": "admin@coreforge10.com"
+  },
+  "evidence": {
+    "report": "../PHASE1-QUALIFICATION.md",
+    "independent_analysis": "FINAL396-REVIEW.md",
+    "native_software": "NATIVE-SOFTWARE-CHECKS-V0.4.json",
+    "stub_tests": "STUB-TESTS-V0.4.json",
+    "assembly": "ASSEMBLY-PROVENANCE-V0.4.json",
+    "historical_v03": "history/v0.3/ACCEPTANCE-RECEIPT.json"
+  },
+  "private_analysis_source_sha256": {
+    "FINAL396-REVIEW.md": "b7fecaf7e81d177ed3646240af043ff74556f5e701743adba5d952925b8658c8",
+    "FINAL396-REVIEW.json": "be8fece9b58213277330de2454b9cea921cf5c5c531c810a0f4ded59c9ab0db4",
+    "phase2claims.v3draft.json": "96a9b68b9dabf65be2a5759bdc2ec29574bbbf3eabbaea9128ef595be2823ec2"
+  },
+  "private_supporting_evidence_sha256": {
+    "phase2claims.v3draft.json": "96a9b68b9dabf65be2a5759bdc2ec29574bbbf3eabbaea9128ef595be2823ec2",
+    "INDEPENDENT-TRUTH-QA.json": "1dae38625c29b543cf27723fc5357aab21bb9b3b389a69c337d5720aa0c01a39",
+    "H07-POSTHOC-DIAGNOSTIC.json": "36b1ae1a5af1f20e23af73d328743d9c2c06a7c24faa7beaf740109988317a4a",
+    "ENGINE-AUDIT-FINAL396-SNAPSHOT.json": "be05036cdd2d6391bd4d685926263fbc605a73ba1a80f87c75d53762c1ea9a8a",
+    "ENGINE-ERROR-AUDIT-FINAL396.json": "5e353cad5414a48fb16fc2325b8245c590fbf8bdcdbfa801114e715de3e1070d"
+  },
+  "owners": {
+    "coordinated_distribution_and_phase2": "ALBA",
+    "ledger": "H5O",
+    "final_QA_and_claims_approval": "A7 parent coordination"
+  },
+  "release_gates": [
+    "Required intended R2 v3.1 engine distribution availability",
+    "ALBA-coordinated Phase 2 and claims approval",
+    "Explicit publication authorization"
+  ],
+  "limits": [
+    "Strict primary scores retained; H07 posthoc contact diagnostic does not promote failures.",
+    "Native provider input+output is unweighted usage, not billing or backend work; timeout usage unknown.",
+    "All-attempt wall seconds are summed session resources, not campaign elapsed time.",
+    "Synthetic narrow samples and uncontrolled caches do not establish causal or population savings.",
+    "Frozen installed model guidance remains unchanged; pending language refers to further qualification/Phase 2, while this receipt reports completed Phase 1."
+  ]
+}

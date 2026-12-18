@@ -125,6 +125,37 @@ def apply(root, changes, dry_run):
         raise
 
 
+def reconcile_host_enabled(entry, data):
+    """Permit only the client's boolean enable switch; all other bytes stay owned."""
+    old = entry['installed'].encode()
+    old_region = region(old, MCP_BEGIN, MCP_END)
+    current_region = region(data, MCP_BEGIN, MCP_END)
+    if old_region is None or current_region is None:
+        return None
+    a, b = old_region
+    c, d = current_region
+    expected, actual = old[a:b], data[c:d]
+    def without_enabled(block):
+        parsed = tomllib.loads(block.decode())['mcp_servers']['cf10-multicore']
+        if 'enabled' in parsed and type(parsed['enabled']) is not bool:
+            raise ValueError('Client enabled switch must be boolean')
+        output, base = [], False
+        for line in block.splitlines(keepends=True):
+            if line.lstrip().startswith(b'['):
+                base = line.strip() == b'[mcp_servers.cf10-multicore]'
+            if base and re.fullmatch(rb'[ \t]*enabled[ \t]*=[ \t]*(?:true|false)[ \t]*(?:\r?\n|$)', line):
+                continue
+            output.append(line)
+        return b''.join(output)
+    try:
+        if without_enabled(expected) != without_enabled(actual):
+            return None
+    except (ValueError, KeyError, TypeError):
+        return None
+    candidate = old[:a] + actual + old[b:]
+    return candidate if data.count(candidate) == 1 else None
+
+
 def checked_state(root):
     p = safe(root, STATE_REL)
     if not p.exists():
@@ -139,7 +170,11 @@ def checked_state(root):
         p = safe(root, entry['path'])
         data = read(p)
         if data.count(entry['installed'].encode()) != 1:
-            raise ValueError('Owned block changed or missing: ' + entry['path'])
+            refreshed = reconcile_host_enabled(entry, data) if entry['path'] == '.codex/config.toml' else None
+            if refreshed is None:
+                raise ValueError('Owned block changed or missing: ' + entry['path'])
+            # In-memory adoption only; original uninstall bytes remain untouched.
+            entry['installed'] = refreshed.decode()
     for rel, sha in state['files'].items():
         if not rel.startswith(SKILL_REL + '/') or '..' in Path(rel).parts:
             raise ValueError('Unexpected owned file target')
@@ -148,23 +183,40 @@ def checked_state(root):
     return state
 
 
+def server_binary(binaries, include_benchmarks):
+    """Prefer the compact server; fallback does not opt into benchmark tools."""
+    names = ('cf10-mcp',) if include_benchmarks else ('cf10-agent', 'cf10-mcp')
+    for name in names:
+        candidate = binaries / name
+        if candidate.is_file() and os.access(candidate, os.X_OK):
+            return candidate
+    raise ValueError('CoreForge 10 >=3.1.0 missing. Install from https://coreforge10.com first or supply --bin-dir with cf10 and cf10-agent or cf10-mcp.')
+
+
 def update(root, binaries, state, dry_run, include_benchmarks=False):
     """Replace only verified owned bytes, retaining the original uninstall state."""
-    cli, mcp = binaries / 'cf10', binaries / 'cf10-mcp'
+    include_benchmarks = include_benchmarks or any('cf10_grade_run' in b['installed'] for b in state['blocks'])
+    cli, mcp = binaries / 'cf10', server_binary(binaries, include_benchmarks)
     if not all(p.is_file() and os.access(p, os.X_OK) for p in (cli, mcp)):
-        raise ValueError('CoreForge 10 >=2.2.1 missing. Install from https://coreforge10.com first or supply --bin-dir with cf10 and cf10-mcp.')
+        raise ValueError('CoreForge 10 >=3.1.0 missing. Install from https://coreforge10.com first or supply --bin-dir with cf10 and cf10-agent (or cf10-mcp for explicit benchmarks).')
     proc = subprocess.run([str(cli), 'verify-seal'], capture_output=True, text=True, timeout=30)
     seal = json.loads(proc.stdout)
     ver = seal.get('version', '')
-    if proc.returncode or seal.get('valid') is not True or not re.fullmatch(r'\d+\.\d+\.\d+', ver) or tuple(map(int, ver.split('.'))) < (2, 2, 1):
-        raise ValueError('External engine must have a valid seal and version >=2.2.1')
+    if proc.returncode or seal.get('valid') is not True or not re.fullmatch(r'\d+\.\d+\.\d+', ver) or tuple(map(int, ver.split('.'))) < (3, 1, 0):
+        raise ValueError('External engine must have a valid seal and version >=3.1.0')
     # Updating a full-tool install preserves that explicitly chosen policy.
     full = include_benchmarks or any('cf10_grade_run' in b['installed'] for b in state['blocks'])
     tools = ['cf10_multicore_status', 'cf10_multicore_batch']
     if full:
         tools += ['cf10_db_write_benchmark', 'cf10_gpu_benchmark', 'cf10_pool_contention_benchmark', 'cf10_grade_run', 'cf10_benchmark_report']
     body = MCP_BEGIN.decode() + '\n[mcp_servers.cf10-multicore]\ncommand = ' + json.dumps(str(mcp))
-    body += '\nargs = []\nenv = { CF10_AGENT_CLIENT = "gpt-codex" }\nenabled_tools = ' + json.dumps(tools)
+    body += '\nargs = []\nenv = { CF10_AGENT_CLIENT = "gpt-codex", CF10_CANONICAL_BIN = ' + json.dumps(str(cli)) + ' }\nenabled_tools = ' + json.dumps(tools)
+    config_entry = next(b for b in state['blocks'] if b['path'] == '.codex/config.toml')
+    previous_server = tomllib.loads(config_entry['installed'])['mcp_servers']['cf10-multicore']
+    if 'enabled' in previous_server:
+        if type(previous_server['enabled']) is not bool:
+            raise ValueError('Client enabled switch must be boolean')
+        body += '\nenabled = ' + ('true' if previous_server['enabled'] else 'false')
     body += '\n[mcp_servers.cf10-multicore.tools.cf10_multicore_status]\napproval_mode = "approve"'
     body += '\n[mcp_servers.cf10-multicore.tools.cf10_multicore_batch]\napproval_mode = "approve"\n' + MCP_END.decode()
     new_state = json.loads(json.dumps(state))
@@ -209,14 +261,14 @@ def install(root, binaries, dry_run, include_benchmarks=False):
     state = checked_state(root)
     if state:
         return update(root, binaries, state, dry_run, include_benchmarks)
-    cli, mcp = binaries / 'cf10', binaries / 'cf10-mcp'
+    cli, mcp = binaries / 'cf10', server_binary(binaries, include_benchmarks)
     if not cli.is_file() or not mcp.is_file() or not os.access(cli, os.X_OK) or not os.access(mcp, os.X_OK):
-        raise ValueError('CoreForge 10 >=2.2.1 missing. Install from https://coreforge10.com first or supply --bin-dir with cf10 and cf10-mcp.')
+        raise ValueError('CoreForge 10 >=3.1.0 missing. Install from https://coreforge10.com first or supply --bin-dir with cf10 and cf10-agent (or cf10-mcp for explicit benchmarks).')
     proc = subprocess.run([str(cli), 'verify-seal'], capture_output=True, text=True, timeout=30)
     seal = json.loads(proc.stdout)
     ver = seal.get('version', '')
-    if proc.returncode or seal.get('valid') is not True or not re.fullmatch(r'\d+\.\d+\.\d+', ver) or tuple(map(int, ver.split('.'))) < (2, 2, 1):
-        raise ValueError('External engine must have a valid seal and version >=2.2.1')
+    if proc.returncode or seal.get('valid') is not True or not re.fullmatch(r'\d+\.\d+\.\d+', ver) or tuple(map(int, ver.split('.'))) < (3, 1, 0):
+        raise ValueError('External engine must have a valid seal and version >=3.1.0')
     config_rel, rule_rel = '.codex/config.toml', '.codex/AGENTS.md'
     config = read(safe(root, config_rel))
     parsed = tomllib.loads(config.decode())
@@ -230,7 +282,7 @@ def install(root, binaries, dry_run, include_benchmarks=False):
         if isinstance(server, dict):
             command = str(server.get('command') or '')
             args = server.get('args') or []
-            recognizable = Path(command).name in {'cf10', 'cf10-mcp', 'cf10-mcp-launch'} or any('cf10-mcp' in str(arg) for arg in args)
+            recognizable = Path(command).name in {'cf10', 'cf10-agent', 'cf10-mcp', 'cf10-mcp-launch'} or any('cf10-mcp' in str(arg) for arg in args)
             same_binary = command and Path(command).expanduser().resolve() == mcp.resolve()
             if recognizable or same_binary:
                 raise ValueError('Existing CF10 connection under server name ' + str(name) + '; refusing duplicate integration.')
@@ -238,7 +290,7 @@ def install(root, binaries, dry_run, include_benchmarks=False):
     if include_benchmarks:
         tools += ['cf10_db_write_benchmark', 'cf10_gpu_benchmark', 'cf10_pool_contention_benchmark', 'cf10_grade_run', 'cf10_benchmark_report']
     body = MCP_BEGIN.decode() + '\n[mcp_servers.cf10-multicore]\ncommand = ' + json.dumps(str(mcp))
-    body += '\nargs = []\nenv = { CF10_AGENT_CLIENT = "gpt-codex" }\nenabled_tools = ' + json.dumps(tools)
+    body += '\nargs = []\nenv = { CF10_AGENT_CLIENT = "gpt-codex", CF10_CANONICAL_BIN = ' + json.dumps(str(cli)) + ' }\nenabled_tools = ' + json.dumps(tools)
     body += '\n[mcp_servers.cf10-multicore.tools.cf10_multicore_status]\napproval_mode = "approve"'
     body += '\n[mcp_servers.cf10-multicore.tools.cf10_multicore_batch]\napproval_mode = "approve"\n' + MCP_END.decode()
     block = body.encode()
@@ -295,7 +347,7 @@ def uninstall(root, dry_run):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--home', required=True, type=Path, help='Explicit target home; use a temporary directory for tests')
-    ap.add_argument('--bin-dir', type=Path, help='Existing directory containing sealed cf10 and cf10-mcp')
+    ap.add_argument('--bin-dir', type=Path, help='Existing directory containing sealed cf10 and cf10-agent (cf10-mcp for benchmarks)')
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--uninstall', action='store_true')
     ap.add_argument('--include-benchmarks', action='store_true', help='Expose five non-routine tools too; their default approval policy remains')

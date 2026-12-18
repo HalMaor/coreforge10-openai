@@ -1,0 +1,57 @@
+{
+  "schema": "coreforge10.openai-native-software.v1",
+  "package_version": "0.4.0",
+  "source_evidence": {
+    "control/NATIVE-INSTALL-ROUNDTRIP.json": "eba5889933957e7b0fe6987f12bcee3d1014a9b4a235b5db717f9099cfee9d63",
+    "control/portable-smoke/RESULT.json": "3dba04cf1a143e2bd72b6b87d1b9d8c3a1b9fc697f2ee6dca3a1fe19d21e92ca",
+    "control/NATIVE-COMPLETION.json": "f3ad84ebf58b885969975d4529d6fc777f7f076ed83bd45ef9e6c75c2a3afe76"
+  },
+  "native_real_engine_roundtrip": {
+    "ok": true,
+    "native_real_engine_roundtrip": true,
+    "compact_default": true,
+    "routine_tools_preapproved": true,
+    "temporary_home_restored": true,
+    "live_config_and_rules_unchanged": true
+  },
+  "portable_process_startup": [
+    {
+      "mode": "default",
+      "exit": 0,
+      "tools": 2,
+      "names": [
+        "cf10_multicore_status",
+        "cf10_multicore_batch"
+      ]
+    },
+    {
+      "mode": "explicit-full",
+      "exit": 0,
+      "tools": 7,
+      "names": [
+        "cf10_multicore_status",
+        "cf10_multicore_batch",
+        "cf10_db_write_benchmark",
+        "cf10_gpu_benchmark",
+        "cf10_pool_contention_benchmark",
+        "cf10_grade_run",
+        "cf10_benchmark_report"
+      ]
+    }
+  ],
+  "final_pin_readback": {
+    "native_pins": 153,
+    "native_pins_match": true,
+    "sealed_payload_hashes": 64,
+    "sealed_payload_match": true,
+    "protected_pins": 5,
+    "protected_pins_match": true
+  },
+  "engine_version": "3.1.0",
+  "mac_engine_sha256": "79fbee61817171c14ffdf16f04dc78a41deea17dfb69116eaf6cc3ea3a4e0b31",
+  "limits": [
+    "Portable process startup is not marketplace/plugin-loader discovery.",
+    "Temp-home setup/removal is not live user installation.",
+    "No real compaction or full desktop/IDE lifecycle qualification."
+  ]
+}

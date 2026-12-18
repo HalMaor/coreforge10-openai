@@ -1,83 +1,9 @@
-# OpenAI wrapper v0.3.0 package inventory
+# OpenAI wrapper v0.4.1 package inventory
 
-This directory is the intended root of `HalMaor/coreforge10-openai`. The separately installed proprietary engine is excluded. Tests and model probes are maintainer-only, never installation steps.
+This standalone payload is release for HalMaor/coreforge10-openai main. FILE-MANIFEST.json lists every payload SHA256/size except itself. Public push remains held for COUNSEL's shared README legal-block approval and coordinator release.
 
-FILE-MANIFEST.json records exact SHA-256 and byte counts for every payload file except itself. Historical v0.1/v0.2 receipts keep their original scope and are not current qualification proof.
+Runtime/setup: plugin.json, mcp.json, config.toml.example, install.py, routing-rule.md, bin/cf10-mcp-launch, and skills/coreforge-cf10-openai/. v0.4.1 changes launcher/configuration hot-reload wiring, fallback selection, version metadata and legal/current documentation. Historical model qualification is unchanged.
 
-## Customer installation and legal
+Current acceptance: acceptance/ACCEPTANCE-RECEIPT.json. Preserved v0.4 acceptance lives under acceptance/history/v0.4/. Existing PHASE1-QUALIFICATION.md, ASSEMBLY-PROVENANCE-V0.4.json, FINAL396-REVIEW.md, NATIVE-SOFTWARE-CHECKS-V0.4.json and STUB-TESTS-V0.4.json remain v0.4/v3.1.0 evidence, not v0.4.1 performance proof. Older reports retain their original versions.
 
-- `.gitignore`
-- `CHATGPT-WEB.md`
-- `LICENSE`
-- `MAINTAINER-HANDOFF.md`
-- `PUBLISHING.md`
-- `README.md`
-- `bin/cf10-mcp-launch`
-- `config.toml.example`
-- `install.py`
-- `mcp.json`
-- `plugin.json`
-- `routing-rule.md`
-
-## Current and historical evidence
-
-- `acceptance/ACCEPTANCE-RECEIPT-V0.1.json`
-- `acceptance/ACCEPTANCE-RECEIPT.json`
-- `acceptance/CROSS-MODEL-JOB-PLAN.json`
-- `acceptance/CROSS-MODEL-MEASUREMENTS.json`
-- `acceptance/CUMULATIVE-INSTALLER-TESTS.json`
-- `acceptance/CURRENT-PACKAGE-VALIDATION-V0.2.json`
-- `acceptance/CURRENT-PACKAGE-VALIDATION.json`
-- `acceptance/ENGINE-DOWNLOAD-CHECK.json`
-- `acceptance/FINAL-INSTALL-ROUNDTRIP-RECEIPT.json`
-- `acceptance/FINAL-SAFETY-TESTS-V0.2.json`
-- `acceptance/FINAL-SAFETY-TESTS.json`
-- `acceptance/GPT-MODEL-CATALOG.json`
-- `acceptance/INDEPENDENT-CUMULATIVE-REVIEW.md`
-- `acceptance/INSTALLER-SAFETY-RECEIPT.json`
-- `acceptance/INSTRUCTION-COST.json`
-- `acceptance/LEGAL-APPLICATION-RECEIPT.json`
-- `acceptance/MAC-TRANSPORT-RECEIPT-V0.3.json`
-- `acceptance/MEDIUM-MEASUREMENTS.json`
-- `acceptance/PUBLIC-SOURCE-PATTERN-CHECK.json`
-- `acceptance/README.md`
-- `acceptance/SKILL-COMPACT-CANDIDATE.md`
-- `acceptance/SKILL-EXPANDED-SNAPSHOT-200.md`
-- `acceptance/TRANSPORT-ACCEPTANCE-V0.1.md`
-- `acceptance/WORKFLOW-MEASUREMENTS.json`
-- `acceptance/html-complete-sink.jsonl`
-- `acceptance/html-mcp-response.json`
-- `acceptance/ocr-mcp-response.json`
-
-## On-demand skill
-
-- `skills/coreforge-cf10-openai/SKILL.md`
-- `skills/coreforge-cf10-openai/agents/openai.yaml`
-- `skills/coreforge-cf10-openai/references/adapters.md`
-- `skills/coreforge-cf10-openai/references/mcp-tools.v221.json`
-- `skills/coreforge-cf10-openai/references/model-guidance.md`
-- `skills/coreforge-cf10-openai/scripts/verify_sink.py`
-
-## Maintainer-only tests and probes
-
-- `tests/README.md`
-- `tests/generate_broad_fixtures.py`
-- `tests/generate_cumulative_fixtures.py`
-- `tests/generate_model_controls.py`
-- `tests/generate_scale_receipts.py`
-- `tests/run_cumulative_contract_checks.py`
-- `tests/run_final_package_validation.py`
-- `tests/run_gpt_broad_use_probes.py`
-- `tests/run_gpt_workflow_probes.py`
-- `tests/run_mac_acceptance.py`
-- `tests/summarize_gpt_cross_model_runs.py`
-- `tests/summarize_gpt_workflow_runs.py`
-- `tests/test_broad_harness.py`
-- `tests/test_installer.py`
-- `tests/test_sink_verifier.py`
-
-## Reports and inventory
-
-- `CUMULATIVE-REPORT.md`
-- `WORKFLOW-REPORT.md`
-- `PACKAGE-FILES.md`
+LICENSE is unchanged exact1,100-byte MIT wrapper text. No proprietary engine source/binary, credentials, private local-profile backups, raw model streams, fixture tree, scratch database or generated cache belongs in this public payload. Tests/harnesses are maintainer tools, never ordinary install steps.

@@ -1,0 +1,26 @@
+{
+  "schema": "coreforge10.openai-stub-tests.v1",
+  "package_version": "0.4.0",
+  "host": "Ragnar Linux",
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -v",
+  "tests": 37,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "wall_seconds_unittest": 2.496,
+  "groups": {
+    "installer_safety": 21,
+    "sink_integrity": 8,
+    "mocked_probe_harness": 8
+  },
+  "engine_binaries": "synthetic stubs",
+  "actual_engine_batch_execution": false,
+  "paid_model_calls": 0,
+  "live_user_config_edits": false,
+  "native_mac_roundtrip": "pending",
+  "performance_qualification": "pending",
+  "notes": [
+    "Includes frozen v0.3 baseline install -> v0.4 update -> original config/rules restore.",
+    "Initial newly-added test fixtures had newline-escaping errors; corrected fixtures, final 37-test run passed."
+  ]
+}

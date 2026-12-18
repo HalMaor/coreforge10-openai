@@ -1,0 +1,76 @@
+{
+  "schema": "coreforge10.openai-cumulative-acceptance.v2",
+  "package_version": "0.3.0",
+  "software_status": "READY_FOR_MANUAL_GIT_DISTRIBUTION_WITH_QUALIFICATION_LIMITS",
+  "all_workflow_attempts_passed": false,
+  "native_attempts": 518,
+  "strict_passed": 478,
+  "strict_failed": 40,
+  "requested_model_count": 9,
+  "representative_goals": 43,
+  "matched_pairs": 90,
+  "standing_rule_tokens": {
+    "o200k_base": 200,
+    "cl100k_base": 199
+  },
+  "installer_tests": {
+    "Ragnar": "17/17 PASS",
+    "Hecate": "17/17 PASS"
+  },
+  "native_transport_persistence": "7/7 PASS",
+  "orchestration_tests": "8/8 PASS",
+  "contract_reference_helpers": "3/3 PASS",
+  "actual_compaction_exercised": false,
+  "default_home_discovery_exercised": false,
+  "desktop_ide_ui_qualified": false,
+  "new_customer_billing_saving_proved": false,
+  "engine_version": "2.2.1",
+  "engine_binary_sha256": "73c8266f326034a9946fb94c5a4ec8b9e4e17edb275418b4a6cf17053600f110",
+  "frozen_claims_sha256": "6aac60fd6431df5105a237fe07ed6fd7e6b4af640fa646743452458e60d9cac2",
+  "legal": {
+    "source_license_sha256": "1b56168913fd394949d68ce20924a67d42f432c198ba747572fc39d33acc6579",
+    "license_body_sha256": "0f04f99b0b0938c1c5797ec51f2ae5ab5e12a886c2e482ed153aba02e36a1a2f",
+    "platform_label_only_adapted": true,
+    "license_bytes": 1100,
+    "license_sha256": "0f04f99b0b0938c1c5797ec51f2ae5ab5e12a886c2e482ed153aba02e36a1a2f",
+    "manifest_license": "MIT",
+    "contact": "admin@coreforge10.com",
+    "engine_binary_not_bundled": true,
+    "git_commit_performed": false
+  },
+  "raw_events_stored_in_package": false,
+  "engine_bundled": false,
+  "git_commit_performed": false,
+  "published": false,
+  "evidence": [
+    "CROSS-MODEL-MEASUREMENTS.json",
+    "CROSS-MODEL-JOB-PLAN.json",
+    "MEDIUM-MEASUREMENTS.json",
+    "INDEPENDENT-CUMULATIVE-REVIEW.md",
+    "CUMULATIVE-INSTALLER-TESTS.json",
+    "MAC-TRANSPORT-RECEIPT-V0.3.json",
+    "CURRENT-PACKAGE-VALIDATION.json",
+    "FINAL-SAFETY-TESTS.json",
+    "INSTRUCTION-COST.json",
+    "LEGAL-APPLICATION-RECEIPT.json",
+    "ENGINE-DOWNLOAD-CHECK.json",
+    "PUBLIC-SOURCE-PATTERN-CHECK.json"
+  ],
+  "limits": [
+    "requested IDs and common Medium; limited two-Luna High panel only",
+    "single observations, posthoc retuning, not population estimates",
+    "possible global skill residue/shared host/cache/provider effects",
+    "model failures and unknown timeout usage preserved",
+    "Apple SQLite3.51 read-only compatibility issue retained;3.54.1 reader qualification",
+    "optional reference documentation linked after inference; installation integrity checked separately"
+  ],
+  "independent_review_sha256": "a4c22b046a6fff7941ed94006def8e76c2ae3042050189524475aa5168da5fc2",
+  "current_package_validation": {
+    "receipt": "CURRENT-PACKAGE-VALIDATION.json",
+    "owned_skill_files": 6,
+    "all_owned_bytes_match_source": true,
+    "model_guidance_link_resolves": true,
+    "live_config_hashes_unchanged": true,
+    "scope": "sandbox installation, prompt discovery, restoration and legal copy; no inference rerun"
+  }
+}

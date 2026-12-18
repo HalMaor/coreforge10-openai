@@ -1,21 +1,10 @@
-# Isolated tests
+# v0.4.1 focused validation
 
-Run on a non-production workbench with Python 3.11+ and an existing sealed CF10 >=2.2.1:
+Run on the existing development workbench:
+    PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -v
 
-```sh
-CF10_TEST_BIN_DIR=/absolute/native/bin python3.11 tests/test_installer.py
-```
+Installer tests default to stub cf10/cf10-agent/cf10-mcp binaries in temporary homes. No activation, engine run, network or live profile change. CF10_TEST_BIN_DIR explicitly opts into an external existing distribution. Tests cover compact/default and full/explicit policy, >=3.1 valid seals, guarded server-companion canonical CLI environment (including empty overrides, candidate-versus-stable separation, lexical symlink paths and paths with spaces), compact-to-full fallback with native two-tool allowlisting, prior v0.4 config upgrade and original-state uninstall, launcher startup, dry runs, idempotence, byte-preserving uninstall, update ownership, conflicts, symlinks and foreign edits. Sink tests validate receipt integrity only; mocked harness tests retain failure/resume contracts.
 
-Every install targets a generated temporary home. Tests cover dry-run, full byte restoration, post-install foreign edits, idempotence, conflicting entries, modified owned files, malformed TOML/markers, symlink escape, missing binaries and launcher diagnostics. No live agent config is changed. Native Mac acceptance uses `tests/run_mac_acceptance.py` separately; it requires an existing `tiktoken` environment and the frozen Harness v2.1 fixture directory. It does not call a paid model or run the full benchmark suite.
+Native Mac roundtrip and v3.1 reader/runtime contracts are separate evidence. Historical run_mac_acceptance.py, run_final_package_validation.py and cumulative/model harnesses retain their original v0.2/v0.3 assumptions and paths; they are NOT v0.4 release gates or permission to execute production/model work. The private v0.4 Phase 1 comparison and its retained failures are historical evidence; these tests make no new performance claim. Portable full-server fallback relies on host tool policy and may advertise seven tools when the host does not filter them.
 
-Actual-model workflow probes are separate from transport acceptance. run_gpt_workflow_probes.py is a maintainer-only Mac/native-Codex experiment using the retained fixture tree and existing authentication; it consumes model usage. Full logs stay on Ragnar. Do not run it as an install step. It records residual global-instruction uncertainty, diagnostic single pairs, native input/cached/output counts, actual routes, failures and complete-sink accuracy. Earlier raw transport acceptance alone did not test Codex's approval policy.
-
-Broad-use maintainers: generate_broad_fixtures.py and generate_scale_receipts.py create synthetic inputs and hidden golden manifests on Ragnar using its existing Pillow/font. They are not install/runtime dependencies. run_gpt_broad_use_probes.py stages only bounded read-only input data into a temporary Mac directory; it excludes all golden metadata, runs the native authenticated client, and stores full results on Ragnar. This consumes model usage. summarize_gpt_workflow_runs.py independently recomputes retained native arithmetic. Do not run these during normal plugin installation.
-
-## Cumulative v0.3.0 checks
-
-The final package includes 17 installer checks, eight mocked orchestration checks and three contract-reference helper checks. `run_final_package_validation.py` verifies the current six installed skill files, exact bytes, legal metadata, owned-file removal, foreign-file preservation and two fresh sandbox instruction renders. It makes no paid model calls. Its native Mac prerequisites and explicit temporary paths are maintainer-only; use its argument help before running.
-
-`run_cumulative_contract_checks.py` exercises the existing sealed engine against bounded synthetic fixtures, including arbitrary CSV/SQLite parity, structured log rules, document chunks, hidden files and input caps. The recorded Apple SQLite 3.51 read-only compatibility failures remain visible; the two relevant cases were separately qualified with an existing Python 3.13 / SQLite 3.54.1 reader. Ordinary installation does not execute this script or create databases.
-
-`run_gpt_broad_use_probes.py` supports an explicit model list, resume and reasoning effort. It consumes authenticated native-model usage and must not be run as an install or smoke-test step. `summarize_gpt_cross_model_runs.py` reconciles retained cohorts, strict failures, matched task-prompt hashes and native usage. The cumulative report preserves all 518 attempts (478 PASS / 40 FAIL); the old 70-session report remains separate. Do not rerun model jobs solely to obtain a better-looking result.
+Receipt57 host-control regression: preserve only boolean enabled=true/false across dry-run/update and original-byte uninstall; command, approval-policy and non-boolean edits still refuse without writes.

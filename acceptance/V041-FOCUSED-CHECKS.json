@@ -1,0 +1,200 @@
+{
+  "schema": "coreforge10.openai-v041.focused-checks.v1",
+  "checked_utc": "2026-12-18T20:41:17.607665+00:00",
+  "installer_launcher": {
+    "initial_suite": {
+      "run": 44,
+      "passed": 43,
+      "skipped": 1,
+      "failed": 0,
+      "errors": 0
+    },
+    "actual_public_v03_fixture": {
+      "commit": "08a78149dc7cb1813b5d953b039db412a05aadf1",
+      "run": 1,
+      "passed": 1,
+      "skipped": 0
+    },
+    "distinct_cases_with_passing_evidence": 44,
+    "final_guard_correction_subset": {
+      "run": 7,
+      "passed": 7,
+      "skipped": 0
+    },
+    "interpretation": "Qualified earlier skip separately; only seven affected tests rerun after final guarded-default correction. Not a new full-suite rerun."
+  },
+  "native_checks": [
+    {
+      "mode": "fresh-native-config",
+      "pass": true,
+      "two_tools": [
+        "cf10_multicore_status",
+        "cf10_multicore_batch"
+      ],
+      "first_version": "3.1.3",
+      "last_version": "3.1.3",
+      "pid_unchanged": true,
+      "no_IDE_restart": true,
+      "live_attached_chat_reloaded": false
+    },
+    {
+      "mode": "same-pipe-hot-reload",
+      "pass": true,
+      "two_tools": [
+        "cf10_multicore_status",
+        "cf10_multicore_batch"
+      ],
+      "first_version": "3.1.0",
+      "last_version": "3.1.3",
+      "pid_unchanged": true,
+      "no_IDE_restart": true,
+      "live_attached_chat_reloaded": false
+    }
+  ],
+  "local_installation": {
+    "performed": true,
+    "owned_configuration": true,
+    "default_server": "cf10-agent",
+    "allowed_tools": [
+      "cf10_multicore_status",
+      "cf10_multicore_batch"
+    ],
+    "canonical_bin": "stable installed cf10 link",
+    "installed_skill_files": 9,
+    "original_configuration_and_legacy_skill_preserved": true,
+    "unrelated_configuration_unchanged": true
+  },
+  "real_dogfood": {
+    "transport": "Fresh native stdio MCP process using installed Codex command and environment; status then batch",
+    "running_engine_version": "3.1.3",
+    "engine_sha256": "fd68ca387c4fff9768d5f70eeffee049cbc02c0490d165bd4be33a8675e51a7a",
+    "tools_advertised": [
+      "cf10_multicore_status",
+      "cf10_multicore_batch"
+    ],
+    "adapter": "codebase_file_scan",
+    "selected_files": 8,
+    "selected_extensions": [
+      ".md",
+      ".json",
+      ".py"
+    ],
+    "unselected_metadata_files": [
+      "agents/openai.yaml"
+    ],
+    "bytes_scanned": 26345,
+    "ok": true,
+    "executed": true,
+    "partial": false,
+    "omissions": 0,
+    "truncations": 0,
+    "sink_rows": 8,
+    "sink_bytes": 7785,
+    "sink_sha256": "614376c9dfc1e248c47485a9bbe6f124f9f0e445f4834e39f3e14b3aea852c70",
+    "per_rule_match_totals": {
+      "canonical_hot_reload": 1,
+      "source_truth_boundary": 2,
+      "complete_handoff": 10,
+      "stale_trial_copy": 0,
+      "misleading_zero_content": 0
+    },
+    "sink_source_hash_and_rule_readback_verified": true,
+    "engine_reported_wall_ms": 174.57,
+    "timing_is_not_comparative_benchmark": true,
+    "wrapper_revision_scope": "Earlier Receipt56 revision; retained as historical fresh-server evidence."
+  },
+  "existing_attached_chat": {
+    "previous_version": "3.1.0",
+    "last_observed_version": "3.1.3",
+    "last_observed_surface": "agent",
+    "refreshed": true,
+    "state": "PASS",
+    "refresh_method": "Ryan switched CF10 Multi-Core off and back on in Plugins/MCP settings; actual status and batch verified after refresh.",
+    "host_tool_inventory": [
+      "cf10_multicore_status",
+      "cf10_multicore_batch"
+    ],
+    "whole_app_restart_established": false,
+    "required_action": null
+  },
+  "historical_phase1_unchanged": true,
+  "standing_rule_o200k": 147,
+  "standing_rule_token_count_basis": "Byte-identical to the frozen v0.4 rule; no re-tokenization or model panel rerun.",
+  "independent_runtime_review": "YES_WITH_LIMITS; source and retained evidence only",
+  "public_push": "AUTHORIZED_BY_RYAN_AND_COUNSEL_RECEIPT57_MAIN_AND_V041_TAG",
+  "engine_source_or_binaries_bundled": false,
+  "credentials_bundled": false,
+  "new_general_savings_claim": false,
+  "real_attached_chat_dogfood": {
+    "running_engine_version": "3.1.3",
+    "adapter": "codebase_file_scan",
+    "ok": true,
+    "executed": true,
+    "partial": false,
+    "admitted_files": 8,
+    "bytes_scanned": 26491,
+    "omissions": 0,
+    "truncations": 0,
+    "sink_rows": 8,
+    "sink_bytes": 7785,
+    "sink_sha256": "fcfaeb407c4f559c4dd0d8b78b63d08c26b50c5b9b6704424f9027a562671915",
+    "source_hashes_and_rule_totals_readback_verified": true,
+    "per_rule_match_totals": {
+      "canonical_hot_reload": 1,
+      "source_truth_boundary": 2,
+      "complete_handoff": 10,
+      "stale_trial_copy": 0,
+      "misleading_zero_content": 0
+    },
+    "engine_reported_wall_ms": 5.06,
+    "purpose": "Actual attached-client integration qualification; repeat of same audit is not a new performance comparison.",
+    "wrapper_revision_scope": "Final Receipt57 code and installed skill revision"
+  },
+  "receipt57_publication_checks": {
+    "authorization_receipt_sha256": "42581ebc200d84431ce130aa827b46436fcc19383d7d68be878b2bea5555cf52",
+    "approved_legal_block_exact": true,
+    "current_installer_suite": {
+      "run": 32,
+      "passed": 32,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "installer_sha256": "144142f2fdb5b67bfe1270b9a127871798a8ea55150896c06503d9b17ef7780c",
+      "test_sha256": "f6b343448c1af3cd82965f2b93b3ae165e2bafa0cef64e98e09373743217cd41"
+    },
+    "launcher_sha256": "5e3b8f29d354a8bff18b380411cda28b31b968eee770786608a5877b022b9d03",
+    "launcher_tests": 6,
+    "native_mac_cases": [
+      {
+        "mode": "normal-stable-launcher",
+        "expected_version": "3.1.3",
+        "actual_version": "3.1.3",
+        "two_tools": [
+          "cf10_multicore_status",
+          "cf10_multicore_batch"
+        ],
+        "passed": true,
+        "canonical_env_supplied_by_test": false
+      },
+      {
+        "mode": "explicit-old-candidate-remains-pinned",
+        "expected_version": "3.1.0",
+        "actual_version": "3.1.0",
+        "two_tools": [
+          "cf10_multicore_status",
+          "cf10_multicore_batch"
+        ],
+        "passed": true,
+        "canonical_env_supplied_by_test": false
+      }
+    ],
+    "host_enabled_flag_preserved": true,
+    "other_owned_config_edits_rejected": true,
+    "local_reinstall_performed": true,
+    "configuration_and_routing_byte_identical": true,
+    "installed_skill_files": 9,
+    "initial_controller_and_fixture_failures_retained": true,
+    "all_model_panel_rerun": false,
+    "review_scope": "Independent source review; parent owns test/runtime/readback evidence."
+  }
+}
