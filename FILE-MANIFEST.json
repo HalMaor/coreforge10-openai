@@ -2,8 +2,8 @@
   "package": "coreforge10-openai",
   "version": "0.4.1",
   "status": "RELEASE_V041_VERIFIED_PUBLICATION_AUTHORIZED",
-  "file_count": 74,
-  "payload_bytes": 1032718,
+  "file_count": 75,
+  "payload_bytes": 1035382,
   "excludes": [
     "FILE-MANIFEST.json (self)",
     ".git and generated caches",
@@ -187,6 +187,10 @@
       "sha256": "bb03faefe1904df19a9c6329458bc5d166a8b4b1ded5cf54848a9514d7455437",
       "bytes": 4083
     },
+    "assets/icon.svg": {
+      "sha256": "178dc663650975609c723fa099441f60c91cc9d6a3d15b4006bbc8213a2da368",
+      "bytes": 2381
+    },
     "bin/cf10-mcp-launch": {
       "sha256": "5e3b8f29d354a8bff18b380411cda28b31b968eee770786608a5877b022b9d03",
       "bytes": 1902
@@ -204,8 +208,8 @@
       "bytes": 259
     },
     "plugin.json": {
-      "sha256": "a7742ebefc20f3327777015d856fde84db2b4677eca307221bbf2f238a347847",
-      "bytes": 730
+      "sha256": "50571f9935a1e0de94da607f00e5bc74865ad04c5f56ede64e3e8012bc5d5b0f",
+      "bytes": 1013
     },
     "routing-rule.md": {
       "sha256": "447a85b5b1abb4645a2b7037aafe0fe9b8a468bb9507edec4e985047f555c9c4",

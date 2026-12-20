@@ -19,9 +19,17 @@
     "com.openai": {
       "interface": {
         "displayName": "CoreForge 10",
-        "shortDescription": "Local batches with compact, checked results"
+        "shortDescription": "Local batches with compact, checked results",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
       }
     }
   },
-  "license": "MIT"
+  "license": "MIT",
+  "interface": {
+    "displayName": "CoreForge 10",
+    "shortDescription": "Local batches with compact, checked results",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  }
 }
