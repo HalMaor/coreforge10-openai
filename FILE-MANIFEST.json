@@ -1,9 +1,9 @@
 {
   "package": "coreforge10-openai",
-  "version": "0.4.1",
-  "status": "RELEASE_V041_VERIFIED_PUBLICATION_AUTHORIZED",
-  "file_count": 75,
-  "payload_bytes": 1035382,
+  "version": "0.5.0",
+  "status": "STAGED_NOT_PUBLISHED",
+  "file_count": 78,
+  "payload_bytes": 1049131,
   "excludes": [
     "FILE-MANIFEST.json (self)",
     ".git and generated caches",
@@ -40,12 +40,12 @@
       "bytes": 5262
     },
     "PUBLISHING.md": {
-      "sha256": "b4774c7ac067c5f024918de63ebe44e76dac61df4f82be22467b6e903fb2f13b",
-      "bytes": 1631
+      "sha256": "b0e96ed1f48f5ec69a1339848af003a728338acc079392d663d97dd4681d85e6",
+      "bytes": 1860
     },
     "README.md": {
-      "sha256": "f3271eb27abaf66af5fa38a4f023e3f9144add96721b7f39115834b076901c35",
-      "bytes": 9823
+      "sha256": "858d9719c767a40430d2f26ba0f6188a7908216db2cd90a71da0c193dc8cfa47",
+      "bytes": 10081
     },
     "WORKFLOW-REPORT.md": {
       "sha256": "9c3de0f38d4016d04d6a5e61aed40b87adf4e4b8595f86fda00300205ab6e094",
@@ -192,28 +192,36 @@
       "bytes": 2381
     },
     "bin/cf10-mcp-launch": {
-      "sha256": "5e3b8f29d354a8bff18b380411cda28b31b968eee770786608a5877b022b9d03",
-      "bytes": 1902
+      "sha256": "b349e7ddb4295eec2c025734b3e1361caab42ed8ce142ee0bee127d1490babc7",
+      "bytes": 1920
     },
     "config.toml.example": {
       "sha256": "985f03df763dc43f806db08999dfdeb20b5b70ee2baf6cb8e8e831f8ba60dfbf",
       "bytes": 574
     },
     "install.py": {
-      "sha256": "144142f2fdb5b67bfe1270b9a127871798a8ea55150896c06503d9b17ef7780c",
-      "bytes": 18952
+      "sha256": "894ed5f5abfbdb305d371344fa246143d68c25673e523a9038817f0bde52ac67",
+      "bytes": 20008
     },
     "mcp.json": {
       "sha256": "749c10c2b1ea4fa10fed30f789053d29d1077db8ac3af4e9b040ccf31682e765",
       "bytes": 259
     },
     "plugin.json": {
-      "sha256": "50571f9935a1e0de94da607f00e5bc74865ad04c5f56ede64e3e8012bc5d5b0f",
+      "sha256": "67ad8c5226d40bc292c8f2a9df5b0858958e0d1db21c69c2b157f7247e90f479",
       "bytes": 1013
     },
     "routing-rule.md": {
       "sha256": "447a85b5b1abb4645a2b7037aafe0fe9b8a468bb9507edec4e985047f555c9c4",
       "bytes": 652
+    },
+    "server/cf10_mcp_bridge.py": {
+      "sha256": "97cbd2f0b599e1fd431f01eb961b4767c8ae6ec7e43f34d1e230ed59fe55bd1a",
+      "bytes": 8692
+    },
+    "server/cf10_terminal_setup.py": {
+      "sha256": "0b6b8db0d94bfdc9513ac2779f2329139f34fd46b016bc4e008a82b7292cd998",
+      "bytes": 2293
     },
     "skills/coreforge-cf10-openai/SKILL.md": {
       "sha256": "b8157ce42c0bddd3a5d807199553f9a3b05e4c9947850ed7831b73083e9d7542",
@@ -304,12 +312,16 @@
       "bytes": 4861
     },
     "tests/test_installer.py": {
-      "sha256": "f6b343448c1af3cd82965f2b93b3ae165e2bafa0cef64e98e09373743217cd41",
-      "bytes": 26039
+      "sha256": "7605b05ff4db2e210929322b34013c026c0b65c5c19b90d37cddcf6e0403de86",
+      "bytes": 26876
     },
     "tests/test_sink_verifier.py": {
       "sha256": "5205858fbadeb44689ca2010510b0eef1db9a6d6ea734967cab7aba7a86c00c5",
       "bytes": 2024
+    },
+    "windows_launch.py": {
+      "sha256": "4316805960a882414d6909ed2a3c7e8295632c04cabd7be280f197b9b97e19a7",
+      "bytes": 366
     }
   }
 }

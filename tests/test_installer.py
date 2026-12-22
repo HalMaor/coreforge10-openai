@@ -152,10 +152,16 @@ class InstallerSafety(unittest.TestCase):
         self.assertEqual(self.snapshot(),before)
         self.assertEqual(list(outside.iterdir()),[])
 
-    def test_missing_engine_message_and_no_writes(self):
+    def test_missing_engine_registers_local_onboarding_and_uninstalls_cleanly(self):
         before=self.snapshot()
-        out=self.run_install(expected=1,bins=self.base/'missing')
-        self.assertIn('https://coreforge10.com',out['error'])
+        out=self.run_install(bins=self.base/'missing')
+        self.assertIsNone(out['engine_version'])
+        server=tomllib.loads(self.config.read_text())['mcp_servers']['cf10-multicore']
+        self.assertEqual(server['command'],sys.executable)
+        bridge=Path(server['args'][0])
+        self.assertTrue(bridge.is_file())
+        self.assertEqual(bridge.name,'cf10_mcp_bridge.py')
+        self.run_install('--uninstall',bins=self.base/'missing')
         self.assertEqual(self.snapshot(),before)
 
     def test_ruleless_new_home_round_trip_and_existing_empty_directory(self):
@@ -279,12 +285,16 @@ class InstallerSafety(unittest.TestCase):
             self.assertEqual(out.stdout,'gpt-codex compact\n' if not code else '')
 
     def test_launcher_missing_override_is_actionable_and_stdout_clean(self):
-        env={**os.environ,'CF10_MCP_BIN':str(self.base/'missing-binary')}
-        p=subprocess.run([str(PACKAGE/'bin/cf10-mcp-launch')],capture_output=True,text=True,env=env)
-        self.assertEqual(p.returncode,127)
-        self.assertEqual(p.stdout,'')
-        self.assertIn('https://coreforge10.com',p.stderr)
-
+        env={**os.environ,'CF10_AGENT_BIN':'','CF10_MCP_BIN':str(self.base/'missing-binary')}
+        reqs=[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}},
+              {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"cf10_multicore_status"}}]
+        p=subprocess.run([str(PACKAGE/'bin/cf10-mcp-launch')],capture_output=True,text=True,env=env,
+                         input='\n'.join(map(json.dumps,reqs))+'\n',timeout=10)
+        self.assertEqual(p.returncode,0,p.stderr)
+        self.assertEqual(p.stderr,'')
+        init,status=map(json.loads,p.stdout.splitlines())
+        self.assertEqual(init['result']['serverInfo']['version'],'0.5.0-onboarding')
+        self.assertEqual(json.loads(status['result']['content'][0]['text'])['status'],'engine_install_required')
 
     def stub_distribution(self, directory, agent=True):
         directory.mkdir(parents=True)

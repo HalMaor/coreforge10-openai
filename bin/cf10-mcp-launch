@@ -20,8 +20,9 @@ else
     fi
 fi
 if [ -z "$BIN" ] || [ ! -x "$BIN" ]; then
-    echo 'CoreForge 10 binary (cf10-agent or cf10-mcp >= 3.1.0) not found. Install CoreForge 10 from https://coreforge10.com first, or set CF10_AGENT_BIN to its absolute path.' >&2
-    exit 127
+    BASE=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+    export CF10_AGENT_CLIENT=gpt-codex CF10_REQUIRE_SEAL=1
+    exec python3 "$BASE/server/cf10_mcp_bridge.py"
 fi
 CLI=$(dirname "$BIN")/cf10
 # Preserve the lexical launcher directory, including explicit candidate overrides.
@@ -30,8 +31,9 @@ if [ -z "${CF10_CANONICAL_BIN:-}" ] && [ -e "$CLI" ]; then
     export CF10_CANONICAL_BIN="$CLI"
 fi
 if [ ! -x "$CLI" ]; then
-    echo 'Companion cf10 CLI missing beside the server; reinstall the sealed CoreForge 10 distribution.' >&2
-    exit 127
+    BASE=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+    export CF10_AGENT_CLIENT=gpt-codex CF10_REQUIRE_SEAL=1
+    exec python3 "$BASE/server/cf10_mcp_bridge.py"
 fi
 SEAL=$("$CLI" verify-seal) || { echo 'CoreForge 10 seal verification failed.' >&2; exit 1; }
 printf '%s' "$SEAL" | grep -Eq '"valid"[[:space:]]*:[[:space:]]*true' || { echo 'CoreForge 10 seal invalid.' >&2; exit 1; }

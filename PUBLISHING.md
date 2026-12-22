@@ -1,3 +1,7 @@
+## v0.5.0 candidate runtime
+
+The local stdio bridge makes no network requests. A human may separately authorize the official signed engine installer from a terminal. Review receipts beneath this heading document prior versions.
+
 # OpenAI wrapper v0.4.1 publication contract
 
 Public destination: HalMaor/coreforge10-openai main. Ryan/COUNSEL authorized main + v0.4.1 publication under Receipt57 after its exact README URL/copyright fixes. Preserve existing v0.3.0. Engine3.1.3 Mac promotion is complete and is no longer a wrapper gate. This release permits the explicitly authorized public commit/push only after focused checks, local reinstall and payload verification.
