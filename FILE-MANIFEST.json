@@ -1,9 +1,9 @@
 {
   "package": "coreforge10-openai",
-  "version": "0.5.0",
-  "status": "STAGED_NOT_PUBLISHED",
-  "file_count": 78,
-  "payload_bytes": 1049131,
+  "version": "0.5.1",
+  "status": "PUBLISHED",
+  "file_count": 79,
+  "payload_bytes": 1058427,
   "excludes": [
     "FILE-MANIFEST.json (self)",
     ".git and generated caches",
@@ -14,6 +14,10 @@
     ".gitignore": {
       "sha256": "6f1fe172df6d8a75c57a95e7b1afdfb48a1a0bb52181887ac337b628e74527ba",
       "bytes": 40
+    },
+    "AGENTS-GUIDE.md": {
+      "sha256": "d2faae596b6bdc4b2aafd9560304ec901270b5668893c4e92410c3f08b0105de",
+      "bytes": 4737
     },
     "CHATGPT-WEB.md": {
       "sha256": "27f899ef35fd57552de04c13eb9a8ce76f017dae10b03f16aeaa667572e2baaa",
@@ -40,12 +44,12 @@
       "bytes": 5262
     },
     "PUBLISHING.md": {
-      "sha256": "b0e96ed1f48f5ec69a1339848af003a728338acc079392d663d97dd4681d85e6",
-      "bytes": 1860
+      "sha256": "6112b591bef5cebcee33c9c3620afe7fe5816997d70de8505575c0adfcc4c8a3",
+      "bytes": 2017
     },
     "README.md": {
-      "sha256": "858d9719c767a40430d2f26ba0f6188a7908216db2cd90a71da0c193dc8cfa47",
-      "bytes": 10081
+      "sha256": "2c3594d44b94d19f7fc11c1bdcb89a3bd2957e0b34a45e5f38c1855f1ae37536",
+      "bytes": 11196
     },
     "WORKFLOW-REPORT.md": {
       "sha256": "9c3de0f38d4016d04d6a5e61aed40b87adf4e4b8595f86fda00300205ab6e094",
@@ -208,7 +212,7 @@
       "bytes": 259
     },
     "plugin.json": {
-      "sha256": "67ad8c5226d40bc292c8f2a9df5b0858958e0d1db21c69c2b157f7247e90f479",
+      "sha256": "d1d1bb089dd005fb9eab031e6a9a63cb72840ef146bfbaa356cebdea1ca0674d",
       "bytes": 1013
     },
     "routing-rule.md": {
@@ -216,8 +220,8 @@
       "bytes": 652
     },
     "server/cf10_mcp_bridge.py": {
-      "sha256": "97cbd2f0b599e1fd431f01eb961b4767c8ae6ec7e43f34d1e230ed59fe55bd1a",
-      "bytes": 8692
+      "sha256": "18775ad140512b7f106266c8bd1ee3faed565d50a2508fb0d280e01214776680",
+      "bytes": 11954
     },
     "server/cf10_terminal_setup.py": {
       "sha256": "0b6b8db0d94bfdc9513ac2779f2329139f34fd46b016bc4e008a82b7292cd998",
@@ -312,8 +316,8 @@
       "bytes": 4861
     },
     "tests/test_installer.py": {
-      "sha256": "7605b05ff4db2e210929322b34013c026c0b65c5c19b90d37cddcf6e0403de86",
-      "bytes": 26876
+      "sha256": "8cc8803aa7e60f00dbc0bf3db188f3ce5cc161898a7591db11b7c1223c98d74e",
+      "bytes": 26901
     },
     "tests/test_sink_verifier.py": {
       "sha256": "5205858fbadeb44689ca2010510b0eef1db9a6d6ea734967cab7aba7a86c00c5",

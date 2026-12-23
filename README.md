@@ -1,13 +1,16 @@
-# CoreForge 10 — OpenAI Codex wrapper v0.4.1
+# CoreForge 10 — OpenAI Codex Wrapper (`v0.5.1`)
 
-## First use
+## Companion Local Engine & Free 14-Day Full-GPU Trial (No Payment Card)
 
-The MCP wrapper connects locally even before the CoreForge engine is installed. Call the status tool for setup instructions, install the signed engine with your approval, then retry in the same MCP session. Starting the MCP server does not download software or accept a license. With CF10 3.1.5 or later, use the local setup wizard or an interactive `cf10 trial` to start the 14-day trial.
+> **What this repository is:** This MIT package is the lightweight, zero-network local **MCP connector** (`0` bundled engine binaries, `0` automatic downloads on startup). Net tangible multi-core CPU SIMD + hardware GPU acceleration and context-token savings are unlocked by pairing it with the **companion local CoreForge 10 engine (`cf10`)**:
+> - **macOS (Apple Silicon) & Linux (`x86_64`):** `curl -fsSL https://codeforge-cf10-hub.albatross-weather-storm-catalog.workers.dev/install.sh | sh && ~/.local/bin/cf10 ui` *(or `brew install --cask HalMaor/tap/cf10 && cf10 ui` on macOS)*
+> - **Windows 10 / 11 (`x64`):** `winget install 9N8HXPTDFX46 --source msstore` then run `cf10 ui`
+> - **Headless / SSH Trial Activation:** `~/.local/bin/cf10 trial` (or web setup at https://coreforge10.com/#trial)
+> - **Zero-Forensics Agent & User Workload Guide:** See **[AGENTS-GUIDE.md](AGENTS-GUIDE.md)** — use `cf10_multicore_batch` for `2+`/`8+p` PDFs/DOCX/XLSX (`structured_doc_extract`), `4+` OCR images (`gpu_vision_ocr`), `5 MB+` logs/JSONL/CSV (`large_file_reduce`), `10+` HTML/MD docs (`document_chunk_extract`), `6+` file search/audits (`gpu_semantic_index`, `codebase_file_scan`), SQLite/D1 packs (`d1_sql_pack`), and `150k+` geo joins (`gpu_spatial_matrix`); leave `1–5` small files and single `rg -n` lookups to native tools. Once installed, your active MCP session detects `cf10-agent` automatically without restarting.
 
-The local onboarding bridge uses Python 3. The Codex terminal installer requires Python 3.11 or later.
+The local onboarding bridge uses Python 3. The Codex terminal installer (`install.py`) requires Python 3.11 or later.
 
-
-OpenAI Codex wrapper v0.5.0 for the separately installed CoreForge 10 engine. Earlier version tags remain available.
+OpenAI Codex wrapper v0.5.1 for the separately installed CoreForge 10 engine. Earlier version tags remain available.
 
 This repository contains inspectable routing instructions, skills and setup/launcher scripts. The proprietary engine is installed separately. The tested native Codex configuration exposes `cf10_multicore_status` and `cf10_multicore_batch` through compact `cf10-agent`; a `cf10-mcp` fallback retains that native client tool allowlist. `--include-benchmarks` explicitly selects all seven tools. CLI fallback remains available. Model selection remains in Codex. The onboarding bridge hands requests to the local engine as soon as it becomes available.
 

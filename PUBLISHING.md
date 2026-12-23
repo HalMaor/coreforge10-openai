@@ -1,3 +1,7 @@
+## v0.5.1 candidate runtime
+
+Adds `AGENTS-GUIDE.md` and advisory onboarding `initialize.instructions` (`0.5.1-onboarding`) with zero startup network calls.
+
 ## v0.5.0 candidate runtime
 
 The local stdio bridge makes no network requests. A human may separately authorize the official signed engine installer from a terminal. Review receipts beneath this heading document prior versions.
