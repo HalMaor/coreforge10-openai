@@ -293,7 +293,7 @@ class InstallerSafety(unittest.TestCase):
         self.assertEqual(p.returncode,0,p.stderr)
         self.assertEqual(p.stderr,'')
         init,status=map(json.loads,p.stdout.splitlines())
-        self.assertEqual(init['result']['serverInfo']['version'],'0.5.1-onboarding')
+        self.assertEqual(init['result']['serverInfo']['version'],'0.5.2-onboarding')
         self.assertEqual(json.loads(status['result']['content'][0]['text'])['status'],'engine_install_required')
 
     def stub_distribution(self, directory, agent=True):

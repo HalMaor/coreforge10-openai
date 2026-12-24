@@ -1,6 +1,6 @@
-## v0.5.1 candidate runtime
+## v0.5.2 candidate runtime
 
-Adds `AGENTS-GUIDE.md` and advisory onboarding `initialize.instructions` (`0.5.1-onboarding`) with zero startup network calls.
+Adds `AGENTS-GUIDE.md` and advisory onboarding `initialize.instructions` (`0.5.2-onboarding`) with zero startup network calls.
 
 ## v0.5.0 candidate runtime
 
