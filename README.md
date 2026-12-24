@@ -1,4 +1,4 @@
-# CoreForge 10 — OpenAI Codex Wrapper (`v0.5.2`)
+# CoreForge 10 — OpenAI Codex Wrapper (`v0.5.3`)
 
 ## Get your first result
 
@@ -26,7 +26,7 @@ Only count a verified output from the requested tool. If a reply is lost, inspec
 
 The local onboarding bridge uses Python 3. The Codex terminal installer (`install.py`) requires Python 3.11 or later.
 
-OpenAI Codex wrapper v0.5.2 for the separately installed CoreForge 10 engine. Earlier version tags remain available.
+OpenAI Codex wrapper v0.5.3 for the separately installed CoreForge 10 engine. Earlier version tags remain available.
 
 This repository contains inspectable routing instructions, skills and setup/launcher scripts. The proprietary engine is installed separately. The tested native Codex configuration exposes `cf10_multicore_status` and `cf10_multicore_batch` through compact `cf10-agent`; a `cf10-mcp` fallback retains that native client tool allowlist. `--include-benchmarks` explicitly selects all seven tools. CLI fallback remains available. Model selection remains in Codex. The onboarding bridge hands requests to the local engine as soon as it becomes available.
 

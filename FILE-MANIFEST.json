@@ -1,9 +1,9 @@
 {
   "package": "coreforge10-openai",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "status": "RELEASE",
   "file_count": 81,
-  "payload_bytes": 1070663,
+  "payload_bytes": 1071298,
   "excludes": [
     "FILE-MANIFEST.json (self)",
     ".git and generated caches",
@@ -16,8 +16,8 @@
       "bytes": 40
     },
     "AGENTS-GUIDE.md": {
-      "sha256": "38e0a79806c6fe0bb942f3922f1a9ad9f749cf4d9e0f5f939c8de6604612fc0c",
-      "bytes": 6819
+      "sha256": "1f281c75d3713121a94ff1cd6b82338809048c4484b2f3ecc87624fdba9b82b4",
+      "bytes": 6921
     },
     "CHATGPT-WEB.md": {
       "sha256": "27f899ef35fd57552de04c13eb9a8ce76f017dae10b03f16aeaa667572e2baaa",
@@ -44,11 +44,11 @@
       "bytes": 5262
     },
     "PUBLISHING.md": {
-      "sha256": "6168946756dd46c375a864492ff6dc0d40931fd5538e00a300224fe9b946fa4a",
+      "sha256": "970ff70a7793f2c87bf50641adff9d531a21576a8a2c9cbdced4f72528c79354",
       "bytes": 2017
     },
     "README.md": {
-      "sha256": "2d45e1dd6de8c3cc8c660c6abcf36a0db299b978819bfefb7d09a75266a7d32e",
+      "sha256": "40dce466f878ea60f842a26b84d78605f727906c4fe35f8fbbee62ee5d7137e1",
       "bytes": 11383
     },
     "WORKFLOW-REPORT.md": {
@@ -220,7 +220,7 @@
       "bytes": 265
     },
     "plugin.json": {
-      "sha256": "3329ca257e01892e25af889afd8488759deee0e76c4e4368f5fc85a00a6527ee",
+      "sha256": "0643612868393d21862edf54e050350f89b938bf191cbc295dc676b88fbce99b",
       "bytes": 1013
     },
     "routing-rule.md": {
@@ -228,12 +228,12 @@
       "bytes": 652
     },
     "server/cf10_mcp_bridge.py": {
-      "sha256": "2d76f7c95183a1b78688610b12f3e706b341374f0e7f43ecf75cdd4ef5bfabef",
-      "bytes": 18987
+      "sha256": "ebea795acd908743b141e8ea72d96ebfa7bf41502778edeff7baa43479ad7e0f",
+      "bytes": 19235
     },
     "server/cf10_terminal_setup.py": {
-      "sha256": "d33c4953c7632bc48131f0b91c1202c41f82222c9a6f001c24b7e143d57fc510",
-      "bytes": 4890
+      "sha256": "025e8330c7bff0a5127f3cc83caaee0f0cd96c154731e16bae88c703ae1c3b03",
+      "bytes": 5175
     },
     "skills/coreforge-cf10-openai/SKILL.md": {
       "sha256": "b8157ce42c0bddd3a5d807199553f9a3b05e4c9947850ed7831b73083e9d7542",
@@ -324,7 +324,7 @@
       "bytes": 4861
     },
     "tests/test_installer.py": {
-      "sha256": "f2d8de806a9eb2842055619349471273f6688ea664ae3437452905f5eefd91d3",
+      "sha256": "9470d8ca173f6b39b86c7209a4ed828c3912284c322d61375759785faab0c1c5",
       "bytes": 26901
     },
     "tests/test_sink_verifier.py": {
