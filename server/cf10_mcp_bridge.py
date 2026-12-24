@@ -12,7 +12,7 @@ import sys
 
 HUB = "https://codeforge-cf10-hub.albatross-weather-storm-catalog.workers.dev"
 PROTOCOL = "2024-11-05"
-VERSION = "0.5.3"
+VERSION = "0.5.4"
 ONBOARDING_VERSION = f"{VERSION}-onboarding"
 MAX_FRAME = 16 * 1024 * 1024
 TOOLS = ("cf10_multicore_status", "cf10_multicore_batch")
@@ -220,7 +220,7 @@ def annotate_setup(name, reply):
     )
     active_window = setup.get("opened") is True or (setup.get("reason") == "cooldown" and setup.get("url"))
     if os.name == "nt" and code == "LICENSE_MISSING":
-        body["next_action"] = "On Windows run cf10 ui, choose Get 14-Day Trial Key or enter an existing key locally, then check status again. Never send a key in chat."
+        body["next_action"] = "Open CoreForge 10 from Start or run cf10 ui in a fresh terminal. Card 2 opens the trial website. Review the terms yourself. Return to Card 2, activate privately and refresh status. For existing access use https://coreforge10.com/account/. Never share a key or code in chat."
     if active_window:
         body["next_action"] = "Finish setup in the window already opened, then check status again."
     elif code == "LICENSE_MISSING":

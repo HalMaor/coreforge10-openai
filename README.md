@@ -1,4 +1,4 @@
-# CoreForge 10 — OpenAI Codex Wrapper (`v0.5.3`)
+# CoreForge 10 — OpenAI Codex Wrapper (`v0.5.4`)
 
 ## Get your first result
 
@@ -16,7 +16,7 @@ The free connector needs the CoreForge 10 engine on the computer that runs the j
 
 After a successful install, use the setup window if it opened. Otherwise run `"$HOME/.local/bin/cf10" ui` on a desktop. For a new trial over SSH, run `"$HOME/.local/bin/cf10" trial` in your own interactive terminal. Already licensed? Skip the trial. [Recover access](https://coreforge10.com/account/) if needed. Never put a key in an assistant message.
 
-**Windows 10/11 x64** — Install [CoreForge 10 from Microsoft Store](https://apps.microsoft.com/detail/9N8HXPTDFX46) or run `winget install 9N8HXPTDFX46 --source msstore`. When installation finishes, open a new terminal and run `cf10 ui`. If the command is missing, check the Windows App execution aliases setting for `cf10.exe`. Use the available trial or existing license option in the local app.
+**Windows 10/11 x64** — Install [CoreForge 10 from Microsoft Store](https://apps.microsoft.com/detail/9N8HXPTDFX46) or run `winget install 9N8HXPTDFX46 --source msstore`. Open **CoreForge 10** from Start, or run `cf10 ui` in a new local terminal. If the command is missing, check **App execution aliases** for `cf10.exe` before reinstalling. In Card 2, **Get 14-Day Trial Key** opens the website. Complete the form yourself. Return to Card 2, use your key privately and select **Activate Key**. Keep the screen private because the Store build may show the key while you type. Already have access? Use [account recovery](https://coreforge10.com/account/) if needed. Return to your editor and refresh status.
 
 **Check real work** — After the status tool confirms access, try this on synthetic data in a fresh temporary folder.
 
@@ -26,7 +26,7 @@ Only count a verified output from the requested tool. If a reply is lost, inspec
 
 The local onboarding bridge uses Python 3. The Codex terminal installer (`install.py`) requires Python 3.11 or later.
 
-OpenAI Codex wrapper v0.5.3 for the separately installed CoreForge 10 engine. Earlier version tags remain available.
+OpenAI Codex wrapper v0.5.4 for the separately installed CoreForge 10 engine. Earlier version tags remain available.
 
 This repository contains inspectable routing instructions, skills and setup/launcher scripts. The proprietary engine is installed separately. The tested native Codex configuration exposes `cf10_multicore_status` and `cf10_multicore_batch` through compact `cf10-agent`; a `cf10-mcp` fallback retains that native client tool allowlist. `--include-benchmarks` explicitly selects all seven tools. CLI fallback remains available. Model selection remains in Codex. The onboarding bridge hands requests to the local engine as soon as it becomes available.
 
@@ -36,7 +36,17 @@ See the current availability matrix at https://coreforge10.com/#compatibility. T
 
 ## Install one Codex connection
 
-Use the public repository with an existing Python3.11+ interpreter:
+On Windows, clone the repository with Git and use PowerShell with the Python launcher and Python 3.11 installed. If your interpreter is a different Python 3.11+ installation, use its executable in place of `py -3.11`. Review the dry run before installing.
+
+```powershell
+git clone https://github.com/HalMaor/coreforge10-openai.git
+py -3.11 .\coreforge10-openai\install.py --home "$HOME" --dry-run
+py -3.11 .\coreforge10-openai\install.py --home "$HOME"
+```
+
+For a compatible Windows loader, use `mcp.windows.json` and `windows_launch.py` from this repository with Python on PATH. Choose one connection per client.
+
+On macOS or Linux, use an existing Python 3.11+ interpreter:
 
 ```sh
 git clone https://github.com/HalMaor/coreforge10-openai.git
