@@ -1,9 +1,9 @@
 {
   "package": "coreforge10-openai",
-  "version": "0.5.4",
-  "status": "RELEASE",
-  "file_count": 81,
-  "payload_bytes": 1074395,
+  "version": "0.6.0-rc.1",
+  "status": "PRIVATE_CANDIDATE",
+  "file_count": 88,
+  "payload_bytes": 1126336,
   "excludes": [
     "FILE-MANIFEST.json (self)",
     ".git and generated caches",
@@ -16,8 +16,8 @@
       "bytes": 40
     },
     "AGENTS-GUIDE.md": {
-      "sha256": "7ba716a9df8fbedc66808dde22d9208aec0613c92edf046b9ef102473a9ac810",
-      "bytes": 7459
+      "sha256": "3c4461758020009086059bd312b427da5bdbb5f6107c750367e7b109cc09ebce",
+      "bytes": 5278
     },
     "CHATGPT-WEB.md": {
       "sha256": "27f899ef35fd57552de04c13eb9a8ce76f017dae10b03f16aeaa667572e2baaa",
@@ -26,6 +26,10 @@
     "CUMULATIVE-REPORT.md": {
       "sha256": "107a0e981e4b02330697b771ad91ee9a3113190cbd98dd176bac07eca2367890",
       "bytes": 11936
+    },
+    "DESKTOP-ROUTING.md": {
+      "sha256": "afbcac75cbda3ad384dbcd1dc502c11de5dbe30a9d1fe82a108dac1f2c33c4a3",
+      "bytes": 4597
     },
     "LICENSE": {
       "sha256": "0f04f99b0b0938c1c5797ec51f2ae5ab5e12a886c2e482ed153aba02e36a1a2f",
@@ -36,20 +40,20 @@
       "bytes": 1770
     },
     "PACKAGE-FILES.md": {
-      "sha256": "bad1f8732b9375b76ca7e2a0341fd9a8b89687863f549b697f2f287d3d5aa91c",
-      "bytes": 1272
+      "sha256": "5418a28692fe4b323944ae3fa45f05ec7e41301e83b63e0712eef24b46f08253",
+      "bytes": 1567
     },
     "PHASE1-QUALIFICATION.md": {
       "sha256": "ee6ea7e623cc65a159ef1fd57d53f414a290a83beb1cbd532a7b1dddb90066dd",
       "bytes": 5262
     },
     "PUBLISHING.md": {
-      "sha256": "23d31b290405afc4f15f015b7c13d2a333e5632153aaf9de46b967f0d896b4fb",
-      "bytes": 2017
+      "sha256": "6a6e8fe124565178c9efcafd3b92e407f033c9d6c4dd44e0942013ba33764b48",
+      "bytes": 2739
     },
     "README.md": {
-      "sha256": "ef0147a5cbd5e694eec2b6b85cca9f29d500e6a57daea78b04fe482978024801",
-      "bytes": 12300
+      "sha256": "6727560bee0d3d374fae7b20eec9dd403de512db60cb83fb3ff46f6a1155f2f9",
+      "bytes": 13235
     },
     "WORKFLOW-REPORT.md": {
       "sha256": "9c3de0f38d4016d04d6a5e61aed40b87adf4e4b8595f86fda00300205ab6e094",
@@ -196,56 +200,56 @@
       "bytes": 2381
     },
     "bin/cf10-mcp-launch": {
-      "sha256": "b349e7ddb4295eec2c025734b3e1361caab42ed8ce142ee0bee127d1490babc7",
-      "bytes": 1920
+      "sha256": "354f5fbcd1d7c4f823b17529a662b976559ce70a2174ea94ff003815ebd71771",
+      "bytes": 205
     },
     "bin/cf10-mcp-launch.cmd": {
       "sha256": "a357a9dea3ddc5bdd2d745b68091a3e28153825eaf7d8c5b47a54d1476eb05ed",
       "bytes": 72
     },
     "config.toml.example": {
-      "sha256": "985f03df763dc43f806db08999dfdeb20b5b70ee2baf6cb8e8e831f8ba60dfbf",
-      "bytes": 574
+      "sha256": "314297292e2bff384a4dedb74c17b26692b9a5fdc89ee40688270ea304321f93",
+      "bytes": 598
     },
     "install.py": {
-      "sha256": "894ed5f5abfbdb305d371344fa246143d68c25673e523a9038817f0bde52ac67",
-      "bytes": 20008
+      "sha256": "71f9eab517a64980f6af2572dbd426d7c2e6f004395c5661639a953c55f14d6e",
+      "bytes": 22465
     },
     "mcp.json": {
-      "sha256": "749c10c2b1ea4fa10fed30f789053d29d1077db8ac3af4e9b040ccf31682e765",
-      "bytes": 259
+      "sha256": "b7e206582c583410624e09ef56b5e73a923bf11a12e94ee2e3df4bf11b7ff9c4",
+      "bytes": 266
     },
     "mcp.windows.json": {
-      "sha256": "7e5651bd951248f0595c514a8ba40684396d0b44821ccce79f44a32bbc4ceee8",
-      "bytes": 265
+      "sha256": "3f4af3673c46ae0e5770e64c44b66ee0ca513dcb4e96835ba097f70330f7490e",
+      "bytes": 272
     },
     "plugin.json": {
-      "sha256": "147592ae48613f82d823956d4f2204075567b96fc61375a22eab56d487eb2eb9",
-      "bytes": 1013
+      "sha256": "a42fe09f90dc4fde7ec7a4303c99ddf197a1345fa301ab40c1556661fb751092",
+      "bytes": 1018
     },
     "routing-rule.md": {
-      "sha256": "447a85b5b1abb4645a2b7037aafe0fe9b8a468bb9507edec4e985047f555c9c4",
-      "bytes": 652
+      "sha256": "1e09debbb033ecac6d4b9e497cc1234a6dacc459fa019f252fc9297c10524714",
+      "bytes": 615
     },
     "server/cf10_mcp_bridge.py": {
-      "sha256": "98ae2a979fed039132b9535cce90933ac7ed83cfdf4ce3a0e68138b3896fed92",
-      "bytes": 19372
+      "sha256": "ec8a40f005c6525d93c965eda9d7ce64b018b4d9532c87aa863e4fa05eb0a04d",
+      "bytes": 28747
     },
     "server/cf10_terminal_setup.py": {
       "sha256": "9de33d853c4bf710e32090218a4902db4b6b8edde0eed6a85fc0c1ac0d888d57",
       "bytes": 6680
     },
     "skills/coreforge-cf10-openai/SKILL.md": {
-      "sha256": "b8157ce42c0bddd3a5d807199553f9a3b05e4c9947850ed7831b73083e9d7542",
-      "bytes": 6786
+      "sha256": "54542bfe38b237cde11ea0a96ccb8019e9bf74bbd2053907c2992d028f66465a",
+      "bytes": 5881
     },
     "skills/coreforge-cf10-openai/agents/openai.yaml": {
       "sha256": "53e3e67ba5704561736dd53c24a5de867c222d87c9e52caaf9ad614e4b187e1c",
       "bytes": 218
     },
     "skills/coreforge-cf10-openai/references/adapters.md": {
-      "sha256": "8c7232f0919ab7acf36863d5d769931c432a62810c3ffa96c65d42b71675d648",
-      "bytes": 4792
+      "sha256": "56890ba5ea89ddd6748fd2ef404b18aabee36d80624a741d651330accc233d38",
+      "bytes": 4870
     },
     "skills/coreforge-cf10-openai/references/describe.v310.json": {
       "sha256": "2d07ad99595a0d20f08df4e4ede1f21d2dbf28838a315971efb075e7a6e8d9bc",
@@ -264,8 +268,24 @@
       "bytes": 3234
     },
     "skills/coreforge-cf10-openai/references/model-guidance.md": {
-      "sha256": "1300b10c8967125f967d2c77eaf901460e6b3cec8a8ddfbedd781b8df323ed16",
-      "bytes": 1477
+      "sha256": "1bcabe72a5974b324915ae466ccce14637e305ed195dd65f9db2587ec60780f1",
+      "bytes": 1255
+    },
+    "skills/coreforge-cf10-openai/references/trial.md": {
+      "sha256": "65e0581c4d94b649c03902ea57f216330969526b78b153cadb627a3b3384212d",
+      "bytes": 2937
+    },
+    "skills/coreforge-cf10-openai/references/workflows.md": {
+      "sha256": "4de58686df0a35fc4e126bc9675adb472178d8a60100df081ad4c933e74d21b6",
+      "bytes": 6479
+    },
+    "skills/coreforge-cf10-openai/scripts/desktop_route.py": {
+      "sha256": "2e0b82f7e088741e10a3b1aaa98f3272df5394aa7af9ff2132b41fdc06f07c15",
+      "bytes": 4121
+    },
+    "skills/coreforge-cf10-openai/scripts/sphere_counts.py": {
+      "sha256": "769a06e529f767e478bf65de950b9c24c441ac17b0fcdba255c10681f723512d",
+      "bytes": 4961
     },
     "skills/coreforge-cf10-openai/scripts/verify_sink.py": {
       "sha256": "284fe1fb8cd56b4e5e249648d3744ac692f2e8bf1b3202554c24a32366b9624f",
@@ -296,20 +316,20 @@
       "bytes": 32003
     },
     "tests/run_final_package_validation.py": {
-      "sha256": "fbbf4e1fe475860ef15e3869d79f71d4bb13490c07a3af7730350654b9f37c79",
-      "bytes": 5206
+      "sha256": "54a1c1008e3bf6e0bc95466dd0c036c4e0982f8e384c82672aad7940efd6f526",
+      "bytes": 5059
     },
     "tests/run_gpt_broad_use_probes.py": {
       "sha256": "759bb359b447d1ed495a7096c866de980155089a48e720a3f2e57c320f1d79ff",
       "bytes": 19054
     },
     "tests/run_gpt_workflow_probes.py": {
-      "sha256": "77574231180cdcba94ba01a73f7b1315adc77ab796666d59f16ff26afdcaf67c",
-      "bytes": 12581
+      "sha256": "60bee2afe049f04c3f8b2beb11b643552292b49a7ba6a3c2ed1127f70849f84c",
+      "bytes": 12594
     },
     "tests/run_mac_acceptance.py": {
-      "sha256": "49790fa1a020cbc6cdb9b8e087570164b5adb9b86bc32181eee43180232c4396",
-      "bytes": 12311
+      "sha256": "eaf10873b2fb89aa75fab8d1523c2a7e260085c43b806f59ad4de737772ac2c1",
+      "bytes": 12373
     },
     "tests/summarize_gpt_cross_model_runs.py": {
       "sha256": "a7dd3f0022ec8990eb6591a22ea05fdd68be73cd88a21b249469cbdcabc674d6",
@@ -323,13 +343,21 @@
       "sha256": "f3b42cdaea0f769b5860b60158889dba3cbb64ed16b3fe42aabb9542feb0588e",
       "bytes": 4861
     },
+    "tests/test_desktop_route.py": {
+      "sha256": "32366dcacd57b1935c651854d146ca165fbb6e497a7732893b51998e8bf354f1",
+      "bytes": 6874
+    },
     "tests/test_installer.py": {
-      "sha256": "5321f7d4f568e1bda05c390b172943c764c24c7177d8d92cfcfd56a3e97470c8",
-      "bytes": 26901
+      "sha256": "4fbb2b5a6f8ea0ce54571694a8ecd1c50fb73c1000d676de39c074bc9e967c92",
+      "bytes": 27900
     },
     "tests/test_sink_verifier.py": {
       "sha256": "5205858fbadeb44689ca2010510b0eef1db9a6d6ea734967cab7aba7a86c00c5",
       "bytes": 2024
+    },
+    "tests/test_sovereign.py": {
+      "sha256": "cdebeedf108538f72d7d5f8693f5b87d21a13d298de5f91306d9b55c1e969613",
+      "bytes": 12200
     },
     "windows_launch.py": {
       "sha256": "4316805960a882414d6909ed2a3c7e8295632c04cabd7be280f197b9b97e19a7",

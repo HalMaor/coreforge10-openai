@@ -1,11 +1,11 @@
-# Illustrative only. install.py writes an absolute external binary path.
+# Illustrative only. install.py writes absolute interpreter and bridge paths.
 # Add this server OR install the portable plugin; avoid duplicate connections.
-[mcp_servers.cf10-multicore]
-command = "/absolute/path/to/.local/bin/cf10-agent"
-args = []
-env = { CF10_AGENT_CLIENT = "gpt-codex", CF10_CANONICAL_BIN = "/absolute/path/to/.local/bin/cf10" }
+[mcp_servers.coreforge-cf10-openai]
+command = "/absolute/path/to/python3"
+args = ["/absolute/path/to/server/cf10_mcp_bridge.py"]
+env = { CF10_AGENT_CLIENT = "gpt-codex", CF10_REQUIRE_SEAL = "1" }
 enabled_tools = ["cf10_multicore_status", "cf10_multicore_batch"]
-[mcp_servers.cf10-multicore.tools.cf10_multicore_status]
+[mcp_servers.coreforge-cf10-openai.tools.cf10_multicore_status]
 approval_mode = "approve"
-[mcp_servers.cf10-multicore.tools.cf10_multicore_batch]
+[mcp_servers.coreforge-cf10-openai.tools.cf10_multicore_batch]
 approval_mode = "approve"

@@ -50,11 +50,11 @@ def run(model,arm,name,task,rule):
  with tempfile.TemporaryDirectory(prefix='cf10-gpt-'+arm+'-') as td:
   w=Path(td);dev=COMMON
   if arm=='plugin':
-   dest=w/'.agents/skills/coreforge-cf10-openai';shutil.copytree(P/'skills/coreforge-cf10-openai',dest)
-   dev+='\n'+rule+'\nOn-demand skill: '+str(dest/'SKILL.md')+'. External engine seal/version 2.2.1 pre-verified.'
+   dest=w/'.codex/skills/coreforge-cf10-openai';shutil.copytree(P/'skills/coreforge-cf10-openai',dest)
+   dev+='\n'+rule+'\nOn-demand skill: '+str(dest/'SKILL.md')+'. Confirm execution and coverage.'
   cmd=[CLI,'--no-daemon','-a','never','exec','--ignore-user-config','--ephemeral','--skip-git-repo-check','-C',td,'--sandbox','workspace-write','--json','-m',model,'-c','project_doc_max_bytes=0','-c','model_reasoning_effort='+json.dumps(EFFORT),'-c','developer_instructions='+json.dumps(dev)]
-  if arm=='plugin':cmd+=['-c','mcp_servers.cf10-multicore.command="/Users/ryanpaulpetersen/.local/bin/cf10-mcp"','-c','mcp_servers.cf10-multicore.env.CF10_AGENT_CLIENT="gpt-codex"']
-  if arm=='plugin':cmd+=['-c','mcp_servers.cf10-multicore.enabled_tools=["cf10_multicore_status","cf10_multicore_batch"]','-c','mcp_servers.cf10-multicore.tools.cf10_multicore_batch.approval_mode="approve"','-c','mcp_servers.cf10-multicore.tools.cf10_multicore_status.approval_mode="approve"']
+  if arm=='plugin':cmd+=['-c','mcp_servers.coreforge-cf10-openai.command='+json.dumps(str(P/"bin/cf10-mcp-launch")),'-c','mcp_servers.coreforge-cf10-openai.env.CF10_AGENT_CLIENT="gpt-codex"']
+  if arm=='plugin':cmd+=['-c','mcp_servers.coreforge-cf10-openai.enabled_tools=["cf10_multicore_status","cf10_multicore_batch"]','-c','mcp_servers.coreforge-cf10-openai.tools.cf10_multicore_batch.approval_mode="approve"','-c','mcp_servers.coreforge-cf10-openai.tools.cf10_multicore_status.approval_mode="approve"']
   cmd.append(prompt);start=time.monotonic()
   child=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
   try:stdout,stderr=child.communicate(timeout=90)

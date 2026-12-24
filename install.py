@@ -21,9 +21,23 @@ RULE_BEGIN = b'<!-- BEGIN COREFORGE-CF10-INSTRUCTIONS -->'
 RULE_END = b'<!-- END COREFORGE-CF10-INSTRUCTIONS -->'
 MCP_BEGIN = b'# BEGIN COREFORGE-CF10-OPENAI-MCP'
 MCP_END = b'# END COREFORGE-CF10-OPENAI-MCP'
-STATE_REL = '.local/share/coreforge10/openai-codex/install-state.json'
-SKILL_REL = '.agents/skills/coreforge-cf10-openai'
-BRIDGE_REL = '.local/share/coreforge10/openai-codex/cf10_mcp_bridge.py'
+STATE_REL = '.codex/coreforge-cf10-openai/install-state.json'
+SKILL_REL = '.codex/skills/coreforge-cf10-openai'
+BRIDGE_REL = '.codex/coreforge-cf10-openai/cf10_mcp_bridge.py'
+
+
+SLUG = 'coreforge-cf10-openai'
+OLD_SLUG = 'cf10-multicore'
+OLD_SKILL = '.agents/skills/' + SLUG
+OLD_STATE = '.local/share/coreforge10/openai-codex/install-state.json'
+OLD_BRIDGE = '.local/share/coreforge10/openai-codex/cf10_mcp_bridge.py'
+
+
+def managed_server(text):
+    servers = tomllib.loads(text)['mcp_servers']
+    if len(servers) != 1 or next(iter(servers)) not in (SLUG, OLD_SLUG):
+        raise ValueError('Unrecognized OpenAI server block')
+    return next(iter(servers.values()))
 
 
 def digest(data):
@@ -137,13 +151,13 @@ def reconcile_host_enabled(entry, data):
     c, d = current_region
     expected, actual = old[a:b], data[c:d]
     def without_enabled(block):
-        parsed = tomllib.loads(block.decode())['mcp_servers']['cf10-multicore']
+        parsed = managed_server(block.decode())
         if 'enabled' in parsed and type(parsed['enabled']) is not bool:
             raise ValueError('Client enabled switch must be boolean')
         output, base = [], False
         for line in block.splitlines(keepends=True):
             if line.lstrip().startswith(b'['):
-                base = line.strip() == b'[mcp_servers.cf10-multicore]'
+                base = line.strip() in (b'[mcp_servers.coreforge-cf10-openai]', b'[mcp_servers.cf10-multicore]')
             if base and re.fullmatch(rb'[ \t]*enabled[ \t]*=[ \t]*(?:true|false)[ \t]*(?:\r?\n|$)', line):
                 continue
             output.append(line)
@@ -159,8 +173,14 @@ def reconcile_host_enabled(entry, data):
 
 def checked_state(root):
     p = safe(root, STATE_REL)
+    old = safe(root, OLD_STATE)
+    if old.exists() and p.exists():
+        raise ValueError('Conflicting OpenAI installation records; inspect both before continuing')
+    if not p.exists():
+        p = old
     if not p.exists():
         return None
+    legacy = p == old
     state = json.loads(p.read_text())
     if state.get('schema') != 'coreforge10.openai-install.v1' or state.get('home') != str(root):
         raise ValueError('Invalid ownership record; refusing changes')
@@ -177,11 +197,26 @@ def checked_state(root):
             # In-memory adoption only; original uninstall bytes remain untouched.
             entry['installed'] = refreshed.decode()
     for rel, sha in state['files'].items():
-        if (rel != BRIDGE_REL and not rel.startswith(SKILL_REL + '/')) or '..' in Path(rel).parts:
+        skill, bridge = (OLD_SKILL, OLD_BRIDGE) if legacy else (SKILL_REL, BRIDGE_REL)
+        if (rel != bridge and not rel.startswith(skill + '/')) or '..' in Path(rel).parts or chr(92) in rel:
             raise ValueError('Unexpected owned file target')
         if digest(read(safe(root, rel))) != sha:
             raise ValueError('Owned skill file changed or missing: ' + rel)
+    if sorted(e["path"] for e in state["blocks"]) != sorted(allowed):
+        raise ValueError("Missing or duplicated managed block")
     return state
+
+
+def parent_claims(paths):
+    return {d.as_posix() for name in paths for d in Path(name).parents if d != Path(".")}
+
+
+def remove_empty(root, names):
+    for name in sorted(names, key=lambda n: len(Path(n).parts), reverse=True):
+        try:
+            safe(root, name + '/.empty-check').parent.rmdir()
+        except (ValueError, OSError):
+            pass
 
 
 def server_binary(binaries, include_benchmarks):
@@ -208,24 +243,24 @@ def installation_engine(binaries, include_benchmarks):
         raise ValueError('CoreForge 10 CLI missing next to the server. Use the official installer to repair it.')
     proc = subprocess.run([str(cli), 'verify-seal'], capture_output=True, text=True, timeout=30)
     seal = json.loads(proc.stdout)
-    ver = seal.get('version', '')
-    if proc.returncode or seal.get('valid') is not True or not re.fullmatch(r'\d+\.\d+\.\d+', ver) or tuple(map(int, ver.split('.'))) < (3, 1, 0):
+    ver = seal.get('version', '') if isinstance(seal, dict) else ''
+    if not isinstance(seal, dict) or not isinstance(ver, str) or proc.returncode or seal.get('valid') is not True or not re.fullmatch(r'\d+\.\d+\.\d+', ver) or tuple(map(int, ver.split('.'))) < (3, 1, 0):
         raise ValueError('External engine must have a valid seal and version >=3.1.0')
     return cli, mcp, ver
 
 
 def connection_block(root, cli, mcp, tools, full):
     env = {'CF10_AGENT_CLIENT': 'gpt-codex'}
-    if cli is not None and mcp is not None and os.name != 'nt':
-        command, args = str(mcp), []
+    command, args = sys.executable, ['-I', '-B', str(safe(root, BRIDGE_REL))]
+    env['CF10_REQUIRE_SEAL'] = '1'
+    env['CF10_OPENAI_BENCHMARKS'] = '1' if full else '0'
+    if cli is not None and mcp is not None:
         env['CF10_CANONICAL_BIN'] = str(cli)
-    else:
-        command, args = sys.executable, [str(safe(root, BRIDGE_REL))]
-        env['CF10_REQUIRE_SEAL'] = '1'
-        if cli is not None and mcp is not None:
-            env['CF10_CANONICAL_BIN'] = str(cli)
-            env['CF10_MCP_BIN' if mcp.stem == 'cf10-mcp' or full else 'CF10_AGENT_BIN'] = str(mcp)
-    body = MCP_BEGIN.decode() + '\n[mcp_servers.cf10-multicore]\ncommand = ' + json.dumps(command)
+        key = 'CF10_MCP_BIN' if mcp.stem == 'cf10-mcp' or full else 'CF10_AGENT_BIN'
+        env[key] = str(mcp)
+        if key == 'CF10_MCP_BIN':
+            env['CF10_AGENT_BIN'] = ''
+    body = MCP_BEGIN.decode() + '\n[mcp_servers.coreforge-cf10-openai]\ncommand = ' + json.dumps(command)
     body += '\nargs = ' + json.dumps(args)
     body += '\nenv = { ' + ', '.join(key + ' = ' + json.dumps(value) for key, value in env.items()) + ' }'
     return body + '\nenabled_tools = ' + json.dumps(tools)
@@ -249,13 +284,13 @@ def update(root, binaries, state, dry_run, include_benchmarks=False):
         tools += ['cf10_db_write_benchmark', 'cf10_gpu_benchmark', 'cf10_pool_contention_benchmark', 'cf10_grade_run', 'cf10_benchmark_report']
     body = connection_block(root, cli, mcp, tools, include_benchmarks)
     config_entry = next(b for b in state['blocks'] if b['path'] == '.codex/config.toml')
-    previous_server = tomllib.loads(config_entry['installed'])['mcp_servers']['cf10-multicore']
+    previous_server = managed_server(config_entry['installed'])
     if 'enabled' in previous_server:
         if type(previous_server['enabled']) is not bool:
             raise ValueError('Client enabled switch must be boolean')
         body += '\nenabled = ' + ('true' if previous_server['enabled'] else 'false')
-    body += '\n[mcp_servers.cf10-multicore.tools.cf10_multicore_status]\napproval_mode = "approve"'
-    body += '\n[mcp_servers.cf10-multicore.tools.cf10_multicore_batch]\napproval_mode = "approve"\n' + MCP_END.decode()
+    body += '\n[mcp_servers.coreforge-cf10-openai.tools.cf10_multicore_status]\napproval_mode = "approve"'
+    body += '\n[mcp_servers.coreforge-cf10-openai.tools.cf10_multicore_batch]\napproval_mode = "approve"\n' + MCP_END.decode()
     new_state = json.loads(json.dumps(state))
     new_state['engine_version_at_install'] = ver
     changes = {}
@@ -281,49 +316,78 @@ def update(root, binaries, state, dry_run, include_benchmarks=False):
             raise ValueError('Update would overwrite an unowned skill file: ' + rel)
         changes[rel] = src.read_bytes()
         owned[rel] = digest(changes[rel])
-    if mcp is None or os.name == 'nt':
-        include_bridge(root, changes, owned, state['files'])
+    include_bridge(root, changes, owned, state['files'])
     for rel in set(state['files']) - set(owned):
         changes[rel] = None
+    if safe(root, OLD_STATE).exists():
+        changes[OLD_STATE] = None
     new_state['files'] = owned
-    created = {str(d.relative_to(root)) for rel in changes for d in (root/rel).parents if d != root and d.is_relative_to(root) and not d.exists()}
-    new_state['created_dirs'] = sorted(set(state.get('created_dirs', [])) | created)
+    old_state = OLD_STATE if safe(root, OLD_STATE).exists() else STATE_REL
+    blocks = [item["path"] for item in state["blocks"]]
+    previous = set(state.get("created_dirs", ())) & parent_claims([*state["files"], *blocks, old_state])
+    parents = parent_claims([*owned, *blocks, STATE_REL])
+    created = {d for d in parents if not (root / d).exists()}
+    new_state['created_dirs'] = sorted((previous & parents) | created)
     changes[STATE_REL] = (json.dumps(new_state, indent=2) + '\n').encode()
     changes = {rel: value for rel, value in changes.items() if value != (read(safe(root, rel)) if safe(root, rel).exists() else None)}
     if not changes:
         return {'action': 'already_installed', 'changes': [], 'dry_run': dry_run}
     apply(root, changes, dry_run)
+    if not dry_run:
+        remove_empty(root, previous - parents)
     return {'action': 'update', 'dry_run': dry_run, 'changes': list(changes), 'engine_version': ver, 'enabled_tools': tools}
+
+
+def preflight(root, state, binaries):
+    # Only the verified installer record can retire our old shared files.
+    old = OLD_SKILL + '/SKILL.md'
+    if safe(root, old).exists() and old not in (state or {}).get('files', {}):
+        raise ValueError('Unmanaged shared OpenAI skill. Archive it outside skill folders before installation.')
+    config = read(safe(root, '.codex/config.toml'))
+    if state:
+        block = next(b for b in state['blocks'] if b['path'] == '.codex/config.toml')
+        # Look only at other active registrations. The rollback bytes may
+        # themselves contain a predecessor server restored only at uninstall.
+        config = config.replace(block['installed'].encode(), b'\n', 1)
+    parsed = tomllib.loads(config.decode())
+    if region(config, MCP_BEGIN, MCP_END):
+        raise ValueError('Existing OpenAI MCP marker')
+    servers = parsed.get('mcp_servers', {})
+    if not isinstance(servers, dict):
+        raise ValueError('mcp_servers is not a TOML table')
+    targets = {(binaries / (n + ext)).resolve() for n in ('cf10-agent', 'cf10-mcp')
+               for ext in ('', '.cmd', '.exe')}
+    for name, server in servers.items():
+        if not isinstance(server, dict):
+            raise ValueError('Invalid MCP server record')
+        command = str(server.get('command') or '')
+        args = server.get('args') or []
+        # A remote transport is a different machine. Its arguments can mention cf10.
+        exe = re.split(r'[/\\]', command)[-1].lower().removesuffix('.exe')
+        remote = exe in ('ssh', 'wsl')
+        duplicate = (name.lower() in (SLUG, OLD_SLUG, 'coreforge-cf10') or
+            (not remote and (any(re.search(
+                r'(?:^|[/\\\s])(?:cf10(?:-agent|-mcp(?:-launch)?)?(?:\.cmd|\.exe)?|cf10_mcp_bridge\.py)(?:$|\s)',
+                str(item), re.I) for item in [command, *args]) or
+                (command and Path(command).expanduser().resolve() in targets))))
+        if duplicate:
+            raise ValueError('Existing CF10 connection under server name ' + str(name) + '; refusing duplicate integration.')
 
 
 def install(root, binaries, dry_run, include_benchmarks=False):
     state = checked_state(root)
+    preflight(root, state, binaries)
     if state:
         return update(root, binaries, state, dry_run, include_benchmarks)
     cli, mcp, ver = installation_engine(binaries, include_benchmarks)
     config_rel, rule_rel = '.codex/config.toml', '.codex/AGENTS.md'
     config = read(safe(root, config_rel))
-    parsed = tomllib.loads(config.decode())
-    # Also refuse aliases in comments/quoted forms conservatively. No adoption of
-    # a user's pre-existing connection; avoid duplicate or hijacked registrations.
-    if any(name in config.decode() for name in ('cf10-multicore', 'coreforge-cf10')) or region(config, MCP_BEGIN, MCP_END):
-        raise ValueError('Existing CF10 MCP entry/marker: keep that connection or remove it deliberately before installing this alternative.')
-    if 'mcp_servers' in parsed and not isinstance(parsed['mcp_servers'], dict):
-        raise ValueError('mcp_servers is not a TOML table')
-    for name, server in parsed.get('mcp_servers', {}).items():
-        if isinstance(server, dict):
-            command = str(server.get('command') or '')
-            args = server.get('args') or []
-            recognizable = Path(command).name in {'cf10', 'cf10-agent', 'cf10-mcp', 'cf10-mcp-launch'} or any('cf10-mcp' in str(arg) for arg in args)
-            same_binary = bool(command and mcp and Path(command).expanduser().resolve() == mcp.resolve())
-            if recognizable or same_binary:
-                raise ValueError('Existing CF10 connection under server name ' + str(name) + '; refusing duplicate integration.')
     tools = ['cf10_multicore_status', 'cf10_multicore_batch']
     if include_benchmarks:
         tools += ['cf10_db_write_benchmark', 'cf10_gpu_benchmark', 'cf10_pool_contention_benchmark', 'cf10_grade_run', 'cf10_benchmark_report']
     body = connection_block(root, cli, mcp, tools, include_benchmarks)
-    body += '\n[mcp_servers.cf10-multicore.tools.cf10_multicore_status]\napproval_mode = "approve"'
-    body += '\n[mcp_servers.cf10-multicore.tools.cf10_multicore_batch]\napproval_mode = "approve"\n' + MCP_END.decode()
+    body += '\n[mcp_servers.coreforge-cf10-openai.tools.cf10_multicore_status]\napproval_mode = "approve"'
+    body += '\n[mcp_servers.coreforge-cf10-openai.tools.cf10_multicore_batch]\napproval_mode = "approve"\n' + MCP_END.decode()
     block = body.encode()
 
     rule = (PACKAGE / 'routing-rule.md').read_bytes().rstrip(b'\n')
@@ -342,8 +406,7 @@ def install(root, binaries, dry_run, include_benchmarks=False):
             raise ValueError('Existing skill file; refusing overwrite: ' + rel)
         changes[rel] = src.read_bytes()
         owned[rel] = digest(changes[rel])
-    if mcp is None or os.name == 'nt':
-        include_bridge(root, changes, owned)
+    include_bridge(root, changes, owned)
     created_dirs = sorted({str(d.relative_to(root)) for rel in [*changes, STATE_REL] for d in (root/rel).parents if d != root and d.is_relative_to(root) and not d.exists()})
     state = {'schema': 'coreforge10.openai-install.v1', 'home': str(root), 'engine_version_at_install': ver, 'blocks': blocks, 'files': owned, 'created_dirs': created_dirs}
     changes[STATE_REL] = (json.dumps(state, indent=2) + '\n').encode()
@@ -364,16 +427,11 @@ def uninstall(root, dry_run):
         changes[entry['path']] = new if new or entry['existed'] else None
     for rel in state['files']:
         changes[rel] = None
-    changes[STATE_REL] = None
+    changes[OLD_STATE if safe(root, OLD_STATE).exists() else STATE_REL] = None
     apply(root, changes, dry_run)
     # Never recursively remove a directory. Foreign additions survive.
     if not dry_run:
-        parents = {root / rel for rel in state.get('created_dirs', []) if not Path(rel).is_absolute() and '..' not in Path(rel).parts}
-        for p in sorted(parents, key=lambda p: len(p.parts), reverse=True):
-            try:
-                p.rmdir()
-            except OSError:
-                pass
+        remove_empty(root, set(state.get("created_dirs", ())) & parent_claims(changes))
     return {'action': 'uninstall', 'changes': list(changes), 'dry_run': dry_run}
 
 
@@ -386,10 +444,11 @@ def main():
     ap.add_argument('--include-benchmarks', action='store_true', help='Expose five non-routine tools too; their default approval policy remains')
     args = ap.parse_args()
     root = args.home.expanduser().resolve()
-    if root == Path('/'):
+    if root.parent == root:
         ap.error('--home may not be the filesystem root')
     try:
         if not args.uninstall:
+            preflight(root, checked_state(root), (args.bin_dir or root/'.local/bin').expanduser().resolve())
             sys.path.insert(0, str(PACKAGE / 'server'))
             from cf10_terminal_setup import interactive_setup
             interactive_setup(root, disabled=args.dry_run or args.bin_dir is not None)

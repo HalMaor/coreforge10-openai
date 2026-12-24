@@ -25,7 +25,7 @@ Compact GRP returns top groups inline. It does not guarantee all distinct groups
 - gpu_semantic_index: queries, terms, top_k. Discovery is not proof of behavior; use native for known symbols.
 - d1_sql_pack: large CSV/JSONL to SQLite/D1 preparation. Generic data: normalize_contacts:false, strict_parse:true. Check affinities, NULLs and SQL byte admission limits; no remote execution authority.
 - partner_compute: record checks with required_fields, regex_rules and strict greater-than numeric_thresholds. Not arbitrary Python/arithmetic; present/nonempty is not type/schema validation.
-- gpu_spatial_matrix: input id/lat/lon plus inline anchors or v3 anchors_path, radius_miles. Require finite present coordinates (zero valid); check anchor IDs, per-anchor totals and pair caps.
+- gpu_spatial_matrix: approximate only, check radius boundaries and nearest ties independently. Use input id/lat/lon plus inline anchors or v3 anchors_path, radius_miles. Require finite present coordinates (zero valid); check anchor IDs, per-anchor totals and pair caps.
 - property_contact_etl: explicit lead policy only; preserve filtered/missing-contact states.
 
 Check input_resolution.input_sliced_by_cap, omitted/admitted/discovered counts, truncated_file_count, file/page/sheet truncation and manifest parts. Success may cover only admitted items. Split disjoint inputs and reconcile IDs when capped; missing metadata proves no completeness. Streaming reduction and ordinary batch admission differ: read actual metadata instead of carrying forward v2 limits.

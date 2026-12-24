@@ -1,3 +1,15 @@
+## 0.6.0-rc.1 · Private desktop qualification only
+
+Hold all pushes, tags and marketplace submissions for coordinated release. The separate approval text is staged and disabled. Verify matching legal text, tested agent setup, actual multi-client behavior, and desktop task results before promotion. Earlier measurements refer to their own tags.
+
+## 0.5.7-rc.2 · Private qualification only
+
+Hold publication for owner review. Check native host behavior and cross-model results separately. Do not distribute internal studies.
+
+## v0.5.6
+
+Group PDF extraction by authorized assignment and use direct tools for routine Word and small CSV tasks. Preserve the selected model, two-tool default and existing installation path.
+
 ## v0.5.4 candidate runtime
 
 Adds `AGENTS-GUIDE.md` and advisory onboarding `initialize.instructions` (`0.5.4-onboarding`) with zero startup network calls.

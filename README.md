@@ -1,4 +1,8 @@
-# CoreForge 10 — OpenAI Codex Wrapper (`v0.5.4`)
+# CoreForge 10 — OpenAI Codex Wrapper (`v0.6.0-rc.1`)
+
+**Private qualification candidate.** See [desktop routing](DESKTOP-ROUTING.md) before use. No automatic hook registration or model changes.
+
+Performance depends on the task and host.
 
 ## Get your first result
 
@@ -24,9 +28,9 @@ After a successful install, use the setup window if it opened. Otherwise run `"$
 
 Only count a verified output from the requested tool. If a reply is lost, inspect the output before trying again. See [the workload guide](AGENTS-GUIDE.md) for examples and limits.
 
-The local onboarding bridge uses Python 3. The Codex terminal installer (`install.py`) requires Python 3.11 or later.
+All launch paths require Python 3.9+ for client identification and local setup. The Codex terminal installer (`install.py`) requires Python 3.11 or later.
 
-OpenAI Codex wrapper v0.5.4 for the separately installed CoreForge 10 engine. Earlier version tags remain available.
+OpenAI Codex wrapper v0.6.0-rc.1 for the separately installed CoreForge 10 engine. Earlier version tags remain available.
 
 This repository contains inspectable routing instructions, skills and setup/launcher scripts. The proprietary engine is installed separately. The tested native Codex configuration exposes `cf10_multicore_status` and `cf10_multicore_batch` through compact `cf10-agent`; a `cf10-mcp` fallback retains that native client tool allowlist. `--include-benchmarks` explicitly selects all seven tools. CLI fallback remains available. Model selection remains in Codex. The onboarding bridge hands requests to the local engine as soon as it becomes available.
 
@@ -54,13 +58,17 @@ python3.11 coreforge10-openai/install.py --home ~ --dry-run
 python3.11 coreforge10-openai/install.py --home ~
 ```
 
-The native installer verifies the seal and version of a detected engine, or registers the local onboarding bridge when the engine is missing. It installs the on-demand skill in `~/.agents/skills/coreforge-cf10-openai/`, writes one managed server block in `~/.codex/config.toml`, and replaces one <=200-token managed routing block in `~/.codex/AGENTS.md`. Status/batch get the existing package-local approval policy; global permissions, sandbox settings and other servers remain unchanged. An unmanaged earlier CF10 connection is refused rather than overwritten or duplicated; preserve and deliberately migrate that connection first.
+The native installer verifies the seal and version of a detected engine, or registers the local onboarding bridge when the engine is missing. It installs the on-demand skill in `~/.codex/skills/coreforge-cf10-openai/`, writes one managed server block in `~/.codex/config.toml`, and replaces one ≤165-token managed routing block in `~/.codex/AGENTS.md`. Status/batch get the existing package-local approval policy; global permissions, sandbox settings and other servers remain unchanged. An unmanaged earlier CF10 connection is refused rather than overwritten or duplicated; preserve and deliberately migrate that connection first.
 
-The portable route uses `plugin.json`, `mcp.json`, `skills/` and `bin/cf10-mcp-launch` with a compatible loader. It prefers `cf10-agent`, then permits the requested full-server fallback. A full fallback can advertise seven tools unless the host filters them; apply the same two-tool host policy. Portable directory acceptance and loader discovery have not been independently qualified. Choose the native integration OR the portable plugin, not duplicate connections.
+Both routes use the same bridge. The private Codex server is named coreforge-cf10-openai. With a compatible portable loader choose mcp.json on Unix or mcp.windows.json on Windows. Select one route. The compact server is preferred. Full-server fallback exposes only status and batch unless you explicitly opt in to the additional benchmark tools.
+
+The bridge checks the MCP client name before starting the engine. Other hosts and unknown clients get an inactive connection with zero tools. A recognized conflicting parent is also inactive. Duplicate launches for an identifiable session share a local OS lock. If the session and parent cannot be identified, keep only one configured connection. Client identification cannot authorize licensing or billing.
+
+The installer migrates only verified files it owns from earlier versions. Review --dry-run first. Unmanaged shared skills and edited files stop migration. Preserve personal material outside any auto-discovered skill directory. The connector keeps installation records, bridge and session lock under ~/.codex/coreforge-cf10-openai/. Restart the affected connection after upgrading. Leave unrelated remote servers in place.
 
 ## Stable-path hot reload
 
-After selecting its server, the v0.4.1 launcher defaults an empty/unset `CF10_CANONICAL_BIN` to the companion `cf10` in that server’s lexical directory. Normal installs retain `~/.local/bin/cf10`; explicit `CF10_AGENT_BIN` / `CF10_MCP_BIN` candidates retain their own companion instead of following the user’s normal installation. A nonempty explicit canonical override is preserved. The launcher never dereferences the server symlink to select that directory. Native installed TOML records the selected stable CLI path too. Engine upgrades can then use the built-in hot-exec mechanism across versioned install directories on a later request.
+After selecting its server, the launcher defaults an empty/unset `CF10_CANONICAL_BIN` to the companion `cf10` in that server’s lexical directory. Normal installs retain `~/.local/bin/cf10`; explicit `CF10_AGENT_BIN` / `CF10_MCP_BIN` candidates retain their own companion instead of following the user’s normal installation. A nonempty explicit canonical override is preserved. The launcher never dereferences the server symlink to select that directory. Native installed TOML records the selected stable CLI path too. Engine upgrades can then use the built-in hot-exec mechanism across versioned install directories on a later request.
 
 A configuration edit cannot retroactively change an already-running process environment. The first migration from an env-less legacy daemon may require refreshing only its MCP connection; it does not require rebuilding the engine. Supported app servers expose [`config/mcpServer/reload`](https://learn.chatgpt.com/docs/app-server); the host applies its refresh at the documented lifecycle boundary. Later engine-link updates are distinct from first-time wrapper/client configuration refresh. Verify the actual running version, not just the file on disk.
 

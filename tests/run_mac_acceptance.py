@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded Mac acceptance: temp homes only; native MCP; no model inference."""
+"""Historical Mac acceptance only, outside desktop qualification: temp homes only; native MCP; no model inference."""
 import argparse
 import hashlib
 import json
@@ -32,7 +32,7 @@ class MCP:
     def __init__(self, command, env):
         self.p=subprocess.Popen([str(command)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env)
         self.n=0
-        self.init=self.rpc('initialize',{'protocolVersion':'2024-11-05','capabilities':{},'clientInfo':{'name':'cf10-openai-package-acceptance','version':'0.1.0'}})
+        self.init=self.rpc('initialize',{'protocolVersion':'2024-11-05','capabilities':{},'clientInfo':{'name':'codex','version':'0.1.0'}})
         self.tools=self.rpc('tools/list',{})['result']['tools']
     def rpc(self,method,params):
         self.n+=1
@@ -66,7 +66,7 @@ def main():
     args.out.mkdir(parents=True,exist_ok=True)
     rule=(PACKAGE/'routing-rule.md').read_text()
     tokens=len(tiktoken.get_encoding('o200k_base').encode(rule))
-    assert tokens<=200,tokens
+    assert tokens<=165,tokens
     guard=[Path.home()/'.codex/config.toml',Path.home()/'.codex/AGENTS.md']
     before={str(p):sha(p) if p.exists() else None for p in guard}
     receipt={'schema':'coreforge10.openai-acceptance.v1','model_tag':'gpt-codex','engine_seal':json.loads(subprocess.check_output([str(args.bin_dir/'cf10'),'verify-seal'],text=True)), 'rule_o200k_tokens_including_markers':tokens,'checks':{},'paid_model_calls':0,'actual_compaction_exercised':False}
@@ -98,7 +98,7 @@ def main():
         direct_map={r['doc_id']:(r['emails'],r['phones']) for r in direct_rows}
         assert direct_map=={r['doc_id']:(r['emails'],r['phones']) for r in direct_truth} and len(direct_rows)==len(direct_truth)
         receipt['checks']['2']={'status':'PASS','scope':'existing frozen Expert HTML extraction script reused directly; no MCP interception or model routing probe','script':str(script),'script_sha256':sha(script),'output_records':len(direct_rows),'complete_sink_sha256':sha(existing_sink),'mcp_calls':0}
-        env={**os.environ,'CF10_MCP_BIN':str(args.bin_dir/'cf10-mcp'),'CF10_AGENT_CLIENT':'gpt-codex'}
+        env={**os.environ,'CF10_MCP_BIN':str(args.bin_dir/'cf10-mcp'),'CF10_AGENT_BIN':'','CF10_OPENAI_BENCHMARKS':'1','CF10_AGENT_CLIENT':'gpt-codex'}
         mcp=MCP(PACKAGE/'bin/cf10-mcp-launch',env)
         receipt['mcp_server_info']=mcp.init['result']['serverInfo']
         receipt['tool_names']=[t['name'] for t in mcp.tools]
@@ -155,7 +155,7 @@ def main():
         receipt['checks']['6']={'status':'PASS','scope':'installed persistence, two fresh native Codex prompt renders with sandbox AGENTS as project instructions; no paid inference','o200k_tokens_including_markers':tokens,'native_fresh_processes':native,'default_user_home_discovery_not_exercised':True,'actual_post_compaction_not_exercised':True,'rule_sha256':sha(PACKAGE/'routing-rule.md')}
         setup('--uninstall','--dry-run');setup('--uninstall')
         assert cfg.read_bytes()==original_cfg and agent.read_bytes()==original_rule
-        receipt['checks']['7']={'status':'PASS','scope':'install/dry-run/uninstall in temporary home; original sibling TOML and user instructions restored byte-for-byte','config_original_sha256':hashlib.sha256(original_cfg).hexdigest(),'rules_original_sha256':hashlib.sha256(original_rule).hexdigest(),'managed_skill_removed':not(target/'.agents/skills/coreforge-cf10-openai/SKILL.md').exists()}
+        receipt['checks']['7']={'status':'PASS','scope':'install/dry-run/uninstall in temporary home; original sibling TOML and user instructions restored byte-for-byte','config_original_sha256':hashlib.sha256(original_cfg).hexdigest(),'rules_original_sha256':hashlib.sha256(original_rule).hexdigest(),'managed_skill_removed':not(target/'.codex/skills/coreforge-cf10-openai/SKILL.md').exists()}
     after={str(p):sha(p) if p.exists() else None for p in guard}
     assert before==after,'Live Codex config changed during acceptance'
     receipt['live_codex_config_bytes_unchanged']=True

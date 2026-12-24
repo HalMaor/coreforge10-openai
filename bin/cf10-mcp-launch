@@ -1,43 +1,5 @@
 #!/bin/sh
-# Transparent startup only: no prompt proxy, downloaded code, or resident wrapper.
+# Host selection must precede native startup, even when the engine is installed.
 set -eu
-if [ -n "${CF10_AGENT_BIN:-}" ]; then
-    BIN=$CF10_AGENT_BIN
-elif [ -n "${CF10_MCP_BIN:-}" ]; then
-    # Explicit full-surface override.
-    BIN=$CF10_MCP_BIN
-elif [ -x "$HOME/.local/bin/cf10-agent" ]; then
-    BIN=$HOME/.local/bin/cf10-agent
-else
-    BIN=$(command -v cf10-agent || true)
-    if [ -z "$BIN" ]; then
-        # Full server fallback: the host must restrict its enabled tools.
-        if [ -x "$HOME/.local/bin/cf10-mcp" ]; then
-            BIN=$HOME/.local/bin/cf10-mcp
-        else
-            BIN=$(command -v cf10-mcp || true)
-        fi
-    fi
-fi
-if [ -z "$BIN" ] || [ ! -x "$BIN" ]; then
-    BASE=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-    export CF10_AGENT_CLIENT=gpt-codex CF10_REQUIRE_SEAL=1
-    exec python3 "$BASE/server/cf10_mcp_bridge.py"
-fi
-CLI=$(dirname "$BIN")/cf10
-# Preserve the lexical launcher directory, including explicit candidate overrides.
-# Do not resolve symlinks: normal installs must retain their stable CLI pointer.
-if [ -z "${CF10_CANONICAL_BIN:-}" ] && [ -e "$CLI" ]; then
-    export CF10_CANONICAL_BIN="$CLI"
-fi
-if [ ! -x "$CLI" ]; then
-    BASE=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-    export CF10_AGENT_CLIENT=gpt-codex CF10_REQUIRE_SEAL=1
-    exec python3 "$BASE/server/cf10_mcp_bridge.py"
-fi
-SEAL=$("$CLI" verify-seal) || { echo 'CoreForge 10 seal verification failed.' >&2; exit 1; }
-printf '%s' "$SEAL" | grep -Eq '"valid"[[:space:]]*:[[:space:]]*true' || { echo 'CoreForge 10 seal invalid.' >&2; exit 1; }
-VERSION=$(printf '%s' "$SEAL" | sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([0-9][0-9.]*\)".*/\1/p')
-printf '%s\n' "$VERSION" | awk -F. 'NF==3 && ($1>3 || ($1==3 && $2>=1)) {ok=1} END {exit !ok}' || { echo 'CoreForge 10 >=3.1.0 required; update the external engine.' >&2; exit 1; }
-export CF10_AGENT_CLIENT=gpt-codex
-exec "$BIN" "$@"
+BASE=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+exec python3 -I -B "$BASE/server/cf10_mcp_bridge.py"

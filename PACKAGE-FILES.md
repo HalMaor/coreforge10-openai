@@ -1,3 +1,9 @@
+# Private OpenAI wrapper 0.6.0-rc.1
+
+Use FILE-MANIFEST.json for the exact inventory. See [desktop routing](DESKTOP-ROUTING.md) for optional features. Prior acceptance files apply only to the versions originally measured. No production qualification for this candidate.
+
+## Historical inventory
+
 # OpenAI wrapper v0.4.1 package inventory
 
 This standalone payload is release for HalMaor/coreforge10-openai main. FILE-MANIFEST.json lists every payload SHA256/size except itself. Public push remains held for COUNSEL's shared README legal-block approval and coordinator release.
