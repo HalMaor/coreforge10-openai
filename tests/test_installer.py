@@ -283,7 +283,7 @@ class InstallerSafety(unittest.TestCase):
             (localbin/'cf10').write_text("#!/bin/sh\necho '"+seal+"'\n")
             out=self.launch(env)
             self.assertEqual(out.returncode,0,out.stderr)
-            self.assertEqual(out.stdout, str(localbin/'cf10')+'\n' if allowed else '0.6.0-rc.2-onboarding\n')
+            self.assertEqual(out.stdout, str(localbin/'cf10')+'\n' if allowed else '0.6.0-onboarding\n')
 
     def test_launcher_missing_override_is_actionable_and_stdout_clean(self):
         env={**os.environ,'CF10_HERMETIC_PATH':'1','CF10_AGENT_BIN':'','CF10_MCP_BIN':str(self.base/'missing-binary')}
@@ -294,7 +294,7 @@ class InstallerSafety(unittest.TestCase):
         self.assertEqual(p.returncode,0,p.stderr)
         self.assertEqual(p.stderr,'')
         init,status=map(json.loads,p.stdout.splitlines())
-        self.assertEqual(init['result']['serverInfo']['version'],'0.6.0-rc.2-onboarding')
+        self.assertEqual(init['result']['serverInfo']['version'],'0.6.0-onboarding')
         self.assertEqual(json.loads(status['result']['content'][0]['text'])['status'],'engine_install_required')
 
     def stub_distribution(self, directory, agent=True):
@@ -397,8 +397,8 @@ class InstallerSafety(unittest.TestCase):
         self.run_install(bins=bins)
         server = tomllib.loads(self.config.read_text())['mcp_servers']['coreforge-cf10-openai']
         self.assertEqual(server['env'], {'CF10_AGENT_CLIENT': 'gpt-codex',
-                                         'CF10_CANONICAL_BIN': str(bins/'cf10'), 'CF10_REQUIRE_SEAL':'1', 'CF10_OPENAI_BENCHMARKS':'0',
-                                         'CF10_AGENT_BIN': str(bins/'cf10-agent')})
+                                         'CF10_CANONICAL_BIN': str((bins/'cf10').resolve()), 'CF10_REQUIRE_SEAL':'1', 'CF10_OPENAI_BENCHMARKS':'0',
+                                         'CF10_AGENT_BIN': str((bins/'cf10-agent').resolve())})
         self.run_install('--uninstall', bins=bins)
         self.assertEqual(self.snapshot(), before)
 
@@ -408,14 +408,14 @@ class InstallerSafety(unittest.TestCase):
         state = json.loads(state_file.read_text())
         # Recreate the prior owned v0.4 block, which lacked the canonical env.
         entry = next(b for b in state['blocks'] if b['path'] == '.codex/config.toml')
-        prior = entry['installed'].replace(', CF10_CANONICAL_BIN = '+json.dumps(str(BINS/'cf10')), '')
+        prior = entry['installed'].replace(', CF10_CANONICAL_BIN = '+json.dumps(str((BINS/'cf10').resolve())), '')
         self.config.write_bytes(self.config.read_bytes().replace(entry['installed'].encode(), prior.encode(), 1))
         entry['installed'] = prior
         state_file.write_text(json.dumps(state))
         original = [(b['path'], b['original'], b['existed']) for b in state['blocks']]
         self.assertEqual(self.run_install()['action'], 'update')
         server = tomllib.loads(self.config.read_text())['mcp_servers']['coreforge-cf10-openai']
-        self.assertEqual(server['env']['CF10_CANONICAL_BIN'], str(BINS/'cf10'))
+        self.assertEqual(server['env']['CF10_CANONICAL_BIN'], str((BINS/'cf10').resolve()))
         updated = json.loads(state_file.read_text())
         self.assertEqual([(b['path'], b['original'], b['existed']) for b in updated['blocks']], original)
         self.run_install('--uninstall')
@@ -429,7 +429,7 @@ class InstallerSafety(unittest.TestCase):
         self.assertEqual(Path(server['env']['CF10_MCP_BIN']).name, 'cf10-mcp')
         self.assertEqual(server['enabled_tools'], ['cf10_multicore_status', 'cf10_multicore_batch'])
         self.assertEqual(out['enabled_tools'], server['enabled_tools'])
-        self.assertEqual(server['env']['CF10_CANONICAL_BIN'], str(bins/'cf10'))
+        self.assertEqual(server['env']['CF10_CANONICAL_BIN'], str((bins/'cf10').resolve()))
         clone = self.updated_package()
         self.run_install(bins=bins, package=clone)
         server = tomllib.loads(self.config.read_text())['mcp_servers']['coreforge-cf10-openai']
@@ -451,7 +451,7 @@ class InstallerSafety(unittest.TestCase):
         server = tomllib.loads(self.config.read_text())['mcp_servers']['coreforge-cf10-openai']
         self.assertEqual(Path(server['env']['CF10_MCP_BIN']).name, 'cf10-mcp')
         self.assertEqual(len(server['enabled_tools']), 2)
-        self.assertEqual(server['env']['CF10_CANONICAL_BIN'], str(bins/'cf10'))
+        self.assertEqual(server['env']['CF10_CANONICAL_BIN'], str((bins/'cf10').resolve()))
         self.run_install('--uninstall', bins=bins)
         self.assertEqual(self.config.read_bytes(), self.config_bytes)
 

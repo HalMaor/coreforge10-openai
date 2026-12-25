@@ -1,6 +1,6 @@
-## 0.6.0-rc.2 · Private desktop qualification only
+## v0.6.0 · Coordinated desktop release (CF10 v3.2.0 + EULA 1.3 Rev 3)
 
-Hold all pushes, tags and marketplace submissions for coordinated release. The reviewed Rev 3 trial path replaces the previous questionnaire. Smoke-test opt-out, first use, revocation and recovery before release. Verify matching legal text, tested agent setup, actual multi-client behavior, and desktop task results before promotion. Earlier measurements refer to their own tags.
+Promoted under Receipt 113 following Gate G2/G4 dual-platform production C_AV verification. The reviewed Rev 3 trial path replaces the previous questionnaire. Smoke-test opt-out, first use, revocation and recovery before release. Verify matching legal text, tested agent setup, actual multi-client behavior, and desktop task results before promotion. Earlier measurements refer to their own tags.
 
 ## 0.5.7-rc.2 · Private qualification only
 

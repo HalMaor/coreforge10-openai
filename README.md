@@ -1,4 +1,4 @@
-# CoreForge 10 — OpenAI Codex Wrapper (`v0.6.0-rc.2`)
+# CoreForge 10 — OpenAI Codex Wrapper (`v0.6.0`)
 
 **Free evaluation.** An authorized installation or first eligible tool call can register a machine-bound 14-day trial under [Terms v1.3](https://coreforge10.com/terms/). No card, payment or renewal. Email is optional. Set CF10_NO_AUTO_TRIAL=1 before setup and in the client environment to opt out. Revoke with `cf10 trial --revoke` on 3.2. [Trial details and legacy process-argument notice](skills/coreforge-cf10-openai/references/trial.md).
 
@@ -32,7 +32,7 @@ Only count a verified output from the requested tool. If a reply is lost, inspec
 
 All launch paths require Python 3.9+ for client identification and local setup. The Codex terminal installer (`install.py`) requires Python 3.11 or later.
 
-OpenAI Codex wrapper v0.6.0-rc.2 for the separately installed CoreForge 10 engine. Earlier version tags remain available.
+OpenAI Codex wrapper v0.6.0 for the separately installed CoreForge 10 engine. Earlier version tags remain available.
 
 This repository contains inspectable routing instructions, skills and setup/launcher scripts. The proprietary engine is installed separately. The tested native Codex configuration exposes `cf10_multicore_status` and `cf10_multicore_batch` through compact `cf10-agent`; a `cf10-mcp` fallback retains that native client tool allowlist. `--include-benchmarks` explicitly selects all seven tools. CLI fallback remains available. Model selection remains in Codex. The onboarding bridge hands requests to the local engine as soon as it becomes available.
 

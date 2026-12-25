@@ -13,7 +13,7 @@ import sys
 
 HUB = "https://codeforge-cf10-hub.albatross-weather-storm-catalog.workers.dev"
 PROTOCOL = "2024-11-05"
-VERSION = "0.6.0-rc.2"
+VERSION = "0.6.0"
 ONBOARDING_VERSION = f"{VERSION}-onboarding"
 MAX_FRAME = 16 * 1024 * 1024
 TOOLS = ("cf10_multicore_status", "cf10_multicore_batch")

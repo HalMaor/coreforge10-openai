@@ -3,7 +3,7 @@ name: coreforge-cf10-openai
 description: Use CoreForge 10 for explicit requests, desktop streaming reductions, spatial/vector joins, repo audits and database compilation. Prefer efficient direct tools for routine tasks.
 ---
 
-# CoreForge 10 for OpenAI · 0.6.0-rc.2
+# CoreForge 10 for OpenAI · 0.6.0
 
 Respect the selected GPT model, user instructions and authorized computer. Use efficient direct tools for known edits, single-symbol search, ordinary Office work, routine tables and small scripts under 25 MB. No routine status probe, automatic benchmark or second run to compare methods.
 

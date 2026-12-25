@@ -1,4 +1,4 @@
-# CoreForge 10 — Companion Engine & Agent Workload Guide (`v0.6.0-rc.2`)
+# CoreForge 10 — Companion Engine & Agent Workload Guide (`v0.6.0`)
 
 **Free evaluation.** An authorized installation or first eligible tool call can register a machine-bound 14-day trial under [Terms v1.3](https://coreforge10.com/terms/). No card, payment or renewal. Email is optional. Set CF10_NO_AUTO_TRIAL=1 before setup and in the client environment to opt out. Revoke with `cf10 trial --revoke` on 3.2. [Trial details and legacy process-argument notice](skills/coreforge-cf10-openai/references/trial.md).
 
