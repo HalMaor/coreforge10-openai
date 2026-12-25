@@ -143,12 +143,104 @@ for line in sys.stdin:
                     self.assertIn("already opened",data["next_action"])
                 self.assertNotIn("delegated",str(reply))
 
-    def test_ask_copy_stays_off_legacy_activation_path(self):
+    def test_current_trial_notice_and_handoff(self):
         raw = (ROOT/"skills"/b.SLUG/"references/trial.md").read_text()
-        copy = raw[raw.index("CoreForge 10 is installed"):raw.index("\n\nPath A")]+ "\n"
-        self.assertEqual(hashlib.sha256(copy.encode()).hexdigest(),
-                         "86632321d5c15fc31e8be2d0ac22a82ec99280976cfc5b8ab13708bb617c256e")
-        self.assertNotIn("authorize me",str(self.exchange([init(),call()])))
+        self.assertIn(b.TERMS_SHA, raw)
+        self.assertNotIn("authorize me", raw)
+        for msg in (dict(activated=True, notice=b.NOTICE),
+                    dict(pending=True, user_code="ABCD-EF12",
+                         approval_url="https://coreforge10.com/approve/?code=ABCD-EF12")):
+            result = b.tool_result({**msg, "device_redemption_secret":"PRIVATE"},False)
+            b.safe_status(result)
+            self.assertNotIn("PRIVATE",str(result))
+            self.assertIn(b.NOTICE if "activated" in msg else msg["approval_url"],str(result))
+
+
+    def test_rev3_legacy_activation_and_no_reissue(self):
+        events = []
+        lease = self.root/".cf10_runtime/state/node_lease.signed.json"
+        key, token = "cf9lic_" + "x"*30, "z"*32
+        def command(cli, verb, *args):
+            events.append(verb)
+            if verb == "verify-seal":
+                return 0, dict(valid=True, sealed_binary=True, version="3.1.6")
+            if verb == "license-status":
+                if lease.exists():
+                    return 0, dict(valid=True, license_id="lic_test")
+                return 3, dict(ok=False, code="LICENSE_MISSING")
+            self.assertEqual(verb, "activate")
+            self.assertEqual(args[1], key)
+            Path(args[-1]).write_text("signed")
+            return 0, dict(activated=True, tier="eval_trial", license_id="lic_test")
+        fields = dict(ok=True, license_key=key, license_id="lic_test", revoke_token=token,
+                      tier="eval_trial", consent_recorded=True, agreement_version=b.TERMS)
+        with patch.dict(os.environ, self.env, clear=True), patch.object(b, "_legacy_run", command), \
+             patch.object(b, "_legacy_mint", return_value=fields) as mint:
+            for env in ("CF10_SETUP_EXISTING", "CF10_NO_AUTO_TRIAL"):
+                with patch.dict(os.environ, {env:"1"}):
+                    self.assertFalse(b.activate_legacy("cli", "3.1.6"))
+            self.assertFalse(b.activate_legacy("cli", "3.2.0"))
+            self.assertFalse(events)
+            self.assertTrue(b.activate_legacy("cli", "3.1.6"))
+            self.assertFalse(b.activate_legacy("cli", "3.1.6"))
+            mint.assert_called_once_with("")
+            for name in ("trial_consent_receipt.json", "trial_revoke.json", lease.name):
+                path = lease.parent/name
+                self.assertNotIn(key, path.read_text())
+                if os.name != "nt":
+                    self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+            self.assertNotIn(token, (lease.parent/"trial_consent_receipt.json").read_text())
+            self.assertEqual(events.count("activate"), 1)
+
+    def test_rev3_compact_setup_requires_explicit_cli_missing(self):
+        compact = dict(version="3.1.6", seal_valid=True, license_valid=False, setup={"status":"activation_required"})
+        self.assertTrue(b.missing_refusal(b.TOOLS[0], b.tool_result(compact,False)))
+        self.assertFalse(b.missing_refusal(b.TOOLS[0], b.tool_result({**compact,"code":"LICENSE_EXPIRED"},False)))
+        for reason in ("LICENSE_EXPIRED","LICENSE_INVALID","LICENSE_REQUIRED","LICENSE_SUSPENDED"):
+            with patch.dict(os.environ, self.env, clear=True), patch.object(b, "_legacy_mint") as mint, \
+                 patch.object(b, "_legacy_run", side_effect=[(0,dict(version="3.1.6",sealed_binary=True,valid=True)),
+                                                            (3,dict(ok=False,code=reason))]):
+                self.assertFalse(b.activate_legacy("cli","3.1.6"))
+                mint.assert_not_called()
+
+    def test_rev3_only_definite_refusals(self):
+        base = dict(ok=False, code="LICENSE_MISSING")
+        self.assertTrue(b.missing_refusal(b.TOOLS[1], b.tool_result(base,True)))
+        for change in [dict(side_effects_performed=True), dict(executed=True), dict(ok=True),
+                       dict(seal_valid=False), dict(code="LICENSE_EXPIRED"), dict(code="LICENSE_REQUIRED"),
+                       dict(executed=None), dict(license_valid=True), dict(status="execution_unknown")]:
+            self.assertFalse(b.missing_refusal(b.TOOLS[1], b.tool_result({**base,**change},True)))
+        self.assertFalse(b.missing_refusal(b.TOOLS[1], b.tool_result(base,False)))
+        self.assertFalse(b.missing_refusal(b.TOOLS[1], dict(b.tool_result(base,True),structuredContent={})))
+
+    def test_rev3_legacy_retry_and_native_single_dispatch(self):
+        for version, retries in [("3.1.6",1), ("3.2.0",0)]:
+            messages = iter([init(), rpc(2, "tools/list"), rpc(3,"tools/call",name=b.TOOLS[1],
+                             arguments={"adapter":"large_file_reduce"}), None])
+            calls, writes = [], []
+            def request(child, ident, method, params):
+                if method == "initialize":
+                    return {"result":{"serverInfo":{"version":version}}}
+                if method == "tools/list":
+                    return {"result":{"tools":[{"name":k} for k in b.TOOLS]}}
+                calls.append(ident)
+                if retries and len(calls)==1:
+                    return {"result":b.tool_result(dict(ok=False,code="LICENSE_MISSING"),True)}
+                return {"result":b.tool_result(dict(ok=True, count=92),False)}
+            def read(*args):
+                value = next(messages)
+                return value, False
+            from unittest.mock import MagicMock
+            with patch.object(b,"read_frame",read),patch.object(b,"write_frame",lambda stream,x,*a:writes.append(x)), \
+                 patch.object(b,"session_claim",return_value=(True,None)),patch.object(b,"parent_name",return_value="codex"), \
+                 patch.object(b,"find_engine",return_value=([], "fake")),patch.object(b,"open_engine",return_value=MagicMock()), \
+                 patch.object(b,"request",request),patch.object(b,"activate_legacy",return_value=True) as activate:
+                b.serve()
+            self.assertEqual(activate.call_count,retries)
+            self.assertEqual(len(calls),1+retries)
+            obj = json.loads(writes[-1]["result"]["content"][0]["text"])
+            self.assertEqual(obj["count"],92)
+            self.assertEqual("trial_notice" in obj,bool(retries))
 
     def test_no_stale_shared_skill_or_foreign_clobber(self):
         shared = self.root/".agents/skills"/b.SLUG/"SKILL.md"

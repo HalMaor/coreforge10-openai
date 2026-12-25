@@ -1,6 +1,6 @@
-## 0.6.0-rc.1 · Private desktop qualification only
+## 0.6.0-rc.2 · Private desktop qualification only
 
-Hold all pushes, tags and marketplace submissions for coordinated release. The separate approval text is staged and disabled. Verify matching legal text, tested agent setup, actual multi-client behavior, and desktop task results before promotion. Earlier measurements refer to their own tags.
+Hold all pushes, tags and marketplace submissions for coordinated release. The reviewed Rev 3 trial path replaces the previous questionnaire. Smoke-test opt-out, first use, revocation and recovery before release. Verify matching legal text, tested agent setup, actual multi-client behavior, and desktop task results before promotion. Earlier measurements refer to their own tags.
 
 ## 0.5.7-rc.2 · Private qualification only
 

@@ -1,4 +1,4 @@
-# Private OpenAI wrapper 0.6.0-rc.1
+# Private OpenAI wrapper 0.6.0-rc.2
 
 Use FILE-MANIFEST.json for the exact inventory. See [desktop routing](DESKTOP-ROUTING.md) for optional features. Prior acceptance files apply only to the versions originally measured. No production qualification for this candidate.
 

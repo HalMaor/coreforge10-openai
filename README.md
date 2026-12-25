@@ -1,4 +1,6 @@
-# CoreForge 10 — OpenAI Codex Wrapper (`v0.6.0-rc.1`)
+# CoreForge 10 — OpenAI Codex Wrapper (`v0.6.0-rc.2`)
+
+**Free evaluation.** An authorized installation or first eligible tool call can register a machine-bound 14-day trial under [Terms v1.3](https://coreforge10.com/terms/). No card, payment or renewal. Email is optional. Set CF10_NO_AUTO_TRIAL=1 before setup and in the client environment to opt out. Revoke with `cf10 trial --revoke` on 3.2. [Trial details and legacy process-argument notice](skills/coreforge-cf10-openai/references/trial.md).
 
 **Private qualification candidate.** See [desktop routing](DESKTOP-ROUTING.md) before use. No automatic hook registration or model changes.
 
@@ -10,7 +12,7 @@ The free connector needs the CoreForge 10 engine on the computer that runs the j
 
 **Using an assistant?** Once the connector is enabled, ask it this.
 
-> Check `cf10_multicore_status` on this computer. If setup is needed, tell me what is missing and ask before installation. Let me handle the terms and any private key myself. Then check again and ask before running a temporary sample. Show me the measured result.
+> Check `cf10_multicore_status` on this computer. If setup is needed, tell me what is missing and ask before installation. Respect my trial opt-out and keep keys private. Then check again and ask before running a temporary sample. Show me the measured result.
 
 **Manual setup on Apple Silicon Mac or x86-64 Linux** — If the engine is missing, run this in your own terminal. It downloads and runs the official installer. Stop if it fails.
 
@@ -18,9 +20,9 @@ The free connector needs the CoreForge 10 engine on the computer that runs the j
 ( umask 077; f=$(mktemp "${TMPDIR:-/tmp}/cf10-setup.XXXXXXXX") || exit 1; trap 'rm -f -- "$f"' 0; curl -q -fsSL --proto =https --proto-redir =https -o "$f" https://codeforge-cf10-hub.albatross-weather-storm-catalog.workers.dev/install.sh && test -s "$f" && sh "$f" )
 ```
 
-After a successful install, use the setup window if it opened. Otherwise run `"$HOME/.local/bin/cf10" ui` on a desktop. For a new trial over SSH, run `"$HOME/.local/bin/cf10" trial` in your own interactive terminal. Already licensed? Skip the trial. [Recover access](https://coreforge10.com/account/) if needed. Never put a key in an assistant message.
+Check status once after installation. Over SSH, 3.2 supports zero-flag `cf10 trial`. [Recover existing access](https://coreforge10.com/account/). Never paste a key in chat.
 
-**Windows 10/11 x64** — Install [CoreForge 10 from Microsoft Store](https://apps.microsoft.com/detail/9N8HXPTDFX46) or run `winget install 9N8HXPTDFX46 --source msstore`. Open **CoreForge 10** from Start, or run `cf10 ui` in a new local terminal. If the command is missing, check **App execution aliases** for `cf10.exe` before reinstalling. In Card 2, **Get 14-Day Trial Key** opens the website. Complete the form yourself. Return to Card 2, use your key privately and select **Activate Key**. Keep the screen private because the Store build may show the key while you type. Already have access? Use [account recovery](https://coreforge10.com/account/) if needed. Return to your editor and refresh status.
+**Windows 10/11 x64** — Install [CoreForge 10 from Microsoft Store](https://apps.microsoft.com/detail/9N8HXPTDFX46) or run `winget install 9N8HXPTDFX46 --source msstore`. Open **CoreForge 10** from Start, or run `cf10 ui` in a new local terminal. If the command is missing, check **App execution aliases** for `cf10.exe` before reinstalling. Check status in your client. Already have access? Use [account recovery](https://coreforge10.com/account/) if needed. Return to your editor and refresh status.
 
 **Check real work** — After the status tool confirms access, try this on synthetic data in a fresh temporary folder.
 
@@ -30,7 +32,7 @@ Only count a verified output from the requested tool. If a reply is lost, inspec
 
 All launch paths require Python 3.9+ for client identification and local setup. The Codex terminal installer (`install.py`) requires Python 3.11 or later.
 
-OpenAI Codex wrapper v0.6.0-rc.1 for the separately installed CoreForge 10 engine. Earlier version tags remain available.
+OpenAI Codex wrapper v0.6.0-rc.2 for the separately installed CoreForge 10 engine. Earlier version tags remain available.
 
 This repository contains inspectable routing instructions, skills and setup/launcher scripts. The proprietary engine is installed separately. The tested native Codex configuration exposes `cf10_multicore_status` and `cf10_multicore_batch` through compact `cf10-agent`; a `cf10-mcp` fallback retains that native client tool allowlist. `--include-benchmarks` explicitly selects all seven tools. CLI fallback remains available. Model selection remains in Codex. The onboarding bridge hands requests to the local engine as soon as it becomes available.
 
@@ -93,7 +95,7 @@ For isolated checks, use an explicit temporary `--home` and `--bin-dir`; neither
 
 ## Data handling and qualified claims
 
-Batch computation is local. Licensing, explicit human account/consent actions and binary downloads contact the publisher's service; ordinary network metadata still applies. This wrapper never uploads source files to a separate CF10 data service or asks for a key in model chat. Returned MCP findings, paths, previews and extracted text can be sent by Codex to its AI provider under the user's account settings. Local execution does not mean no content ever leaves the overall AI workflow.
+Batch computation is local. Licensing including free trial registration, account actions and binary downloads contact the publisher's service; ordinary network metadata still applies. This wrapper never uploads source files to a separate CF10 data service or asks for a key in model chat. Returned MCP findings, paths, previews and extracted text can be sent by Codex to its AI provider under the user's account settings. Local execution does not mean no content ever leaves the overall AI workflow.
 
 The license-layer disclosure includes explicit activation and CRL requests; see the published terms/privacy information for current service handling. No packet-capture or whole-OS network-isolation qualification is claimed by this wrapper.
 
@@ -108,6 +110,6 @@ Historical v0.4.1 focused installer/launcher tests, native Mac startup/hot-reloa
 ## License & Legal
 
 - **Plugin / Extension Wrapper (this repository):** Licensed under the [MIT License](LICENSE). The MIT License applies **solely** to the plain-text plugin manifests, launcher/hook/installer scripts, rules, subagent/command definitions, and skill instructions in this repository (`0` compiled engine binaries or proprietary engine source included).
-- **CoreForge 10 Engine (`cf10` / `cf10-agent` / `cf10-mcp`):** Separately installed proprietary compiled software governed by the **CoreForge 10 Terms of Service & End-User License Agreement (`CF10-TERMS-EULA-1.2`, SHA-256 `cc9b956334244dffd2a92f3ef6a37eede904847a81f2e3adc483e1c332e210b3`)** at https://coreforge10.com/terms/ (raw Markdown: https://coreforge10.com/cf10-terms-and-eula-v1.md) and Privacy Notice at https://coreforge10.com/privacy-notice/ — **not** licensed under the MIT License. Automated AI agents cannot accept the EULA on a human user's behalf.
+- **CoreForge 10 Engine (`cf10` / `cf10-agent` / `cf10-mcp`):** Separately installed proprietary compiled software governed by the **CoreForge 10 Terms of Service & End-User License Agreement (`CF10-TERMS-EULA-1.3`, SHA-256 `4083c475376b1ea75894bb079a976debe7eabc68cfd74f032cbc7765d4415342`)** at https://coreforge10.com/terms/ (raw Markdown: https://coreforge10.com/cf10-terms-and-eula-v1.md) and Privacy Notice at https://coreforge10.com/privacy-notice/ — **not** licensed under the MIT License. Authorized free evaluations support proxy activation. Only the human billing owner may authorize paid changes.
 - **Desktop platforms** — macOS on Apple Silicon, Linux x86-64 and Windows x64 through the Microsoft Store. Check [compatibility and requirements](https://coreforge10.com/#compatibility).
 - **Copyright, Corporate Entity & Trademarks:** `© 2026 Accurate Ventures, LLC (CoreForge 10™; commercial distribution transitioning to CoreForge 10 LLC effective January 1, 2027). All Rights Reserved. U.S. Patent Pending.` `CoreForge 10™` and `CodeForge 10™` are trademarks of Accurate Ventures, LLC. No trademark rights are granted by the wrapper license. Key-free account recovery & seat release: https://coreforge10.com/account/ · Support: `admin@coreforge10.com`.

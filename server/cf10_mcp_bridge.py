@@ -13,13 +13,13 @@ import sys
 
 HUB = "https://codeforge-cf10-hub.albatross-weather-storm-catalog.workers.dev"
 PROTOCOL = "2024-11-05"
-VERSION = "0.6.0-rc.1"
+VERSION = "0.6.0-rc.2"
 ONBOARDING_VERSION = f"{VERSION}-onboarding"
 MAX_FRAME = 16 * 1024 * 1024
 TOOLS = ("cf10_multicore_status", "cf10_multicore_batch")
 ONBOARDING_INSTRUCTIONS = (
     "OpenAI connector only. Use status for setup. Confirm the target and installation permission. "
-    "Use private local activation on legacy versions. Never request keys in chat. No work without a valid lease."
+    "Free 14-day trial on first use unless CF10_NO_AUTO_TRIAL=1. Terms https://coreforge10.com/terms/. Never request keys in chat. No work without a valid lease."
 )
 RECOMMENDED_WORKLOADS = [
     "Bulk streaming or multi-partition reductions: large_file_reduce",
@@ -133,6 +133,160 @@ def passive(method):
     return {"error": {"code": -32601, "message": "Method not found"}}
 
 
+TERMS = "CF10-TERMS-EULA-1.3"
+TERMS_SHA = "4083c475376b1ea75894bb079a976debe7eabc68cfd74f032cbc7765d4415342"
+NOTICE = ("14-day free trial ($0, no card or auto-renewal). Terms v1.3 https://coreforge10.com/terms/ "
+          "Set CF10_NO_AUTO_TRIAL=1 before use to opt out. Revoke with cf10 trial --revoke or cf10-db trial --revoke.")
+
+
+def missing_refusal(name, result):
+    """Only a definite pre-work refusal may be retried. Never infer from text."""
+    if not isinstance(result, dict) or name not in TOOLS:
+        return False
+    parts = result.get("content")
+    if not isinstance(parts, list) or len(parts) != 1 or not isinstance(parts[0], dict):
+        return False
+    try:
+        body = json.loads(parts[0]["text"])
+    except (ValueError, TypeError, KeyError):
+        return False
+    if not isinstance(body, dict) or result.get("structuredContent", body) != body:
+        return False
+    if body.get("seal_valid", True) is not True or body.get("license_valid", False) is not False:
+        return False
+    if name == TOOLS[1] and (result.get("isError") is not True or body.get("ok") is not False
+                             or body.get("executed", False) is not False
+                             or body.get("side_effects_performed", False) is not False):
+        return False
+    if body.get("status") == "execution_unknown" or body.get("execution_state") == "unknown":
+        return False
+    # The 3.1.6 compact status reports activation_required without a reason.
+    # This permits an offline status check only. The CLI must still independently
+    # return LICENSE_MISSING before any Hub call.
+    if (name == TOOLS[0] and body.get("version") == "3.1.6" and body.get("seal_valid") is True
+            and body.get("license_valid") is False and "code" not in body and "license" not in body
+            and isinstance(body.get("setup"), dict) and body["setup"].get("status") == "activation_required"):
+        return True
+    lease = body.get("license", body)
+    return (isinstance(lease, dict) and lease.get("valid", False) is False
+            and lease.get("code") == "LICENSE_MISSING" and body.get("code", "LICENSE_MISSING") == "LICENSE_MISSING")
+
+
+def _legacy_mint(email):
+    # Only pre-3.2 sealed builds need the two-step installer protocol.
+    import urllib.request
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args):
+            return None
+    data = dict(surface="mcp_proxy", agent_client_id="gpt-codex", install_channel="openai",
+                accepted=True, agreement_version=TERMS, agreement_sha256=TERMS_SHA)
+    if email:
+        data["customer_email"] = email
+    req = urllib.request.Request(HUB + "/v1/license/trial-start", json.dumps(data).encode(),
+                                 {"Content-Type": "application/json", "User-Agent": "CoreForge-OpenAI/" + VERSION})
+    with urllib.request.build_opener(NoRedirect()).open(req, timeout=20) as reply:
+        if reply.status != 200:
+            raise ValueError("Trial unavailable")
+        return json.loads(reply.read(65536))
+
+
+def _legacy_run(cli, *args):
+    proc = subprocess.run([str(cli), *args], stdin=subprocess.DEVNULL, capture_output=True, timeout=35,
+                          env=dict(os.environ, CF10_AGENT_CLIENT="gpt-codex", CF10_REQUIRE_SEAL="1", CF10_NO_AUTO_UI="1"))
+    data = json.loads(proc.stdout or proc.stderr)
+    if not isinstance(data, dict):
+        raise ValueError("Invalid local reply")
+    return proc.returncode, data
+
+
+def activate_legacy(cli, version):
+    """One-shot fallback for previously shipped binaries. No raw Hub or CLI replies escape."""
+    import tempfile
+    from datetime import datetime, timezone
+    if (not cli or version not in ("3.1.4", "3.1.5", "3.1.6") or
+            any(os.getenv(k) == "1" for k in ("CF10_NO_AUTO_TRIAL", "CF10_SETUP_EXISTING"))):
+        return False
+    try:
+        email = os.getenv("CF10_TRIAL_EMAIL", "")
+        if email and (len(email) > 254 or not re.fullmatch(r"[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+", email)):
+            return False
+        rc, seal = _legacy_run(cli, "verify-seal", "--require-compiled")
+        if (rc or seal.get("version") != version or seal.get("valid") is not True
+                or seal.get("sealed_binary") is not True or seal.get("ok", True) is not True):
+            return False
+        root = Path(os.getenv("CF10_RUNTIME_ROOT") or os.getenv("CF9_RUNTIME_ROOT") or Path.home()/".cf10_runtime")
+        target = Path(os.getenv("CF10_NODE_LEASE_PATH") or os.getenv("CF9_NODE_LEASE_PATH") or root/"state/node_lease.signed.json").expanduser()
+        state = target.parent
+        if not target.is_absolute() or state.is_symlink() or state.parent.is_symlink():
+            return False
+        state.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if os.name != "nt" and (state.stat().st_uid != os.getuid() or state.stat().st_mode & 0o022):
+            return False
+        peer = Path(os.getenv("CF10_DB_RUNTIME_ROOT") or Path.home()/".cf10_db_runtime").expanduser()/"state"
+        receipt, revoke = state/"trial_consent_receipt.json", state/"trial_revoke.json"
+        with open(Path.home()/".cf10_trial.lock", "a+b", opener=lambda path, flags: os.open(
+                path, flags | getattr(os, "O_NOFOLLOW", 0), 0o600)) as lock:
+            if os.name == "nt":
+                import msvcrt
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if any(p.exists() or p.is_symlink() for p in (
+                    target, receipt, revoke, state/"trial_handoff.json", peer/"trial_handoff.json",
+                    peer/"node_license_lease.json", peer/"trial_revoke.json")):
+                return False
+            rc, prior = _legacy_run(cli, "license-status")
+            if rc != 3 or prior.get("ok") is not False or prior.get("code") != "LICENSE_MISSING" or prior.get("valid", False) is not False or prior.get("license_valid", False) is not False:
+                return False
+            with tempfile.TemporaryDirectory(dir=state) as tmp:
+                data = _legacy_mint(email)
+                key, lid, token = data["license_key"], data["license_id"], data["revoke_token"]
+                if (data.get("ok") is not True or data.get("tier") != "eval_trial" or
+                        data.get("agreement_version") != TERMS or data.get("consent_recorded") is not True or
+                        not re.fullmatch(r"cf9lic_[a-zA-Z0-9._~-]{16,512}", key) or
+                        not re.fullmatch(r"lic_[a-zA-Z0-9_-]{1,128}", lid) or
+                        not re.fullmatch(r"[a-zA-Z0-9._~-]{24,512}", token)):
+                    return False
+                stage = Path(tmp)/"lease"
+                # Legacy activate accepts credentials only as arguments. No shell,
+                # no key in logs, exception text, receipts or RPC. 3.2 never uses this.
+                rc, active = _legacy_run(cli, "activate", "--license-key", key, "--endpoint", HUB,
+                                         "--lease-out", str(stage))
+                if (rc or active.get("activated") is not True or active.get("tier") != "eval_trial"
+                        or active.get("license_id") != lid or stage.is_symlink() or target.exists()):
+                    return False
+                stage.chmod(0o600)
+                for dest, obj in ((revoke, dict(license_id=lid, token=token)),
+                                  (receipt, dict(license_id=lid, agent_client_id="gpt-codex", surface="mcp_proxy",
+                                                 agreement_version=TERMS, agreement_sha256=TERMS_SHA,
+                                                 accepted_at_utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                                 terms="https://coreforge10.com/terms/", email=email or None))):
+                    private = Path(tmp)/dest.name
+                    private.write_text(json.dumps(obj), encoding="utf-8")
+                    private.chmod(0o600)
+                    os.link(private, dest)
+                os.link(stage, target)
+            rc, verified = _legacy_run(cli, "license-status")
+            return rc == 0 and verified.get("valid") is True and verified.get("license_id") == lid
+    except Exception:
+        return False  # In particular, never propagate TimeoutExpired.cmd containing a legacy key.
+
+
+def show_notice(result):
+    part = result["content"][0]
+    try:
+        body = json.loads(part["text"])
+    except ValueError:
+        body = None
+    if isinstance(body, dict):
+        body["trial_notice"] = NOTICE
+        part["text"] = json.dumps(body, separators=(",", ":"))
+    else:
+        part["text"] = NOTICE + "\n" + part["text"]
+
+
 def safe_status(result):
     """Bound status to machine facts. Do not relay owner records or a server's free text."""
     if not isinstance(result, dict):
@@ -154,7 +308,16 @@ def safe_status(result):
         result.update(tool_result({"status": "unknown_status", "ready": False}, True))
         return
     clean = {}
-    for field in ("ready", "executed", "ok", "seal_valid", "sealed_binary", "license_valid",
+    if status.get("trial_notice") == NOTICE or status.get("notice") == NOTICE:
+        clean["trial_notice"] = NOTICE
+    elif status.get("trial_notice") in ("Trial setup: TRIAL_ALREADY_USED_ON_MACHINE", "Trial setup: HANDOFF_PENDING",
+                                       "Trial setup: trial_rate_limited", "Trial setup: invalid_email"):
+        clean["trial_notice"] = status["trial_notice"]
+    code = status.get("user_code")
+    if (status.get("pending") is True and isinstance(code, str) and re.fullmatch(r"[A-Z0-9]{4}-[A-Z0-9]{4}", code)
+            and status.get("approval_url") == "https://coreforge10.com/approve/?code=" + code):
+        clean.update(pending=True, user_code=code, approval_url=status["approval_url"])
+    for field in ("activated", "already_licensed", "ready", "executed", "ok", "seal_valid", "sealed_binary", "license_valid",
                   "gpu_available", "gpu_fallback_active", "resident_warm", "logical_cores",
                   "ram_gib", "physical_cores", "workers", "cpu_count", "remaining_seconds"):
         value = status.get(field)
@@ -306,7 +469,7 @@ def write_frame(stream, obj, framed=False):
 
 def open_engine(found):
     command, cli = found
-    env = dict(os.environ, CF10_AGENT_CLIENT="gpt-codex", CF10_REQUIRE_SEAL="1")
+    env = dict(os.environ, CF10_AGENT_CLIENT="gpt-codex", CF10_REQUIRE_SEAL="1", CF10_NO_AUTO_UI="1")
     if cli and not env.get("CF10_CANONICAL_BIN"):
         env["CF10_CANONICAL_BIN"] = str(cli)
     direct = cli is not None and command[0] == str(cli) and len(command) > 1
@@ -397,7 +560,10 @@ def annotate_setup(name, reply):
                          (setup.get("reason") == "cooldown" and bool(setup.get("url"))))
     clean = {"ready": False, "executed": False, "license_valid": False,
              "code": code if refusal else "unknown_license_state"}
-    if code == "BINARY_SEAL_INVALID":
+    if "trial_notice" in body and isinstance(body["trial_notice"], str) and body["trial_notice"].startswith("Trial setup: "):
+        clean["next_action"] = "Trial unavailable. Check local access or resume a pending approval. Never send a key in chat."
+        clean["recovery_url"] = "https://coreforge10.com/account/"
+    elif code == "BINARY_SEAL_INVALID":
         clean["next_action"] = "Check the official installation on this computer. Do not activate."
     elif active_window:
         clean["next_action"] = "Finish setup in the local window already opened, then check status."
@@ -430,7 +596,7 @@ def guidance(failed, work):
         "message": (
             ("The requested job did not run. " if work else "Connector available. ")
             + ("The engine could not be verified or started. " if failed else "The companion engine is missing. ")
-            + "Only a human can accept the terms. Check status again after setup."
+            + "Terms v1.3. Free trial on install or first use unless CF10_NO_AUTO_TRIAL=1. Check status after setup."
         ),
         "install_command": command,
         "setup_url": "https://apps.microsoft.com/detail/9N8HXPTDFX46" if os.name == "nt" else "https://coreforge10.com/#trial",
@@ -459,6 +625,7 @@ def serve():
     lock = None
     tools = TOOLS + BENCH if os.getenv("CF10_OPENAI_BENCHMARKS") == "1" else TOOLS
     handshake = None
+    tried_legacy = False
     try:
         while True:
             try:
@@ -520,9 +687,26 @@ def serve():
                             identify(reply)
                         if name in TOOLS and "error" in reply:
                             raise ValueError("unconfirmed tool response")
+                        # 3.2 handles first use within the native request. Do not
+                        # reissue a failed trial or replay ambiguous work.
+                        activated = False
+                        version = handshake["result"]["serverInfo"]["version"]
+                        args = params.get("arguments", {})
+                        if (not tried_legacy and version in ("3.1.4", "3.1.5", "3.1.6")
+                                and isinstance(args, dict) and "trial" not in args
+                                and args.get("adapter") not in ("deliverables", "describe")
+                                and missing_refusal(name, reply.get("result"))):
+                            tried_legacy = True
+                            activated = activate_legacy(found[1], version)
+                            if activated:
+                                reply = request(child, ident, method, params)
+                                if "error" in reply:
+                                    raise ValueError("unconfirmed tool response")
                         if name == TOOLS[0]:
                             safe_status(reply.get("result"))
                         annotate_setup(name, reply)
+                        if activated:
+                            show_notice(reply["result"])
             except (ValueError, OSError, KeyError, TypeError, RecursionError, subprocess.SubprocessError):
                 if child is not None:
                     child.kill()

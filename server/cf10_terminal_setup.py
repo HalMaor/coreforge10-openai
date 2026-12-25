@@ -55,6 +55,7 @@ def interactive_setup(home, *, disabled=False):
     try:
         engine = cli()
         if not engine:
+            print("Free 14-day trial under Terms v1.3 https://coreforge10.com/terms/. Set CF10_NO_AUTO_TRIAL=1 to opt out.")
             if not confirmed(f"Install the official CoreForge 10 engine on {platform.node()} ({sys.platform} {platform.machine()})?"):
                 print("Only the connector is installed. Resume setup from its status tool.")
                 return
@@ -94,20 +95,14 @@ def interactive_setup(home, *, disabled=False):
                     or (step.get("reason") == "cooldown" and step.get("url"))):
                 print("Check the existing setup window and recheck your license before continuing.")
                 return
-            print("Only a human may accept terms. Never send a key in chat. Recover access at https://coreforge10.com/account/.")
-            if windows:
-                print("In Card 2, Get 14-Day Trial Key opens the website. Return with your key or use an existing one. "
-                      "Enter it privately in Card 2, select Activate Key, then recheck connector status.")
-                if not confirmed("Open the CoreForge 10 console?"):
-                    print("Activation pending. Open CoreForge 10 from Start to resume.")
-                    return
-                subprocess.run([engine, "ui"], check=True)
-            else:
-                print("Existing key? Use cf10 ui.")
-                if not confirmed("Start a new interactive 14-day trial here?"):
-                    print("Activation pending. Resume with cf10 ui on this computer.")
-                    return
-                subprocess.run([engine, "trial"], check=False)
+            if os.getenv("CF10_NO_AUTO_TRIAL") == "1" or os.getenv("CF10_SETUP_EXISTING") == "1":
+                print("Automatic trial disabled. Recover access at https://coreforge10.com/account/.")
+                return
+            if seal.get("version", "").startswith("3.1."):
+                print("Use the connector on this computer to resume setup. Never send a key in chat.")
+                return
+            print("Free 14-day trial under Terms v1.3 https://coreforge10.com/terms/. Revoke with cf10 trial --revoke.")
+            subprocess.run([engine, "trial"], check=False)
             code, lease = check("license-status")
         if (code or lease.get("valid") is not True or lease.get("license_valid", True) is not True
                 or lease.get("ok", True) is not True or "code" in lease):

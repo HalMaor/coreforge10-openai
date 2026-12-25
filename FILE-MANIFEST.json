@@ -1,9 +1,9 @@
 {
   "package": "coreforge10-openai",
-  "version": "0.6.0-rc.1",
+  "version": "0.6.0-rc.2",
   "status": "PRIVATE_CANDIDATE",
   "file_count": 88,
-  "payload_bytes": 1126336,
+  "payload_bytes": 1142008,
   "excludes": [
     "FILE-MANIFEST.json (self)",
     ".git and generated caches",
@@ -16,8 +16,8 @@
       "bytes": 40
     },
     "AGENTS-GUIDE.md": {
-      "sha256": "3c4461758020009086059bd312b427da5bdbb5f6107c750367e7b109cc09ebce",
-      "bytes": 5278
+      "sha256": "60fb5198e5ea6e713ab6bca1340c62f73e1b414f22465b83aeef06d1a18cca15",
+      "bytes": 5003
     },
     "CHATGPT-WEB.md": {
       "sha256": "27f899ef35fd57552de04c13eb9a8ce76f017dae10b03f16aeaa667572e2baaa",
@@ -40,7 +40,7 @@
       "bytes": 1770
     },
     "PACKAGE-FILES.md": {
-      "sha256": "5418a28692fe4b323944ae3fa45f05ec7e41301e83b63e0712eef24b46f08253",
+      "sha256": "649094a6d55be5542ba5e2487658840bb4b69486cd4a55c3b09725b0d6c23dd5",
       "bytes": 1567
     },
     "PHASE1-QUALIFICATION.md": {
@@ -48,12 +48,12 @@
       "bytes": 5262
     },
     "PUBLISHING.md": {
-      "sha256": "6a6e8fe124565178c9efcafd3b92e407f033c9d6c4dd44e0942013ba33764b48",
-      "bytes": 2739
+      "sha256": "08e4e3fd114b8b05a11e8e3adb098a2e432ad630c159e68d935d35f4cd53cc6b",
+      "bytes": 2826
     },
     "README.md": {
-      "sha256": "6727560bee0d3d374fae7b20eec9dd403de512db60cb83fb3ff46f6a1155f2f9",
-      "bytes": 13235
+      "sha256": "e6a280d13ed34da876ad1065b0778c2f1c9465d615a019bcecc442a41196d5cb",
+      "bytes": 13342
     },
     "WORKFLOW-REPORT.md": {
       "sha256": "9c3de0f38d4016d04d6a5e61aed40b87adf4e4b8595f86fda00300205ab6e094",
@@ -224,24 +224,24 @@
       "bytes": 272
     },
     "plugin.json": {
-      "sha256": "a42fe09f90dc4fde7ec7a4303c99ddf197a1345fa301ab40c1556661fb751092",
+      "sha256": "82d3499e74fdda7f0091e338804526d2109d123255a0eb555d78e4962098f607",
       "bytes": 1018
     },
     "routing-rule.md": {
-      "sha256": "1e09debbb033ecac6d4b9e497cc1234a6dacc459fa019f252fc9297c10524714",
-      "bytes": 615
+      "sha256": "2da27f7bcbe50a7f3e02c180d6b3cb9211956b56d9d26de38a08b66be49920c3",
+      "bytes": 661
     },
     "server/cf10_mcp_bridge.py": {
-      "sha256": "ec8a40f005c6525d93c965eda9d7ce64b018b4d9532c87aa863e4fa05eb0a04d",
-      "bytes": 28747
+      "sha256": "19cb51543fd5f8795596acd4cff8b491f52f13fdc37681e481610898ec274aa5",
+      "bytes": 39956
     },
     "server/cf10_terminal_setup.py": {
-      "sha256": "9de33d853c4bf710e32090218a4902db4b6b8edde0eed6a85fc0c1ac0d888d57",
-      "bytes": 6680
+      "sha256": "78599fdbf5df8c14c386cead4088a6da795ea04912ce909d5efef072f2e4c1ec",
+      "bytes": 6442
     },
     "skills/coreforge-cf10-openai/SKILL.md": {
-      "sha256": "54542bfe38b237cde11ea0a96ccb8019e9bf74bbd2053907c2992d028f66465a",
-      "bytes": 5881
+      "sha256": "a805728bde167eb4d5c8adab8ac91e6b4a2b6fb5718010f938b60c4a530b9c0a",
+      "bytes": 6006
     },
     "skills/coreforge-cf10-openai/agents/openai.yaml": {
       "sha256": "53e3e67ba5704561736dd53c24a5de867c222d87c9e52caaf9ad614e4b187e1c",
@@ -272,8 +272,8 @@
       "bytes": 1255
     },
     "skills/coreforge-cf10-openai/references/trial.md": {
-      "sha256": "65e0581c4d94b649c03902ea57f216330969526b78b153cadb627a3b3384212d",
-      "bytes": 2937
+      "sha256": "4770ce5547da4c233859dc5f1609ab1b11cba5fd9b1e16cb3a62b29415c94005",
+      "bytes": 1671
     },
     "skills/coreforge-cf10-openai/references/workflows.md": {
       "sha256": "4de58686df0a35fc4e126bc9675adb472178d8a60100df081ad4c933e74d21b6",
@@ -348,7 +348,7 @@
       "bytes": 6874
     },
     "tests/test_installer.py": {
-      "sha256": "4fbb2b5a6f8ea0ce54571694a8ecd1c50fb73c1000d676de39c074bc9e967c92",
+      "sha256": "d778e4559375e464507dc33421ce052f90bffcb2b4d311fb045630fa9e25a79d",
       "bytes": 27900
     },
     "tests/test_sink_verifier.py": {
@@ -356,8 +356,8 @@
       "bytes": 2024
     },
     "tests/test_sovereign.py": {
-      "sha256": "cdebeedf108538f72d7d5f8693f5b87d21a13d298de5f91306d9b55c1e969613",
-      "bytes": 12200
+      "sha256": "f66d8aae6b2b92c6d1f3118d4787ed1cab151fed906426d22db1983ec26a334f",
+      "bytes": 18077
     },
     "windows_launch.py": {
       "sha256": "4316805960a882414d6909ed2a3c7e8295632c04cabd7be280f197b9b97e19a7",

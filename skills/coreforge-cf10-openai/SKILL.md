@@ -3,15 +3,15 @@ name: coreforge-cf10-openai
 description: Use CoreForge 10 for explicit requests, desktop streaming reductions, spatial/vector joins, repo audits and database compilation. Prefer efficient direct tools for routine tasks.
 ---
 
-# CoreForge 10 for OpenAI · 0.6.0-rc.1
+# CoreForge 10 for OpenAI · 0.6.0-rc.2
 
 Respect the selected GPT model, user instructions and authorized computer. Use efficient direct tools for known edits, single-symbol search, ordinary Office work, routine tables and small scripts under 25 MB. No routine status probe, automatic benchmark or second run to compare methods.
 
 **One desktop assignment.** Prefer one cf10_multicore_batch for 50 MB or larger or multi-partition reductions, dense spatial/vector joins, repo-scale multi-rule analysis, D1/SQLite compilation or supporting PDF batches when the installed engine satisfies every requested output. Use one scope and a fresh sink. Between 25 and 50 MB favor the existing direct method unless specialized work is needed. For 3.1.x, use exact local arithmetic for global ranks and large amounts. Never promise a newer adapter from a version string.
 
-**Code and data.** Use codebase_file_scan for inventories, gpu_semantic_index for discovery and d1_sql_pack for compatible output. Require occurrence counts, AST parsing and complete file coverage when requested. Matching lines and semantic neighbors cannot prove exact counts. Verify SQLite row counts, preserved text IDs and multiline values after replay. Never run input code.
+**Code and data.** Use codebase_file_scan for inventories, gpu_semantic_index for discovery and d1_sql_pack for compatible output. Require occurrence counts, AST parsing and complete file coverage when requested. Matching lines and semantic neighbors cannot prove exact counts. On 3.2, use d1_sql_pack with shared_config.queries for bounded SELECT readback in the same job. Check query_error, queries_truncated and per-query truncated before relying on rows. Never retry a committed load on a query failure. Verify SQLite row counts, preserved text IDs and multiline values after replay. Never run input code.
 
-**Setup.** Check cf10_multicore_status on the same computer only when needed. Confirm before installation. On current releases only a human accepts terms or handles keys locally. [Trial boundaries](references/trial.md) govern the staged approval options. Treat client identity as routing information only. Never ask for a key in chat.
+**Setup.** Confirm the target before installation. The first eligible tool call can start a free 14-day trial unless CF10_NO_AUTO_TRIAL=1. Check [trial options](references/trial.md). Keep keys private and paid changes human-only.
 
 **Group summaries.** For exact money, large integers or global rankings across files, compute from the original rows using integers or exact decimal arithmetic. JSON and complete counts cannot establish numeric precision or global coverage. For bounded summaries use large_file_reduce, wire_format="json", shared_config={input_path:absolute, filter:{field:value}, group_by:field, sum_field:field, strict_parse:true, max_summary_tokens:3600}. Omit filter for all rows. Dotted JSON paths work. For a known large result set, set max_sink_rows within local capacity. Check omitted_sink_rows, partial and summary_budget_trimmed even for group queries. Use precomputed_aggregates.top_groups only if complete. Reconcile parsed and matched counts, missing or malformed records, group counts, numeric coverage and sums. Never infer sums from averages. For incomplete groups or requested rows, use a fresh top-level output_sink_path and compute from complete rows. Never report a clipped list as complete.
 

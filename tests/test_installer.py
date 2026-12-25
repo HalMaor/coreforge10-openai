@@ -283,7 +283,7 @@ class InstallerSafety(unittest.TestCase):
             (localbin/'cf10').write_text("#!/bin/sh\necho '"+seal+"'\n")
             out=self.launch(env)
             self.assertEqual(out.returncode,0,out.stderr)
-            self.assertEqual(out.stdout, str(localbin/'cf10')+'\n' if allowed else '0.6.0-rc.1-onboarding\n')
+            self.assertEqual(out.stdout, str(localbin/'cf10')+'\n' if allowed else '0.6.0-rc.2-onboarding\n')
 
     def test_launcher_missing_override_is_actionable_and_stdout_clean(self):
         env={**os.environ,'CF10_HERMETIC_PATH':'1','CF10_AGENT_BIN':'','CF10_MCP_BIN':str(self.base/'missing-binary')}
@@ -294,7 +294,7 @@ class InstallerSafety(unittest.TestCase):
         self.assertEqual(p.returncode,0,p.stderr)
         self.assertEqual(p.stderr,'')
         init,status=map(json.loads,p.stdout.splitlines())
-        self.assertEqual(init['result']['serverInfo']['version'],'0.6.0-rc.1-onboarding')
+        self.assertEqual(init['result']['serverInfo']['version'],'0.6.0-rc.2-onboarding')
         self.assertEqual(json.loads(status['result']['content'][0]['text'])['status'],'engine_install_required')
 
     def stub_distribution(self, directory, agent=True):
