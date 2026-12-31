@@ -22,7 +22,10 @@ The free connector needs the CoreForge 10 engine on the computer that runs the j
 
 Check status once after installation. Over SSH, 3.2 supports zero-flag `cf10 trial`. [Recover existing access](https://coreforge10.com/account/). Never paste a key in chat.
 
-**Windows 10/11 x64** — Install [CoreForge 10 from Microsoft Store](https://apps.microsoft.com/detail/9N8HXPTDFX46) or run `winget install 9N8HXPTDFX46 --source msstore`. Open **CoreForge 10** from Start, or run `cf10 ui` in a new local terminal. If the command is missing, check **App execution aliases** for `cf10.exe` before reinstalling. Check status in your client. Already have access? Use [account recovery](https://coreforge10.com/account/) if needed. Return to your editor and refresh status.
+**Windows 10/11 x64** — Install [CoreForge 10 from Microsoft Store](https://apps.microsoft.com/detail/9N8HXPTDFX46) (`winget install 9N8HXPTDFX46 --source msstore`), via [Scoop](https://github.com/HalMaor/scoop-bucket) (`scoop bucket add coreforge10 https://github.com/HalMaor/scoop-bucket && scoop install coreforge10/cf10`), or via the Authenticode-signed Twin-Engine Windows installer at [codeforge10.com/#start](https://codeforge10.com/#start). Open **CoreForge 10** from Start, or run `cf10 ui` in a new local terminal. If the command is missing on Microsoft Store installs, check **App execution aliases** for `cf10.exe` before reinstalling. Check status in your client. Already have access? Use [account recovery](https://coreforge10.com/account/) if needed. Return to your editor and refresh status.
+
+> **Direct `stdio` setup for OpenAI Codex (`codex mcp`) & JetBrains AI Assistant (`IntelliJ` / `PyCharm` / `WebStorm` / `GoLand` / `Rider`):**
+> Want a minimal zero-wrapper `stdio` connection straight to your installed `cf10-agent` binary — including tool discovery, a harmless read-only status check, and 1-command removal? See **[CODEX-AND-JETBRAINS-MCP.md](CODEX-AND-JETBRAINS-MCP.md)**.
 
 **Check real work** — After the status tool confirms access, try this on synthetic data in a fresh temporary folder.
 

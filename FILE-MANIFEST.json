@@ -2,8 +2,8 @@
   "package": "coreforge10-openai",
   "version": "0.6.0",
   "status": "PUBLIC_RELEASE",
-  "file_count": 88,
-  "payload_bytes": 1142070,
+  "file_count": 89,
+  "payload_bytes": 1149505,
   "excludes": [
     "FILE-MANIFEST.json (self)",
     ".git and generated caches",
@@ -22,6 +22,10 @@
     "CHATGPT-WEB.md": {
       "sha256": "27f899ef35fd57552de04c13eb9a8ce76f017dae10b03f16aeaa667572e2baaa",
       "bytes": 1626
+    },
+    "CODEX-AND-JETBRAINS-MCP.md": {
+      "sha256": "b774a8b3edca613aecd457a0bf5c1c6d2cd726935db02f4b909fc853f58d32ce",
+      "bytes": 6735
     },
     "CUMULATIVE-REPORT.md": {
       "sha256": "107a0e981e4b02330697b771ad91ee9a3113190cbd98dd176bac07eca2367890",
@@ -52,8 +56,8 @@
       "bytes": 2863
     },
     "README.md": {
-      "sha256": "69ee7a57a94af669d43e2ac085e35d20f272b39c13686da1c98178b2e9042823",
-      "bytes": 13332
+      "sha256": "82b2a92d5bd5fa9fa49746af901a7f6498df92b287089475709b8d12479fe6d7",
+      "bytes": 14032
     },
     "WORKFLOW-REPORT.md": {
       "sha256": "9c3de0f38d4016d04d6a5e61aed40b87adf4e4b8595f86fda00300205ab6e094",
